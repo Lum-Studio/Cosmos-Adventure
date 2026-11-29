@@ -13,14 +13,14 @@ function rotate(block, perm) {
 	system.runTimeout(()=>{
     detach_wires(block)
     attach_to_wires(block)
-    detach_pipes(block, block.permutation, "machine")
+    detach_pipes(block, block.permutation, undefined, "machine")
     attach_pipes(block)
   }, 1)
 }
 
 export function remove(block) {
   detach_wires(block)
-  detach_pipes(block, block.permutation, "machine")
+  detach_pipes(block, block.permutation, undefined, "machine")
   const {dimension, location} = block
   const coords = `${location.x} ${location.y} ${location.z}`
   const machineEntity = dimension.getEntities({
@@ -57,7 +57,7 @@ export const wrench_component = {
       block.setPermutation(perm.withState('cosmos:lamp_direction', direction));
       return;
     }
-    if(block.hasTag("fluid_pipe")) attach_to_machine(block)
+    if(block.hasTag("fluid_pipe") && !block.hasTag("sealed_fluid_pipe")) attach_to_machine(block)
     if (!block.hasTag("machine")) return
     if (player.isSneaking) remove(block)
     else rotate(block, perm)

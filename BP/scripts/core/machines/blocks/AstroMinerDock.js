@@ -3,14 +3,18 @@ import { charge_from_battery, charge_from_machine } from "../../matter/electrici
 import { compare_lists, load_dynamic_object, save_dynamic_object } from "../../../api/utils.js";
 import { setup_ui_button } from "../MachineButtons.js";
 
-// Slot layout (from ui_datagen):
+// Slot layout:
 //   [0..71] = dock_slots (12×6 mined items grid)
 //   [72]    = battery_slot
 //   [73]    = energy_bar (UI display)
-//   [74]    = recall_button (UI display)
+//   [74]    = status (UI display)
+//   [75]    = delta (UI display)
+//   [76]    = recall_button (UI display)
 const BatterySlot = 72;
 const EnergyBarSlot = 73;
-const ButtonSlot = 74;
+const StatusDisplay = 74;
+const DeltaDisplay = 75;
+const ButtonSlot = 76;
 
 const data = {
 	energy: { input: "right", capacity: 16000, maxInput: 120 },
@@ -36,8 +40,10 @@ const data = {
 		if (!compare_lists(first_values, [energy, isMining]) || !container.getItem(EnergyBarSlot)) {
 			save_dynamic_object(entity, { energy, isMining }, "machine_data");
 
-			// Energy bar display
+			// Energy bar & status displays
 			const energy_hover = `Energy Storage\n§aEnergy: ${Math.round(energy)} gJ\n§cMax Energy: ${data.energy.capacity} gJ`;
+			container.add_ui_display(DeltaDisplay, "");
+			container.add_ui_display(StatusDisplay, isMining ? "§aMining" : " §cOffline");
 			container.add_ui_display(EnergyBarSlot, energy_hover, Math.round((energy / data.energy.capacity) * 66));
 		}
 
