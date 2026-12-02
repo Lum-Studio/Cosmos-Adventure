@@ -1,63 +1,70 @@
-/**
- * Cosmos Adventure Safe Teleportation & Void Fall Recovery
- * Manages chunk preparation ticking areas, status damping, and void boundary safety across planetary dimensions.
- * Adapted from the Misty Forest safe teleportation engine.
- */
+// this handles safe planet teleports and void fall recovery
 import { world, system } from "@minecraft/server";
-import { ALL_COSMOS_DIMENSION_IDS } from "./dimensions.js";
-import { SPAWN_COORDINATES } from "./platform.js";
-import { syncPlayerFog } from "./fog_manager.js";
+import { COSMOS_DIMENSIONS, COSMOS_DIMENSION_SET } from "./dimensions.js";
+import {
+    SPAWN_COORDINATES,
+    findSolidSurfaceY,
+    makeTravelAreaId,
+    removeTickingAreaSafe,
+    cancelTickingAreaCleanup,
+    scheduleTickingAreaCleanup,
+    pendingAreaCleanups
+} from "./platform.js";
+import { syncPlayerFog, scheduleFogResync } from "./fog_manager.js";
+import {
+    generateChunk,
+    generatedChunks,
+    unmarkChunkGenerated,
+    PLANET_WORLDGEN_CONFIG
+} from "./worldgen.js";
 
-export const activeTravelTimeouts = new Map();
+export const activeTravelTimeouts = pendingAreaCleanups;
 
-/**
- * Teleports a player safely by pre-allocating a temporary ticking area,
- * damping kinematics with slow_falling and resistance, and scheduling ticking area release.
- * @param {import("@minecraft/server").Player} player
- * @param {string | import("@minecraft/server").Dimension} targetDimId
- * @param {import("@minecraft/server").Vector3} targetLocation
- */
-export async function teleportPlayerSafely(player, targetDimId, targetLocation) {
-    if (!player) return;
+// this loads a ticking area around the target and teleports the player safely
+export async function teleportPlayerSafely(player, targetDimId, targetLocation, options = {}) {
+    if (!player || !player.isValid) return;
 
     const dimension = typeof targetDimId === "string" ? world.getDimension(targetDimId) : targetDimId;
     if (!dimension) return;
 
-    const cleanPlayerId = String(player.id).replace(/[^a-zA-Z0-9_]/g, "_");
-    const areaId = `travel_${cleanPlayerId}`;
+    const areaId = options.areaId || makeTravelAreaId(player.id);
+    const skipTickingArea = Boolean(options.skipTickingArea);
+    const releaseDelayTicks = options.releaseDelayTicks ?? 50;
 
-    if (activeTravelTimeouts.has(areaId)) {
-        try {
-            system.clearRun(activeTravelTimeouts.get(areaId));
-        } catch (e) {}
-        activeTravelTimeouts.delete(areaId);
+    if (!skipTickingArea) {
+        cancelTickingAreaCleanup(areaId);
+        removeTickingAreaSafe(dimension, areaId);
+
+        const centerChunkX = Math.floor(Math.floor(targetLocation.x) / 16);
+        const centerChunkZ = Math.floor(Math.floor(targetLocation.z) / 16);
+        const chunkRadius = Math.max(0, Math.min(1, options.chunkRadius ?? 1));
+        const radii = chunkRadius >= 1 ? [1, 0] : [0];
+
+        if (world.tickingAreaManager?.createTickingArea) {
+            for (const r of radii) {
+                const opts = {
+                    dimension,
+                    from: { x: (centerChunkX - r) * 16, y: 0, z: (centerChunkZ - r) * 16 },
+                    to: { x: (centerChunkX + r + 1) * 16 - 1, y: 160, z: (centerChunkZ + r + 1) * 16 - 1 }
+                };
+                try {
+                    if (typeof world.tickingAreaManager.hasCapacity === "function" && !world.tickingAreaManager.hasCapacity(opts)) {
+                        continue;
+                    }
+                    await world.tickingAreaManager.createTickingArea(areaId, opts);
+                    break;
+                } catch (areaErr) {}
+            }
+        }
     }
 
     try {
-        if (world.tickingAreaManager?.hasTickingArea?.(areaId)) {
-            world.tickingAreaManager.removeTickingArea(areaId);
-        }
-    } catch (e) {}
+        if (!player.isValid) return;
 
-    const tx = Math.floor(targetLocation.x);
-    const ty = Math.floor(targetLocation.y);
-    const tz = Math.floor(targetLocation.z);
-
-    try {
-        if (world.tickingAreaManager?.createTickingArea) {
-            await world.tickingAreaManager.createTickingArea(areaId, {
-                dimension,
-                from: { x: tx - 16, y: 0, z: tz - 16 },
-                to: { x: tx + 16, y: 160, z: tz + 16 }
-            });
-        }
-    } catch (areaErr) {}
-
-    try {
         if (typeof player.addEffect === "function") {
             try {
-                player.addEffect("slow_falling", 60, { showParticles: false, amplifier: 0 });
-                player.addEffect("resistance", 60, { showParticles: false, amplifier: 4 });
+                player.addEffect("slow_falling", 50, { showParticles: false, amplifier: 0 });
+                player.addEffect("resistance", 50, { showParticles: false, amplifier: 4 });
             } catch (e) {}
         }
 
@@ -70,9 +77,8 @@ export async function teleportPlayerSafely(player, targetDimId, targetLocation) 
         }
 
         try {
-            system.runTimeout(() => {
-                syncPlayerFog(player);
-            }, 5);
+            syncPlayerFog(player, dimension.id);
+            scheduleFogResync(player, 5);
         } catch (e) {}
 
         if (typeof player.playSound === "function") {
@@ -81,52 +87,55 @@ export async function teleportPlayerSafely(player, targetDimId, targetLocation) 
             } catch (e) {}
         }
     } finally {
-        const timeoutId = system.runTimeout(() => {
-            activeTravelTimeouts.delete(areaId);
-            try {
-                if (world.tickingAreaManager?.hasTickingArea?.(areaId)) {
-                    world.tickingAreaManager.removeTickingArea(areaId);
-                }
-            } catch (e) {}
-        }, 60);
-        activeTravelTimeouts.set(areaId, timeoutId);
+        if (!skipTickingArea) {
+            scheduleTickingAreaCleanup(dimension, areaId, releaseDelayTicks);
+        }
     }
 }
 
-/**
- * Checks if a player inside a planetary dimension has fallen below Y=0.
- * If so, recovers the player back to safe surface coordinates with protective buffs.
- * @param {import("@minecraft/server").Player} player
- * @returns {boolean} True if recovery was performed
- */
+// this catches players falling below y=0 and warps them back to solid ground
 export function checkAndRecoverVoidFall(player) {
-    if (!player || !player.dimension || !player.location) return false;
+    if (!player || !player.isValid || !player.dimension || !player.location) return false;
 
     try {
-        const dimId = player.dimension.id;
-        if (!ALL_COSMOS_DIMENSION_IDS.includes(dimId)) return false;
+        const dim = player.dimension;
+        const dimId = dim.id;
+        if (!COSMOS_DIMENSION_SET.has(dimId)) return false;
 
-        // Space stations let players fall back to earth if below Y=10
-        if (dimId === "cosmos:space_stations") return false;
+        // space stations let players fall back to earth instead
+        if (dimId === COSMOS_DIMENSIONS.SPACE_STATIONS) return false;
 
         if (player.location.y < 0) {
             try {
-                if (typeof player.addEffect === "function") {
-                    player.addEffect("slow_falling", 60, { showParticles: false, amplifier: 0 });
-                    player.addEffect("resistance", 60, { showParticles: false, amplifier: 4 });
+                const cx = Math.floor(player.location.x / 16);
+                const cz = Math.floor(player.location.z / 16);
+
+                if (PLANET_WORLDGEN_CONFIG[dimId]) {
+                    unmarkChunkGenerated?.(dimId, cx, cz);
+                    generatedChunks.delete(`${dimId}:${cx},${cz}`);
+                    try {
+                        generateChunk(dim, cx, cz);
+                    } catch (e) {}
                 }
 
                 let recoverLoc = SPAWN_COORDINATES[dimId] || { x: 0.5, y: 92, z: 0.5 };
+                const surfaceY = findSolidSurfaceY(dim, player.location.x, player.location.z, 1, 200);
+                if (surfaceY !== null) {
+                    recoverLoc = { x: player.location.x, y: surfaceY, z: player.location.z };
+                }
+
                 try {
-                    if (typeof player.dimension.getTopmostBlock === "function") {
-                        const top = player.dimension.getTopmostBlock({ x: Math.floor(player.location.x), z: Math.floor(player.location.z) });
-                        if (top && top.location && top.location.y > 0) {
-                            recoverLoc = { x: player.location.x, y: top.location.y + 1, z: player.location.z };
-                        }
+                    if (typeof player.clearVelocity === "function") {
+                        player.clearVelocity();
                     }
                 } catch (e) {}
 
-                player.teleport(recoverLoc, { dimension: player.dimension });
+                if (typeof player.addEffect === "function") {
+                    player.addEffect("slow_falling", 50, { showParticles: false, amplifier: 0 });
+                    player.addEffect("resistance", 50, { showParticles: false, amplifier: 4 });
+                }
+
+                player.teleport(recoverLoc, { dimension: dim });
 
                 if (typeof player.playSound === "function") {
                     player.playSound("portal.travel", { pitch: 1.5, volume: 1.0 });
@@ -150,13 +159,18 @@ export function checkAndRecoverVoidFall(player) {
 
 let isVoidLoopRunning = false;
 
-/**
- * Starts continuous void fall monitoring for all players in Cosmos planetary dimensions.
- * Runs every 10 ticks (0.5 seconds).
- */
+// this starts the loop that watches for players falling into the void
 export function startVoidRecoveryLoop() {
     if (isVoidLoopRunning) return;
     isVoidLoopRunning = true;
+
+    try {
+        world.afterEvents.playerLeave?.subscribe?.((event) => {
+            const areaId = makeTravelAreaId(event.playerId);
+            cancelTickingAreaCleanup(areaId);
+            removeTickingAreaSafe(null, areaId);
+        });
+    } catch (e) {}
 
     return system.runInterval(() => {
         try {

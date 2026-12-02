@@ -1,13 +1,8 @@
-/**
- * Cosmos Adventure Korolev Interplanetary Warp & Dimension Navigator
- * Provides the /korolev and /cosmos:korolev custom slash commands and
- * interactive ActionFormData planetary travel UI.
- * Named in honor of Sergey Korolev, pioneer of the space age.
- */
+// this handles the /korolev warp command and planet menu
 import { world, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { COSMOS_DIMENSIONS, ALL_COSMOS_DIMENSION_IDS } from "./dimensions.js";
-import { ensureDimensionSpawn, SPAWN_COORDINATES } from "./platform.js";
+import { ensureDimensionSpawn, SPAWN_COORDINATES, makeTravelAreaId } from "./platform.js";
 import { teleportPlayerSafely } from "./teleport.js";
 
 export const KOROLEV_DESTINATIONS = {
@@ -79,11 +74,7 @@ export const KOROLEV_DESTINATIONS = {
     }
 };
 
-/**
- * Returns formatted human-readable name of dimension.
- * @param {string} dimId
- * @returns {string}
- */
+// this turns a dimension id into a readable planet name
 export function formatDimensionName(dimId) {
     switch (dimId) {
         case "minecraft:overworld": return "Overworld (Earth)";
@@ -98,10 +89,7 @@ export function formatDimensionName(dimId) {
     }
 }
 
-/**
- * Displays the interactive Korolev Navigation ActionFormData modal.
- * @param {import("@minecraft/server").Player} player
- */
+// this opens the warp menu so the player can pick a planet
 export function showKorolevNavigator(player) {
     if (!player) return;
 
@@ -134,12 +122,7 @@ export function showKorolevNavigator(player) {
     }).catch(() => {});
 }
 
-/**
- * Executes safe dimension teleportation to target planet with status damping and chunk prep.
- * @param {import("@minecraft/server").Player} player
- * @param {string} targetInput Destination keyword or dimension ID
- * @returns {Promise<boolean>}
- */
+// this prepares the destination spawn and warps the player there
 export async function executeKorolevTeleport(player, targetInput) {
     if (!player) return false;
 
@@ -172,7 +155,7 @@ export async function executeKorolevTeleport(player, targetInput) {
         return false;
     }
 
-    // Dismount player if riding
+    // this dismounts the player before jumping
     try {
         const riding = player.getComponent?.("minecraft:riding");
         if (riding && riding.entityRidingOn) {
@@ -183,8 +166,23 @@ export async function executeKorolevTeleport(player, targetInput) {
     player.sendMessage(`[Korolev] Calculating orbital vector to ${dest.name}...`);
 
     try {
-        const spawnCoords = await ensureDimensionSpawn(targetDim);
-        await teleportPlayerSafely(player, targetDim, spawnCoords);
+        const travelAreaId = makeTravelAreaId(player.id);
+        const spawnCoords = await ensureDimensionSpawn(targetDim, { areaId: travelAreaId });
+        let skipTickingArea = false;
+        try {
+            const existingArea = world.tickingAreaManager?.getTickingArea?.(travelAreaId);
+            if (existingArea && existingArea.dimension?.id === targetDim.id) {
+                const loaded = typeof targetDim.isChunkLoaded === "function"
+                    ? targetDim.isChunkLoaded({ x: Math.floor(spawnCoords.x), y: 0, z: Math.floor(spawnCoords.z) })
+                    : true;
+                skipTickingArea = Boolean(loaded);
+            }
+        } catch (e) {}
+
+        await teleportPlayerSafely(player, targetDim, spawnCoords, {
+            areaId: travelAreaId,
+            skipTickingArea
+        });
 
         player.sendMessage(`[Korolev] Warp jump to ${dest.name} complete! Coordinates: ${Math.floor(spawnCoords.x)}, ${Math.floor(spawnCoords.y)}, ${Math.floor(spawnCoords.z)}`);
 
@@ -210,10 +208,7 @@ export async function executeKorolevTeleport(player, targetInput) {
     }
 }
 
-/**
- * Registers all Korolev dimension navigation commands and enums.
- * @param {import("@minecraft/server").CustomCommandRegistry} customCommandRegistry
- */
+// this registers the korolev warp commands and destination enums
 export function registerKorolev(customCommandRegistry) {
     if (!customCommandRegistry) return;
 
@@ -255,7 +250,7 @@ export function registerKorolev(customCommandRegistry) {
         });
     };
 
-    // Primary command: cosmos:korolev
+    // main warp command
     try {
         customCommandRegistry.registerCommand({
             name: "cosmos:korolev",
@@ -268,7 +263,7 @@ export function registerKorolev(customCommandRegistry) {
         }, commandHandler);
     } catch (e) {}
 
-    // Direct command aliases: korolev:teleport, korolev:tp, korolev:korolev
+    // shorter warp aliases
     try {
         customCommandRegistry.registerCommand({
             name: "korolev:teleport",

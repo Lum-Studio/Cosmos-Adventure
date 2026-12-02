@@ -1,5 +1,6 @@
 import { world, system } from "@minecraft/server";
 import { isUnderground } from "../api/utils.js";
+import { COSMOS_DIMENSION_SET } from "./dimensions.js";
 import { return_to_earth } from "./dimensions/Overworld.js";
 
 export class Planet {
@@ -46,7 +47,7 @@ export class Planet {
     offset(location) {
         return {
             x: location.x - this._center.x,
-            y: location.y, 
+            y: location.y,
             z: location.z - this._center.z
         };
     }
@@ -55,70 +56,143 @@ export class Planet {
     }
 }
 
+// this caches player coords so standing still does not spam the actionbar
+const COORDS_KEEPALIVE_TICKS = 35;
+const lastDisplayedCoords = new Map();
+
 // Returns the coordinates that should be displayed on the screen
-function planet_coords(entity) {
-    let planet = entity.getPlanet();
+function planet_coords(entity, planetOverride, hasPlanetOverride = false) {
+    const planet = hasPlanetOverride ? planetOverride : entity.getPlanet();
     return planet?.offset(entity.location) || entity.location;
 }
 
-export function coords_loop(player) {
-    let { x, y, z } = planet_coords(player);
+export function coords_loop(player, ...rest) {
+    if (!player || !player.isValid || !player.location) return;
+    const hasPlanet = rest.length > 0;
+    let { x, y, z } = planet_coords(player, hasPlanet ? rest[0] : undefined, hasPlanet);
     x = Math.floor(x);
     y = Math.floor(y + 0.000001);
     z = Math.floor(z);
+
+    const dimId = player.dimension?.id || "";
+    const tick = system.currentTick;
+    const prev = lastDisplayedCoords.get(player.id);
+    if (
+        prev &&
+        prev.x === x &&
+        prev.y === y &&
+        prev.z === z &&
+        prev.dimId === dimId &&
+        (tick - prev.tick) < COORDS_KEEPALIVE_TICKS
+    ) {
+        return;
+    }
+
+    lastDisplayedCoords.set(player.id, { x, y, z, dimId, tick });
     player.onScreenDisplay.setActionBar(`Position: ${x}, ${y}, ${z}`);
 }
 
+world.afterEvents.playerLeave?.subscribe?.((event) => {
+    if (event?.playerId) {
+        lastDisplayedCoords.delete(event.playerId);
+    }
+});
+
 world.afterEvents.gameRuleChange.subscribe(({ rule, value }) => {
-    if (rule === "showCoordinates" && value === false) {
-        world.getAllPlayers().forEach(player =>
-            player.onScreenDisplay.setActionBar(`§.`)
-        );
+    if (rule === "showCoordinates") {
+        lastDisplayedCoords.clear();
+        if (value === false) {
+            world.getAllPlayers().forEach(player => {
+                if (player?.isValid) player.onScreenDisplay.setActionBar(`§.`);
+            });
+        }
     }
 });
 
 world.afterEvents.playerDimensionChange.subscribe((data) => {
-    if (!data.player.getDynamicProperty('dimension')) return;
-    let player_data = JSON.parse(data.player.getDynamicProperty('dimension'));
-    data.player.setDynamicProperty('dimension');
-    let planet = world.getPlanet(player_data.type);
+    const player = data?.player;
+    if (!player || !player.isValid) return;
+    lastDisplayedCoords.delete(player.id);
+
+    const raw = player.getDynamicProperty("dimension");
+    if (!raw || typeof raw !== "string") return;
+    player.setDynamicProperty("dimension", undefined);
+
+    let player_data;
+    try {
+        player_data = JSON.parse(raw);
+    } catch (e) {
+        return;
+    }
+    if (!player_data || !player_data.type) return;
 
     if (player_data.type !== "overworld") {
-        if (planet) {
-            planet.launching(data.player, player_data, true);
+        const planet = world.getPlanet(player_data.type) || player.getPlanet();
+        if (planet && typeof planet.launching === "function") {
+            planet.launching(player, player_data, true);
         }
     } else {
-        return_to_earth(data.player, player_data, player_data.place_parachest);
+        return_to_earth(player, player_data, player_data.place_parachest ?? true);
     }
 });
 
-// System of cleaning entities that were spawned at night
-const evolved_mobs = ["cosmos:evolved_zombie", "cosmos:evolved_creeper", "cosmos:evolved_skeleton", "cosmos:evolved_spider"];
+// System of cleaning evolved space mobs spawned during planetary daylight
+const evolved_mobs = [
+    "cosmos:evolved_zombie",
+    "cosmos:evolved_creeper",
+    "cosmos:evolved_skeleton",
+    "cosmos:evolved_spider"
+];
+
 world.afterEvents.entitySpawn.subscribe(({ entity, cause }) => {
-    if (entity.isValid && cause === "Spawned" && evolved_mobs.includes(entity.typeId)) {
-        let planet = entity.getPlanet();
-        if (planet && planet.getTimeOfDay() < planet.time.day && !isUnderground(entity)) {
+    try {
+        if (!entity || !entity.isValid) return;
+        if (cause !== "Spawned" || !evolved_mobs.includes(entity.typeId)) return;
+
+        const planet = entity.getPlanet();
+        if (!planet) return;
+
+        if (planet.getTimeOfDay() < (planet.time?.day ?? 12000) && !isUnderground(entity)) {
             entity.remove();
-        } else if (planet && entity.typeId !== "cosmos:evolved_creeper" && entity.typeId !== "cosmos:evolved_spider") {
+        } else if (entity.typeId !== "cosmos:evolved_creeper" && entity.typeId !== "cosmos:evolved_spider") {
             entity.addTag("hostile_space_mob");
         }
-    }
+    } catch (e) {}
 });
 
 world.afterEvents.worldLoad.subscribe(() => {
     system.runInterval(() => {
-        for (const dimId of ["cosmos:moon", "cosmos:mars"]) {
+        let activeCosmosDims;
+        try {
+            const players = world.getAllPlayers();
+            if (!players || players.length === 0) return;
+            activeCosmosDims = new Set();
+            for (let i = 0; i < players.length; i++) {
+                const player = players[i];
+                if (!player || !player.isValid) continue;
+                const dimId = player.dimension?.id;
+                if (dimId && COSMOS_DIMENSION_SET.has(dimId)) {
+                    activeCosmosDims.add(dimId);
+                }
+            }
+        } catch (e) {
+            return;
+        }
+
+        if (activeCosmosDims.size === 0) return;
+
+        for (const dimId of activeCosmosDims) {
             try {
                 const dim = world.getDimension(dimId);
                 if (!dim) continue;
-                let mobs = dim.getEntities({ tags: ["hostile_space_mob"] });
-                mobs.forEach((mob) => {
-                    if (!mob.isValid) return;
-                    let planet = mob.getPlanet();
-                    if (planet && !isUnderground(mob) && planet.getTimeOfDay() < planet.time.day) {
+                const mobs = dim.getEntities({ tags: ["hostile_space_mob"] });
+                for (const mob of mobs) {
+                    if (!mob || !mob.isValid) continue;
+                    const planet = mob.getPlanet();
+                    if (planet && !isUnderground(mob) && planet.getTimeOfDay() < (planet.time?.day ?? 12000)) {
                         mob.setOnFire(10);
                     }
-                });
+                }
             } catch (e) {}
         }
     }, 100);

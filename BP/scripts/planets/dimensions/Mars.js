@@ -3,13 +3,15 @@ import { Planet } from "../GalacticraftPlanets.js";
 import { saved_rocket_items, rocket_nametags, dismount } from "../../api/player/liftoff.js";
 import { set_items_to_vehicle } from "../../core/vehicles/Vehicle.js";
 import { save_dynamic_object } from "../../api/utils.js";
+import { COSMOS_DIMENSIONS } from "../dimensions.js";
 import { applyMarsFog } from "../fog_manager.js";
+import { prepareLandingZone, findSolidSurfaceY, makeTravelAreaId } from "../platform.js";
 
 export class Mars extends Planet {
     constructor() {
         super();
         this._type = "mars";
-        this._dimensionId = "cosmos:mars";
+        this._dimensionId = COSMOS_DIMENSIONS.MARS;
         this._range = { start: { x: -30000000, z: -30000000 }, end: { x: 30000000, z: 30000000 } };
         this._gravity = 3.7;
         this._center = { x: 0, z: 0 };
@@ -17,36 +19,55 @@ export class Mars extends Planet {
         this._fuelMultiplier = 0.9;
         this._solarEnergyMultiplier = 0.52;
     }
-    launching(player, data, loaded = false) {
+
+    async launching(player, data = {}, loaded = false) {
+        if (!player || !player.isValid) return;
+
         applyMarsFog(player);
+
         if (loaded) {
             landing_balloons_motion(player, data);
             return;
         }
 
-        const targetDim = world.getDimension("cosmos:mars");
+        const targetDim = world.getDimension(COSMOS_DIMENSIONS.MARS);
+        if (!targetDim) return;
+
         const loc = {
             x: Math.round(Math.random() * 20 - 10) + 0.5,
-            y: 1000,
+            y: 260,
             z: Math.round(Math.random() * 20 - 10) + 0.5
         };
 
-        player.setDynamicProperty('dimension', JSON.stringify(data));
+        try {
+            await prepareLandingZone(targetDim, loc.x, loc.z, {
+                areaId: makeTravelAreaId(player.id),
+                chunkRadius: 1,
+                releaseDelayTicks: 60,
+                fallbackY: 93,
+                fallbackBlock: ["cosmos:mars_stone", "minecraft:red_sandstone", "minecraft:stone"],
+                buildFallbackPlatform: true
+            });
+        } catch (e) {}
 
-        if (player.dimension.id === "cosmos:mars") {
+        if (!player.isValid) return;
+
+        if (player.dimension.id === COSMOS_DIMENSIONS.MARS) {
+            player.setDynamicProperty("dimension", undefined);
             player.teleport(loc, { dimension: targetDim });
             system.runTimeout(() => {
-                landing_balloons_motion(player, data);
+                if (player?.isValid) landing_balloons_motion(player, data);
             }, 5);
             return;
         }
 
+        player.setDynamicProperty("dimension", JSON.stringify(data));
         player.teleport(loc, { dimension: targetDim });
     }
 }
 
 function get_motion_after_ground_hit(motion, hits) {
-    let mag = (1 / hits) * 4;
+    const mag = (1 / hits) * 4;
     motion.x = Math.random() - 0.5;
     motion.y = 1;
     motion.z = Math.random() - 0.5;
@@ -57,43 +78,53 @@ function get_motion_after_ground_hit(motion, hits) {
     return motion;
 }
 
-function landing_balloons_motion(player, data, load = true) {
+function landing_balloons_motion(player, data = {}, load = true) {
+    if (!player || !player.isValid) return;
+
     let ground_hits = 0;
     let ground_tick = 0;
-    let rotation_pitch_speed = Math.random();
-    let rotation_yaw_speed = Math.random();
+    const rotation_pitch_speed = Math.random();
+    const rotation_yaw_speed = Math.random();
 
     let rotation_pitch = 0;
     let rotation_yaw = 0;
-
     let motion = { x: 0, y: 0, z: 0 };
 
     player.inputPermissions.setPermissionCategory(2, false);
     player.inputPermissions.setPermissionCategory(6, false);
-    let items_to_set = saved_rocket_items.get(data.id);
-    saved_rocket_items.delete(data.id);
-    let size = data.size - 2;
-    let group = 'cosmos:inv' + size;
-    let landing_balloons = player.dimension.spawnEntity("cosmos:landing_balloons", { x: player.location.x, y: 250, z: player.location.z });
+
+    const items_to_set = data?.id !== undefined ? saved_rocket_items.get(data.id) : undefined;
+    if (data?.id !== undefined) saved_rocket_items.delete(data.id);
+
+    const rawSize = typeof data?.size === "number" ? data.size : 2;
+    const size = Math.max(0, rawSize - 2);
+    const invKey = rocket_nametags[size] !== undefined ? size : 0;
+    const group = "cosmos:inv" + invKey;
+    const fuel = data?.fuel ?? 0;
+    const rocketTypeId = data?.typeId ?? "cosmos:rocket_tier_1";
+
+    const spawnY = Math.min(250, (player.dimension.heightRange?.max ?? 320) - 10);
+    const landing_balloons = player.dimension.spawnEntity("cosmos:landing_balloons", {
+        x: player.location.x,
+        y: spawnY,
+        z: player.location.z
+    });
+
     landing_balloons.triggerEvent("cosmos:lander_gravity_disable");
     player.teleport({ x: player.location.x, y: 1000, z: player.location.z });
     landing_balloons.teleport({ x: player.location.x, y: 1000, z: player.location.z });
     landing_balloons.getComponent("minecraft:rideable").addRider(player);
     player.camera.setCamera("minecraft:follow_orbit", { radius: 20 });
-
+    player.setDynamicProperty("dimension", undefined);
     player.removeTag("ableToOxygen");
 
     let is_load = load;
-    let camera = player.getRotation();
+    let loadTicks = 0;
+    let balloonsConfigured = false;
+    const camera = player.getRotation();
     let t = 0;
-    let landing_balloons_flight = system.runInterval(() => {
-        if (is_load) {
-            let new_camera = player.getRotation();
-            if (new_camera.x != camera.x || new_camera.y != camera.y) is_load = false;
-            landing_balloons.triggerEvent(group);
-            landing_balloons.nameTag = '§f§u§e§l§_§c§h§e§s§t§' + rocket_nametags[size];
-            return;
-        }
+
+    const landing_balloons_flight = system.runInterval(() => {
         if (!player || !player.isValid) {
             system.clearRun(landing_balloons_flight);
             return;
@@ -103,23 +134,47 @@ function landing_balloons_motion(player, data, load = true) {
             system.clearRun(landing_balloons_flight);
             return;
         }
+        if (!balloonsConfigured) {
+            balloonsConfigured = true;
+            landing_balloons.triggerEvent(group);
+            landing_balloons.nameTag = "§f§u§e§l§_§c§h§e§s§t§" + rocket_nametags[invKey];
+        }
+        if (is_load) {
+            loadTicks++;
+            const new_camera = player.getRotation();
+            if (new_camera.x != camera.x || new_camera.y != camera.y || loadTicks > 60) {
+                is_load = false;
+            }
+            return;
+        }
+
         t++;
         if (t < 40) return;
+
+        if (landing_balloons.location.y < 10) {
+            const safeY = findSolidSurfaceY(landing_balloons.dimension, landing_balloons.location.x, landing_balloons.location.z, 1, 200) ?? 95;
+            landing_balloons.teleport({ x: landing_balloons.location.x, y: safeY + 1, z: landing_balloons.location.z });
+            motion.y = -0.2;
+        }
+
         rotation_pitch += rotation_pitch_speed;
         rotation_yaw += rotation_yaw_speed;
 
         rotation_pitch = (rotation_pitch > 20) ? 20 : (rotation_pitch < -20) ? -20 : rotation_pitch;
         rotation_yaw = (rotation_yaw > 360) ? 0 : (rotation_yaw < 0) ? 360 : rotation_yaw;
 
-        if (ground_hits === 0 && ground_tick === 0) motion.y = -landing_balloons.location.y / 50;
-        else if (ground_hits < 14 && ground_tick === 0) {
+        if (ground_hits === 0 && ground_tick === 0) {
+            motion.y = -landing_balloons.location.y / 50;
+        } else if (ground_hits < 14 && ground_tick === 0) {
             motion.y *= 0.95;
             motion.y -= 0.08;
         }
-        if (landing_balloons.location.y < 500 && landing_balloons.getVelocity().y == 0) {
+
+        if (landing_balloons.location.y < 500 && landing_balloons.getVelocity().y === 0) {
             ground_tick++;
         }
-        if (ground_tick == 2) {
+
+        if (ground_tick === 2) {
             ground_tick = 0;
             ground_hits++;
             if (ground_hits >= 14) {
@@ -130,8 +185,8 @@ function landing_balloons_motion(player, data, load = true) {
                 dismount(player);
                 landing_balloons.getComponent("minecraft:rideable").ejectRider(player);
                 landing_balloons.triggerEvent("cosmos:rideable_false");
-                save_dynamic_object(landing_balloons, { fuel: data.fuel }, "vehicle_data");
-                set_items_to_vehicle(landing_balloons, size, items_to_set, data.typeId);
+                save_dynamic_object(landing_balloons, { fuel }, "vehicle_data");
+                set_items_to_vehicle(landing_balloons, invKey, items_to_set, rocketTypeId);
 
                 landing_balloons.triggerEvent("cosmos:lander_gravity_enable");
                 system.clearRun(landing_balloons_flight);
@@ -140,6 +195,7 @@ function landing_balloons_motion(player, data, load = true) {
                 motion = get_motion_after_ground_hit(motion, ground_hits);
             }
         }
+
         landing_balloons.setProperty("cosmos:rotation_x", rotation_pitch);
         landing_balloons.setProperty("cosmos:rotation_y", rotation_yaw);
         landing_balloons.clearVelocity();

@@ -113,17 +113,15 @@ export const pickaxes = new Set([
 // export function delay(ticks) {
 //     return new Promise(res => system.runTimeout(res, ticks * 20));
 // }
-export function isUnderground(player) {
-	let block = player.dimension.getTopmostBlock(player.location)
-	if (player.location.y >= block.location.y) return false
-	/*commented until isSolid release 
-	let min = player.dimension.heightRange.min
-	while (!block.isSolid && block.location.y > min) {
-		if (player.location.y >= block.location.y) return false
-		block = block.below()
+export function isUnderground(entity) {
+	if (!entity || !entity.isValid || !entity.dimension) return false;
+	try {
+		const block = entity.dimension.getTopmostBlock(entity.location);
+		if (!block) return false;
+		return entity.location.y < block.location.y;
+	} catch {
+		return false;
 	}
-	*/
-	return true
 }
 
 export function compare_position(a, b) {
@@ -134,17 +132,30 @@ export function compare_position(a, b) {
 export function floor_position({ x, y, z }) {
 	return { x: Math.floor(x), y: Math.floor(y), z: Math.floor(z) };
 }
-export function getPlanetByLocation(location, dimension){
-    if (dimension) {
-        const dimId = typeof dimension === 'string' ? dimension : dimension.id;
-        const entry = ALL_PLANETS.find(p => p.dimensionId === dimId || p.id === dimId.replace("cosmos:", ""));
-        if (entry) return entry.class;
-    }
-    let {x, y, z} = location;
-    return ALL_PLANETS.find((planet) => (
-        x >= planet.range.start.x && x <= planet.range.end.x && 
-        z >= planet.range.start.z && z <= planet.range.end.z)
-    )?.class;
+
+let _planetsByDimId = null;
+function getPlanetMap() {
+	if (!_planetsByDimId) {
+		_planetsByDimId = new Map();
+		for (const p of ALL_PLANETS) {
+			if (p.dimensionId) {
+				_planetsByDimId.set(p.dimensionId, p.class);
+				_planetsByDimId.set(p.dimensionId.replace("cosmos:", ""), p.class);
+			}
+			if (p.id) {
+				_planetsByDimId.set(p.id, p.class);
+			}
+		}
+	}
+	return _planetsByDimId;
+}
+
+// this gets the planet class from its dimension id
+export function getPlanetByLocation(location, dimension) {
+	if (!dimension) return undefined;
+	const dimId = typeof dimension === "string" ? dimension : dimension.id;
+	if (!dimId) return undefined;
+	return getPlanetMap().get(dimId);
 }
 
 /**

@@ -30,12 +30,11 @@ import { fluid_tick_component } from "../core/matter/fluid_network";
 import nasa_workbench_recipes from "../recipes/nasa_workbench";
 import { registerKorolev } from "../planets/korolev.js";
 
-system.beforeEvents.startup.subscribe(({customCommandRegistry, itemComponentRegistry, blockComponentRegistry, dimensionRegistry}) => {
+system.beforeEvents.startup.subscribe(({customCommandRegistry, itemComponentRegistry, blockComponentRegistry}) => {
     const register_block_component = blockComponentRegistry.registerCustomComponent.bind(blockComponentRegistry)
     const register_item_component = itemComponentRegistry.registerCustomComponent.bind(itemComponentRegistry)
     const register_command = customCommandRegistry.registerCommand.bind(customCommandRegistry)
     const register_enum = customCommandRegistry.registerEnum.bind(customCommandRegistry)
-    const register_dimension = dimensionRegistry.registerCustomDimension.bind(dimensionRegistry)
 
     // Block Components
     register_block_component('cosmos:end_cleaner', end_cleaner_component)
@@ -77,12 +76,7 @@ system.beforeEvents.startup.subscribe(({customCommandRegistry, itemComponentRegi
     register_item_component("cosmos:bucket", bucket_component)
     register_item_component("cosmos:volcanic_pickaxe", volcanic_pickaxe_component)
 
-    // Dimensions
-    register_dimension("cosmos:moon")
-    register_dimension("cosmos:mars")
-    register_dimension("cosmos:venus")
-    register_dimension("cosmos:asteroids")
-    register_dimension("cosmos:space_stations")
+    // custom dimensions are registered in planets/dimensions.js
     // Commands
     register_command({
         name: "cosmos:render_distance", 
@@ -92,7 +86,9 @@ system.beforeEvents.startup.subscribe(({customCommandRegistry, itemComponentRegi
     }, 
     ({sourceType, sourceEntity}, chunks) => {
         if(sourceType == "Entity" && sourceEntity.typeId == "minecraft:player") {
-            world.setDynamicProperty("render_distance", chunks);
+            system.run(() => {
+                world.setDynamicProperty("render_distance", chunks);
+            });
         }
     })
 

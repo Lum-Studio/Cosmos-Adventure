@@ -1,6 +1,6 @@
 import * as mc from "@minecraft/server";
 import ALL_PLANETS from "../planets/AllPlanets";
-import { getPlanetByLocation } from "./utils";
+import { ALL_COSMOS_DIMENSION_IDS } from "../planets/dimensions.js";
 
 /**
  * Originally from "ConMaster2112"
@@ -18,6 +18,45 @@ globalThis.Merge = (() => {
 })();
 
 const { world, ItemStack } = mc;
+
+const ALL_WORLD_DIMENSION_IDS = [
+    "minecraft:overworld",
+    "minecraft:nether",
+    "minecraft:the_end",
+    ...ALL_COSMOS_DIMENSION_IDS
+];
+
+// this caches planet lookups by dimension id
+let _planetsByDimId = null;
+let _planetsByKey = null;
+
+function ensurePlanetMaps() {
+    if (_planetsByDimId) return;
+    _planetsByDimId = new Map();
+    _planetsByKey = new Map();
+    for (const planet of ALL_PLANETS) {
+        if (planet.dimensionId) {
+            _planetsByDimId.set(planet.dimensionId, planet.class);
+            _planetsByKey.set(planet.dimensionId, planet.class);
+            _planetsByKey.set(planet.dimensionId.replace("cosmos:", ""), planet.class);
+        }
+        if (planet.id) {
+            _planetsByKey.set(planet.id, planet.class);
+        }
+    }
+    const stations = _planetsByDimId.get("cosmos:space_stations");
+    if (stations) {
+        _planetsByKey.set("station", stations);
+        _planetsByKey.set("space_station", stations);
+    }
+}
+
+function resolvePlanetByDimension(dimension) {
+    const dimId = dimension?.id;
+    if (!dimId) return undefined;
+    ensurePlanetMaps();
+    return _planetsByDimId.get(dimId);
+}
 
 //@ts-expect-error
 Merge(mc.ItemStack.prototype, {
@@ -50,27 +89,15 @@ Merge(mc.Player.prototype, {
     },
 
     getPlanet() {
-        const dimId = this.dimension.id;
-        const entry = ALL_PLANETS.find(p => p.dimensionId === dimId || p.id === dimId.replace("cosmos:", ""));
-        if (entry) return entry.class;
-        if (dimId === "minecraft:the_end") {
-            return getPlanetByLocation(this.location, this.dimension);
-        }
-        return undefined;
+        return resolvePlanetByDimension(this.dimension);
     }
 });
 
 
 //@ts-expect-error
 Merge(mc.Block.prototype, {
-    getPlanet(){
-        const dimId = this.dimension.id;
-        const entry = ALL_PLANETS.find(p => p.dimensionId === dimId || p.id === dimId.replace("cosmos:", ""));
-        if (entry) return entry.class;
-        if (["cosmos:space_stations", "minecraft:the_end"].includes(dimId)) {
-            return getPlanetByLocation(this.location, this.dimension);
-        }
-        return undefined;
+    getPlanet() {
+        return resolvePlanetByDimension(this.dimension);
     },
 });
 
@@ -78,30 +105,30 @@ Merge(mc.Block.prototype, {
 //@ts-expect-error
 Merge(mc.World.prototype, {
     getDims(fn) {
-        // dimension.getEntities returns a entity array, so flatMap to combine it into one array
-        return ['overworld', 'nether', 'the_end', 'cosmos:moon', 'cosmos:mars'].flatMap(dim => {
+        // Iterates all vanilla + all 5 Cosmos custom dimensions
+        return ALL_WORLD_DIMENSION_IDS.flatMap(dim => {
             try {
                 const dimension = this.getDimension(dim);
+                if (!dimension) return [];
                 return fn ? fn(dimension) : dimension;
             } catch (e) {
                 return [];
             }
-        })
+        });
     },
-    getPlanet(type){
-        return ALL_PLANETS.find((planet) => planet.id == type || planet.dimensionId == type)?.class;
+    getAllEntities(options) {
+        return this.getDims(dimension => dimension.getEntities(options));
+    },
+    getPlanet(type) {
+        if (!type) return undefined;
+        ensurePlanetMaps();
+        return _planetsByKey.get(String(type).toLowerCase());
     }
 });
 
 Merge(mc.Entity.prototype, {
-    getPlanet(){
-        const dimId = this.dimension.id;
-        const entry = ALL_PLANETS.find(p => p.dimensionId === dimId || p.id === dimId.replace("cosmos:", ""));
-        if (entry) return entry.class;
-        if (["cosmos:space_stations", "minecraft:the_end"].includes(dimId)) {
-            return getPlanetByLocation(this.location, this.dimension);
-        }
-        return undefined;
+    getPlanet() {
+        return resolvePlanetByDimension(this.dimension);
     },
 });
 
@@ -220,5 +247,5 @@ Merge(mc.Dimension.prototype, {
 ;['__quote', 'anchor', 'big', 'blink', 'bold', 'fixed', 'fontcolor', 'fontsize', 'italics', 'link', 'localeCompare', 'sub', 'sup', 'small', 'strike', 'toLocaleLowerCase', 'toLocaleUpperCase']
     .forEach(key => delete String.prototype[key]);
 
-["decodeURI", "decodeURIComponent", "encodeURI", "encodeURIComponent", "escape", "unescape", "ArrayBuffer", "SharedArrayBuffer", "Uint8ClampedArray", "Int8Array", "Uint8Array", "Int16Array", "Uint16Array", "Int32Array", "Uint32Array", "BigInt64Array", "BigUint64Array", "Float32Array", "Float64Array", "print"]
+["decodeURI", "decodeURIComponent", "encodeURI", "encodeURIComponent", "escape", "unescape", "print"]
     .forEach(key => delete globalThis[key]);
