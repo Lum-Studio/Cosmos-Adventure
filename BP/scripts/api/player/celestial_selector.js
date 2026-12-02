@@ -1,17 +1,44 @@
-import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
+import { ActionFormData, ModalFormData, FormCancelationReason } from "@minecraft/server-ui";
 import { world, system, GameMode } from "@minecraft/server";
 import { get_rocket_data, saved_rocket_items } from "./liftoff";
 import { launch_to_earth } from "../../planets/dimensions/Overworld";
 import {
-	CELESTIAL_TITLE,
 	CELESTIAL_RENAME_TITLE,
-	STATION_PAGE_SIZE,
-	BTN,
-	BODIES,
-	encodeCelestialPayload,
+	MAX_STATIONS,
+	encodeCelestialTitle,
 	decodeButtonAction,
 } from "./celestial_protocol";
 
+// this tracks players who already have a celestial form open
+const formPending = new Set();
+const formShownTick = new Map();
+const OPENING_CLICK_TICKS = 4;
+
+// this shows a form and retries if the player is still busy
+function showFormWithRetry(form, player, retries = 20) {
+	if (!player || !player.isValid) {
+		return Promise.resolve({ canceled: true, cancelationReason: FormCancelationReason.UserClosed });
+	}
+	if (formPending.has(player.id)) {
+		return Promise.resolve({ canceled: true, cancelationReason: FormCancelationReason.UserBusy });
+	}
+	formPending.add(player.id);
+	const attempt = (left) => {
+		if (!player || !player.isValid) {
+			return Promise.resolve({ canceled: true, cancelationReason: FormCancelationReason.UserClosed });
+		}
+		formShownTick.set(player.id, system.currentTick);
+		return form.show(player).then((resp) => {
+			if (resp?.canceled && resp?.cancelationReason === FormCancelationReason.UserBusy && left > 0 && player.isValid) {
+				return new Promise((resolve) => system.runTimeout(() => resolve(attempt(left - 1)), 2));
+			}
+			return resp;
+		});
+	};
+	return attempt(retries).finally(() => formPending.delete(player.id));
+}
+
+// this loads all saved space stations from world properties
 function loadSpaceStations() {
 	try {
 		const raw = world.getDynamicProperty("all_space_stations");
@@ -23,6 +50,7 @@ function loadSpaceStations() {
 	}
 }
 
+// this checks if the player has enough items to build a space station
 function readInventory(player) {
 	if (player.getGameMode() === GameMode.Creative) {
 		return { aluminum: true, wafer: true, tin: true, iron: true };
@@ -52,20 +80,18 @@ function readInventory(player) {
 	};
 }
 
-function canBodyLaunch(bodyId, tier, stationSelected) {
-	if (!bodyId || !BODIES[bodyId]) return false;
-	const body = BODIES[bodyId];
-	if (!body.reachable) return false;
-	if (body.isSatellite) return Boolean(stationSelected) && tier >= body.tier;
-	return body.tier > 0 && tier >= body.tier;
-}
-
+// this trims long station names to fit in the list
 function truncateStationName(name) {
 	const clean = String(name ?? "").replace(/[\r\n]/g, " ").trim();
 	if (clean.length <= 18) return clean;
 	return clean.slice(0, 15) + "...";
 }
 
+function reopenDeferred(player, nextState) {
+	system.run(() => showCelestialScreen(player, nextState));
+}
+
+// this builds and opens the celestial selector form
 function showCelestialScreen(player, uiState) {
 	if (!player || !player.isValid) return;
 
@@ -74,96 +100,61 @@ function showCelestialScreen(player, uiState) {
 	const mapMode = Boolean(uiState.mapMode);
 
 	const spaceStations = loadSpaceStations();
-	const stationOwners = Object.keys(spaceStations);
-	const hasStations = stationOwners.length > 0;
+	const allOwners = Object.keys(spaceStations);
+	const stationOwners = allOwners.slice(0, MAX_STATIONS);
 	const playerHasStation = player.nameTag in spaceStations;
-
-	// Sanitize state against current world stations
-	let sel = uiState.sel && BODIES[uiState.sel] ? uiState.sel : null;
-	let state = sel ? (uiState.state === 2 ? 2 : 1) : 0;
-	let zoom = uiState.zoom && BODIES[uiState.zoom] && !BODIES[uiState.zoom].isChild ? uiState.zoom : null;
-	let selectedStationOwner = uiState.selectedStationOwner || "";
-	let stationOffset = Math.max(0, Number(uiState.stationOffset) || 0);
-
-	if (sel === "station" && !hasStations) {
-		sel = "overworld";
-		zoom = "overworld";
-		state = 2;
-		selectedStationOwner = "";
-	}
-	if (selectedStationOwner && !(selectedStationOwner in spaceStations)) {
-		selectedStationOwner = "";
-	}
-	if (sel === "station" && !selectedStationOwner && stationOwners.length === 1) {
-		// Java GuiCelestialSelection.java L1030-1034: auto-select the sole station
-		selectedStationOwner = stationOwners[0];
-	}
-	const maxOffset = Math.max(0, stationOwners.length - STATION_PAGE_SIZE);
-	if (stationOffset > maxOffset) stationOffset = maxOffset;
-
-	const visibleOwners = stationOwners.slice(stationOffset, stationOffset + STATION_PAGE_SIZE);
-	const stationSelSlot = sel === "station" && selectedStationOwner
-		? visibleOwners.indexOf(selectedStationOwner)
-		: -1;
-	const stationSel = sel === "station" && Boolean(selectedStationOwner) && (selectedStationOwner in spaceStations);
-	const ownsStation = stationSel && selectedStationOwner === player.nameTag;
 
 	const inv = readInventory(player);
 	const canAfford = inv.aluminum && inv.wafer && inv.tin && inv.iron;
-	const canCreate = sel === "overworld" && !playerHasStation && !mapMode;
-	const canLaunch = !mapMode && canBodyLaunch(sel, tier, stationSel);
-	const canScrollUp = stationOffset > 0;
-	const canScrollDown = stationOffset + STATION_PAGE_SIZE < stationOwners.length;
+	const canCreateOverworld = !playerHasStation && !mapMode && allOwners.length < MAX_STATIONS;
 
-	const payload = encodeCelestialPayload({
+	const slotOwned = Array.from({ length: MAX_STATIONS }, (_, i) =>
+		i < stationOwners.length && stationOwners[i] === player.nameTag
+	);
+
+	const encodedTitle = encodeCelestialTitle({
 		tier,
-		sel,
-		state,
-		zoom,
 		mapMode,
-		canLaunch,
-		canCreate,
+		canCreateOverworld,
 		hasAl: inv.aluminum,
 		hasWf: inv.wafer,
 		hasTn: inv.tin,
 		hasIr: inv.iron,
 		canAfford,
-		hasStations,
-		stationSel,
-		ownsStation,
-		canScrollUp,
-		canScrollDown,
-		stationPageCount: visibleOwners.length,
-		stationSelSlot,
-		ownerName: stationSel ? selectedStationOwner : "",
+		stationCount: stationOwners.length,
+		slotOwned,
 	});
 
-	const nextBase = {
-		tier,
-		calledViaCommand,
-		mapMode,
-		sel,
-		state,
-		zoom,
-		selectedStationOwner,
-		stationOffset,
-	};
+	const baseState = { tier, calledViaCommand, mapMode };
 
 	const form = new ActionFormData()
-		.title(CELESTIAL_TITLE)
-		.body(payload);
+		.title(encodedTitle)
+		.body("")
+		// planet launch, create station, and exit buttons
+		.button("Launch Overworld")
+		.button("Launch Moon")
+		.button("Launch Mars")
+		.button("Launch Venus")
+		.button("Launch Asteroids")
+		.button("Create Space Station")
+		.button("Exit");
 
-	// Populate fixed button indices 0..38 matching celestial_protocol.js
-	for (let i = 0; i < BTN.stationSlotBase; i++) {
-		form.button(`b${i}`);
-	}
-	for (let slot = 0; slot < STATION_PAGE_SIZE; slot++) {
-		const ownerKey = visibleOwners[slot];
-		const stName = ownerKey ? truncateStationName(spaceStations[ownerKey]?.name || `${ownerKey}'s Space Station`) : "";
+	// station launch buttons and list row labels
+	for (let slot = 0; slot < MAX_STATIONS; slot++) {
+		const ownerKey = stationOwners[slot];
+		const stName = ownerKey
+			? "§r" + truncateStationName(spaceStations[ownerKey]?.name || `${ownerKey}'s Space Station`)
+			: "";
 		form.button(stName);
 	}
 
-	form.show(player).then((response) => {
+	// station rename buttons and owner labels
+	for (let slot = 0; slot < MAX_STATIONS; slot++) {
+		const ownerKey = stationOwners[slot];
+		form.button(ownerKey ? "§r" + ownerKey : "");
+	}
+
+	showFormWithRetry(form, player).then((response) => {
 		if (!player || !player.isValid) return;
 
 		if (response.canceled || response.selection === undefined) {
@@ -173,7 +164,7 @@ function showCelestialScreen(player, uiState) {
 			}
 			const riding = player.getComponent("minecraft:riding");
 			if (riding?.entityRidingOn?.isValid) {
-				showCelestialScreen(player, nextBase);
+				reopenDeferred(player, baseState);
 			} else {
 				player.setDynamicProperty("in_celestial_selector", undefined);
 			}
@@ -186,188 +177,78 @@ function showCelestialScreen(player, uiState) {
 				player.setDynamicProperty("in_celestial_selector", undefined);
 				return;
 
-			case "unselect":
-				showCelestialScreen(player, {
-					...nextBase,
-					sel: null,
-					state: 0,
-					zoom: null,
-					selectedStationOwner: "",
-					stationOffset: 0,
-				});
-				return;
-
-			case "grandparent_back":
-				showCelestialScreen(player, {
-					...nextBase,
-					sel: null,
-					state: 0,
-					zoom: null,
-					selectedStationOwner: "",
-					stationOffset: 0,
-				});
-				return;
-
-			case "parent_select":
-				showCelestialScreen(player, {
-					...nextBase,
-					sel: "overworld",
-					state: 2,
-					zoom: "overworld",
-					selectedStationOwner: "",
-				});
-				return;
-
-			case "body": {
-				const target = BODIES[action.id];
-				if (!target) {
-					showCelestialScreen(player, nextBase);
+			case "launch_body":
+				if (!mapMode && tier >= action.tier) {
+					launch(player, action.name, calledViaCommand);
 					return;
 				}
-				if (target.isChild) {
-					if (target.isSatellite && !hasStations) {
-						showCelestialScreen(player, nextBase);
-						return;
-					}
-					let nextOwner = target.isSatellite ? selectedStationOwner : "";
-					if (target.isSatellite && !nextOwner && stationOwners.length === 1) {
-						nextOwner = stationOwners[0];
-					}
-					showCelestialScreen(player, {
-						...nextBase,
-						sel: target.id,
-						state: 2,
-						zoom: target.parent,
-						selectedStationOwner: nextOwner,
-						stationOffset: target.isSatellite ? stationOffset : 0,
-					});
+				reopenDeferred(player, baseState);
+				return;
+
+			case "launch_station": {
+				if (mapMode) {
+					reopenDeferred(player, baseState);
 					return;
 				}
-				// Planet click: first click selects, second click zooms (Java L1096-1114)
-				if (zoom === target.id) {
-					showCelestialScreen(player, {
-						...nextBase,
-						sel: target.id,
-						state: 2,
-						zoom: target.id,
-						selectedStationOwner: "",
-					});
-				} else if (sel === target.id && state === 1) {
-					showCelestialScreen(player, {
-						...nextBase,
-						sel: target.id,
-						state: 2,
-						zoom: target.id,
-						selectedStationOwner: "",
-					});
-				} else {
-					showCelestialScreen(player, {
-						...nextBase,
-						sel: target.id,
-						state: 1,
-						zoom: null,
-						selectedStationOwner: "",
-					});
+				const ownerKey = stationOwners[action.slot];
+				const liveStations = loadSpaceStations();
+				const st = ownerKey ? liveStations[ownerKey] : undefined;
+				if (st) {
+					launch_to_station(player, st, liveStations, calledViaCommand);
+					return;
 				}
+				reopenDeferred(player, baseState);
 				return;
 			}
-
-			case "select_station": {
-				const pickedOwner = visibleOwners[action.slot];
-				if (pickedOwner && pickedOwner in spaceStations) {
-					showCelestialScreen(player, {
-						...nextBase,
-						sel: "station",
-						state: 2,
-						zoom: "overworld",
-						selectedStationOwner: pickedOwner,
-					});
-				} else {
-					showCelestialScreen(player, nextBase);
-				}
-				return;
-			}
-
-			case "scroll_up":
-				showCelestialScreen(player, {
-					...nextBase,
-					stationOffset: Math.max(0, stationOffset - 1),
-				});
-				return;
-
-			case "scroll_down":
-				showCelestialScreen(player, {
-					...nextBase,
-					stationOffset: Math.min(maxOffset, stationOffset + 1),
-				});
-				return;
 
 			case "create_station":
-				if (canCreate && canAfford) {
+				if (canCreateOverworld && canAfford) {
 					create_station(player);
-					showCelestialScreen(player, {
-						...nextBase,
-						sel: "overworld",
-						state: 2,
-						zoom: "overworld",
-						selectedStationOwner: player.nameTag,
-					});
-				} else {
-					showCelestialScreen(player, nextBase);
 				}
+				reopenDeferred(player, baseState);
 				return;
 
-			case "rename_station":
-				if (ownsStation && spaceStations[selectedStationOwner]) {
-					openRenameModal(player, nextBase, selectedStationOwner, spaceStations[selectedStationOwner].name);
+			case "rename_station": {
+				const ownerKey = stationOwners[action.slot];
+				const liveStations = loadSpaceStations();
+				if (ownerKey && ownerKey === player.nameTag && liveStations[ownerKey]) {
+					const curName = liveStations[ownerKey].name;
+					system.run(() => openRenameModal(player, baseState, ownerKey, curName));
 				} else {
-					showCelestialScreen(player, nextBase);
+					reopenDeferred(player, baseState);
 				}
 				return;
-
-			case "launch":
-				if (!canLaunch) {
-					showCelestialScreen(player, nextBase);
-					return;
-				}
-				if (sel === "station") {
-					const st = spaceStations[selectedStationOwner];
-					if (st) {
-						launch_to_station(player, st, spaceStations, calledViaCommand);
-						return;
-					}
-					showCelestialScreen(player, nextBase);
-					return;
-				}
-				if (sel && BODIES[sel]) {
-					launch(player, BODIES[sel].name, calledViaCommand);
-					return;
-				}
-				showCelestialScreen(player, nextBase);
-				return;
+			}
 
 			default:
-				showCelestialScreen(player, nextBase);
+				reopenDeferred(player, baseState);
 		}
 	});
 }
 
+// this opens the popup modal to rename a space station
 function openRenameModal(player, uiState, ownerKey, currentName) {
 	if (!player || !player.isValid) return;
 	if (ownerKey !== player.nameTag) {
-		showCelestialScreen(player, uiState);
+		reopenDeferred(player, uiState);
 		return;
 	}
 
 	const modal = new ModalFormData()
 		.title(CELESTIAL_RENAME_TITLE)
 		.textField("", "Station Name", { defaultValue: String(currentName ?? "") })
-		.toggle("Cancel", { defaultValue: false });
+		.toggle("Cancel", { defaultValue: false })
+		.submitButton("");
 
-	modal.show(player).then((response) => {
+	showFormWithRetry(modal, player).then((response) => {
 		if (!player || !player.isValid) return;
 		if (response.canceled || !response.formValues) {
-			showCelestialScreen(player, uiState);
+			reopenDeferred(player, uiState);
+			return;
+		}
+		// ignore instant submits triggered by the click that opened the modal
+		if (system.currentTick - (formShownTick.get(player.id) ?? -99) < OPENING_CLICK_TICKS) {
+			system.run(() => openRenameModal(player, uiState, ownerKey, currentName));
 			return;
 		}
 		const [rawName, canceled] = response.formValues;
@@ -381,7 +262,7 @@ function openRenameModal(player, uiState, ownerKey, currentName) {
 				}
 			}
 		}
-		showCelestialScreen(player, uiState);
+		reopenDeferred(player, uiState);
 	});
 }
 
@@ -390,14 +271,10 @@ export function select_solar_system(player, tier = 1, calledViaCommand = false, 
 		tier,
 		calledViaCommand,
 		mapMode,
-		sel: null,
-		state: 0,
-		zoom: null,
-		selectedStationOwner: "",
-		stationOffset: 0,
 	});
 }
 
+// this launches the player and rocket to the selected planet
 function launch(player, planet, calledViaCommand) {
 	player.setDynamicProperty("in_celestial_selector", undefined);
 	planet = planet.toLowerCase();
@@ -416,6 +293,7 @@ function launch(player, planet, calledViaCommand) {
 	else if (planet === "overworld") launch_to_earth(player, rocket_data);
 }
 
+// this launches the player to a space station
 function launch_to_station(player, station, station_object, calledViaCommand) {
 	player.setDynamicProperty("in_celestial_selector", undefined);
 
@@ -437,6 +315,7 @@ function launch_to_station(player, station, station_object, calledViaCommand) {
 	world.setDynamicProperty("all_space_stations", JSON.stringify(station_object));
 }
 
+// this creates a new space station and clears the crafting materials
 function create_station(player) {
 	const space_stations = loadSpaceStations();
 	if (player.nameTag in space_stations) return;
@@ -455,6 +334,7 @@ function create_station(player) {
 	}
 }
 
+// this hides the hud, fades the screen, and opens the celestial selector
 export function start_celestial_selector(player, tier = 1, calledViaCommand = false) {
 	player.setDynamicProperty("in_celestial_selector", true);
 	player.runCommand("hud @s hide all");
