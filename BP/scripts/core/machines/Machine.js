@@ -308,14 +308,6 @@ const CATCHUP_PER_FRAME = 20;
  * lag spikes. Also runs `hopper_interactions()` every 8th replayed tick to maintain
  * item flow through hopper chains during catch-up.
  *
- * **Critical: system.currentTick spoofing**
- * Many machine `onTick()` methods use `system.currentTick % N` for rate-limiting
- * (e.g. fluids.js uses `% 20`, Refinery uses `% 2`, OxygenCollector uses `% 10`).
- * During catch-up, all iterations run in the same real tick, so `system.currentTick`
- * would be constant — breaking ALL rate-limited operations. To fix this, we
- * temporarily override `system.currentTick` to simulate advancing time, incrementing
- * by 1 for each replayed tick. The real value is restored after each frame batch.
- *
  * The interval auto-cancels via `system.clearRun()` when:
  * - All elapsed ticks have been replayed
  * - The machine entity becomes invalid (broken/removed)
@@ -330,22 +322,16 @@ const CATCHUP_PER_FRAME = 20;
  * @param {number} elapsedTicks - Number of ticks the machine was dormant
  * @param {number} sleepTick - The tick when the machine went dormant (used to reconstruct virtual tick values)
  */
-function start_catchup(machineEntity, block, data, elapsedTicks, sleepTick) {
+function start_catchup(machineEntity, block, data, elapsedTicks) {
 	const total = Math.min(elapsedTicks, MAX_CATCHUP_TICKS);
 	let done = 0;
 	const handle = system.runInterval(() => {
 		if (!machineEntity.isValid) { system.clearRun(handle); return; }
 
-		// Spoof system.currentTick so rate-limiting (% 2, % 8, % 10, % 20) works correctly
-		const realTick = system.currentTick;
 		for (let i = 0; i < CATCHUP_PER_FRAME && done < total; i++, done++) {
-			system.currentTick = sleepTick + done;
 			data.onTick(machineEntity, block);
-			// Simulate hopper interactions at the same rate as live ticking (every 8 ticks)
 			if (done % 8 === 0) hopper_interactions(block, machineEntity, data);
 		}
-		// Restore real tick value
-		system.currentTick = realTick;
 
 		if (done >= total) system.clearRun(handle);
 	});
