@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cosmos:sky_box",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "moon": "textures/cosmos/sky/moon",
+        "mars": "textures/cosmos/sky/mars",
+        "venus": "textures/cosmos/sky/venus",
+        "asteroids": "textures/cosmos/sky/asteroids",
+        "space_stations": "textures/cosmos/sky/space_stations"
+      },
+      "geometry": {
+        "default": "geometry.cosmos.sky_box"
+      },
+      "render_controllers": [
+        "controller.render.cosmos.sky_box"
+      ],
+      "animations": {
+        "scale": "animation.cosmos.sky_box.scale"
+      },
+      "scripts": {
+        "animate": [
+          "scale"
+        ]
+      }
+    }
+  }
+}

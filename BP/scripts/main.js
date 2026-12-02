@@ -25,9 +25,11 @@ import { registerDimensions } from "./planets/dimensions.js"
 import { startWorldgenCoordinator } from "./planets/worldgen.js"
 import { startVoidRecoveryLoop } from "./planets/teleport.js"
 import { startFogManager } from "./planets/fog_manager.js"
+import { startSkyboxManager } from "./planets/skybox.js"
 
 // this registers custom dimensions and starts planet systems
 registerDimensions();
 startWorldgenCoordinator();
 startVoidRecoveryLoop();
 startFogManager();
+startSkyboxManager();

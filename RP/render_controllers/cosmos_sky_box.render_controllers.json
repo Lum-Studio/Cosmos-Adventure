@@ -1,0 +1,35 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.cosmos.sky_box": {
+      "arrays": {
+        "textures": {
+          "Array.skies": [
+            "Texture.moon",
+            "Texture.mars",
+            "Texture.venus",
+            "Texture.asteroids",
+            "Texture.space_stations"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skies[math.clamp(q.property('cosmos:sky') - 1, 0, 4)]"
+      ],
+      "part_visibility": [
+        {
+          "*": "q.property('cosmos:sky') > 0"
+        }
+      ],
+      "ignore_lighting": true,
+      "is_hurt_color": {},
+      "on_fire_color": {}
+    }
+  }
+}

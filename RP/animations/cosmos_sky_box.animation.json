@@ -1,0 +1,29 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.cosmos.sky_box.scale": {
+      "loop": true,
+      "bones": {
+        "sky": {
+          "scale": [
+            "math.clamp((q.has_property('cosmos:sky_k') ? q.property('cosmos:sky_k') : 8.75) * q.client_max_render_distance, 32.0, 72.0)",
+            "math.clamp((q.has_property('cosmos:sky_k') ? q.property('cosmos:sky_k') : 8.75) * q.client_max_render_distance, 32.0, 72.0)",
+            "math.clamp((q.has_property('cosmos:sky_k') ? q.property('cosmos:sky_k') : 8.75) * q.client_max_render_distance, 32.0, 72.0)"
+          ]
+        },
+        "sun": {
+          "rotation": [
+            0,
+            0,
+            "q.time_of_day * 360.0"
+          ],
+          "scale": [
+            "q.property('cosmos:sky') > 0 ? 1.0 : 0.0",
+            "q.property('cosmos:sky') > 0 ? 1.0 : 0.0",
+            "q.property('cosmos:sky') > 0 ? 1.0 : 0.0"
+          ]
+        }
+      }
+    }
+  }
+}
