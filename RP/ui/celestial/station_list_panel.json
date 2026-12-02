@@ -1,187 +1,4544 @@
 {
   "namespace": "celestial",
-  "station_list_panel": {
-    "type": "image",
-    "texture": "textures/ui/cosmos/celestial_selector/launch_button_holder",
-    "color": [
-      0,
-      0.5,
-      1
-    ],
+  "right_station_panel": {
+    "type": "panel",
     "size": [
-      95,
-      80
+      100,
+      175
     ],
     "anchor_from": "top_right",
     "anchor_to": "top_right",
     "offset": [
-      -5,
-      147
+      0,
+      0
     ],
-    "layer": 8,
+    "layer": 12,
     "bindings": [
       {
-        "binding_type": "view",
-        "source_control_name": "zoom_toggle_overworld",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#overworld_zoomed"
+        "binding_name": "#form_text"
       },
       {
         "binding_type": "view",
-        "source_property_name": "(#overworld_zoomed and not (#form_text - 'Station' = #form_text))",
+        "source_property_name": "((('%.5s' * #form_text) - ('%.4s' * #form_text)) = 'b')",
         "target_property_name": "#visible"
       }
     ],
     "controls": [
       {
-        "title": {
-          "type": "label",
-          "text": "Space Stations",
-          "size": [
-            "100%",
-            10
-          ],
-          "offset": [
-            0,
-            4
-          ],
-          "anchor_from": "top_middle",
-          "anchor_to": "top_middle",
-          "text_alignment": "center",
-          "layer": 9
-        }
-      },
-      {
-        "list_content": {
+        "station_launch_wrap": {
           "type": "panel",
           "size": [
-            85,
-            60
+            74,
+            11
           ],
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
           "offset": [
             0,
-            15
+            0
           ],
-          "anchor_from": "top_middle",
-          "anchor_to": "top_middle",
-          "layer": 9,
+          "layer": 14,
           "controls": [
             {
-              "station_list_content@celestial.station_list_content": {}
-            }
-          ]
-        }
-      }
-    ]
-  },
-  "station_list_content": {
-    "type": "stack_panel",
-    "orientation": "vertical",
-    "size": [
-      "100%",
-      "default"
-    ],
-    "controls": [
-      {
-        "stations_collection": {
-          "type": "stack_panel",
-          "orientation": "vertical",
-          "size": [
-            "100%",
-            "default"
-          ],
-          "collection_name": "form_buttons",
-          "factory": {
-            "name": "buttons",
-            "control_name": "celestial.station_list_item"
-          },
-          "bindings": [
+              "launch_green": {
+                "type": "collection_panel",
+                "collection_name": "form_buttons",
+                "size": [
+                  74,
+                  11
+                ],
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "offset": [
+                  0,
+                  0
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "btn": {
+                      "type": "button",
+                      "size": [
+                        74,
+                        11
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "collection_index": 25,
+                      "focus_enabled": true,
+                      "default_control": "default",
+                      "hover_control": "hover",
+                      "pressed_control": "pressed",
+                      "sound_name": "random.click",
+                      "button_mappings": [
+                        {
+                          "from_button_id": "button.menu_select",
+                          "to_button_id": "button.form_button_click",
+                          "mapping_type": "pressed"
+                        },
+                        {
+                          "from_button_id": "button.menu_ok",
+                          "to_button_id": "button.form_button_click",
+                          "mapping_type": "focused"
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                            "size": [
+                              74,
+                              11
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "uv": [
+                              0,
+                              0
+                            ],
+                            "uv_size": [
+                              148,
+                              22
+                            ],
+                            "color": [
+                              0,
+                              1,
+                              0
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "image",
+                            "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                            "size": [
+                              74,
+                              11
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "uv": [
+                              0,
+                              0
+                            ],
+                            "uv_size": [
+                              148,
+                              22
+                            ],
+                            "color": [
+                              0.35,
+                              1,
+                              0.35
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                            "size": [
+                              74,
+                              11
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "uv": [
+                              0,
+                              0
+                            ],
+                            "uv_size": [
+                              148,
+                              22
+                            ],
+                            "color": [
+                              0.35,
+                              1,
+                              0.35
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "lbl": {
+                            "type": "label",
+                            "text": "LAUNCH",
+                            "color": [
+                              1,
+                              1,
+                              1
+                            ],
+                            "shadow": false,
+                            "text_alignment": "center",
+                            "size": [
+                              74,
+                              9
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              -3,
+                              2
+                            ],
+                            "layer": 3
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#form_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(((('%.8s' * #form_text) - ('%.7s' * #form_text)) = '0') and ((('%.9s' * #form_text) - ('%.8s' * #form_text)) = '1'))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
             {
-              "binding_name": "#form_button_length",
-              "binding_name_override": "#collection_length"
+              "launch_red": {
+                "type": "image",
+                "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                "size": [
+                  74,
+                  11
+                ],
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "offset": [
+                  0,
+                  0
+                ],
+                "uv": [
+                  0,
+                  0
+                ],
+                "uv_size": [
+                  148,
+                  22
+                ],
+                "color": [
+                  1,
+                  0,
+                  0
+                ],
+                "layer": 2,
+                "bindings": [
+                  {
+                    "binding_name": "#form_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(((('%.8s' * #form_text) - ('%.7s' * #form_text)) = '0') and ((('%.9s' * #form_text) - ('%.8s' * #form_text)) = '0'))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "lbl": {
+                      "type": "label",
+                      "text": "LAUNCH",
+                      "color": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "shadow": false,
+                      "text_alignment": "center",
+                      "size": [
+                        74,
+                        9
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        -3,
+                        2
+                      ],
+                      "layer": 3
+                    }
+                  }
+                ]
+              }
             }
           ]
         }
-      }
-    ]
-  },
-  "station_list_item@cosmos.button": {
-    "size": [
-      85,
-      14
-    ],
-    "bindings": [
-      {
-        "binding_type": "collection_details",
-        "binding_collection_name": "form_buttons"
       },
       {
-        "binding_name": "#form_button_text",
-        "binding_type": "collection",
-        "binding_collection_name": "form_buttons"
-      },
-      {
-        "binding_type": "view",
-        "source_property_name": "(not (#form_button_text - 'Launch to ' = #form_button_text) and (#form_button_text - 'Overworld' = #form_button_text) and (#form_button_text - 'Moon' = #form_button_text) and (#form_button_text - 'Mars' = #form_button_text) and (#form_button_text - 'Venus' = #form_button_text) and (#form_button_text - 'Asteroids' = #form_button_text))",
-        "target_property_name": "#visible"
-      }
-    ],
-    "$action": "button.form_button_click",
-    "controls": [
-      {
-        "default": {
+        "owner_empty": {
           "type": "image",
-          "texture": "textures/ui/cosmos/celestial_selector/station_list_item",
+          "texture": "textures/ui/cosmos/celestial_selector/celestialselection1",
+          "size": [
+            95,
+            53
+          ],
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": [
+            0,
+            0
+          ],
+          "uv": [
+            95,
+            186
+          ],
+          "uv_size": [
+            95,
+            53
+          ],
           "color": [
             0,
             0.6,
             1
           ],
-          "size": [
-            85,
-            12
-          ],
-          "layer": 2
-        }
-      },
-      {
-        "hover": {
-          "type": "image",
-          "texture": "textures/ui/cosmos/celestial_selector/station_list_item",
-          "color": [
-            0,
-            0.8,
-            1
-          ],
-          "size": [
-            85,
-            12
-          ],
-          "layer": 2
-        }
-      },
-      {
-        "label": {
-          "type": "label",
-          "text": "#name",
-          "color": [
-            1,
-            1,
-            1
-          ],
-          "size": [
-            "100% - 6px",
-            10
-          ],
-          "anchor_from": "center",
-          "anchor_to": "center",
-          "text_alignment": "center",
-          "layer": 3,
+          "layer": 2,
           "bindings": [
             {
+              "binding_name": "#form_text"
+            },
+            {
               "binding_type": "view",
-              "source_property_name": "(#form_button_text - 'Launch to ')",
-              "target_property_name": "#name"
+              "source_property_name": "((('%.17s' * #form_text) - ('%.16s' * #form_text)) = '0')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "prompt_lbl": {
+                "type": "label",
+                "text": "Select a Space Station",
+                "color": [
+                  1,
+                  1,
+                  1
+                ],
+                "shadow": false,
+                "text_alignment": "center",
+                "size": [
+                  91,
+                  20
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  2,
+                  19
+                ],
+                "layer": 3
+              }
+            }
+          ]
+        }
+      },
+      {
+        "owner_filled": {
+          "type": "image",
+          "texture": "textures/ui/cosmos/celestial_selector/celestialselection1",
+          "size": [
+            95,
+            53
+          ],
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": [
+            0,
+            0
+          ],
+          "uv": [
+            0,
+            186
+          ],
+          "uv_size": [
+            95,
+            53
+          ],
+          "color": [
+            0,
+            0.6,
+            1
+          ],
+          "layer": 2,
+          "bindings": [
+            {
+              "binding_name": "#form_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.17s' * #form_text) - ('%.16s' * #form_text)) = '1')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "owner_hdr": {
+                "type": "label",
+                "text": "Owner:",
+                "color": [
+                  1,
+                  1,
+                  1
+                ],
+                "shadow": false,
+                "text_alignment": "left",
+                "size": [
+                  80,
+                  9
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  10,
+                  18
+                ],
+                "layer": 3
+              }
+            },
+            {
+              "owner_val": {
+                "type": "label",
+                "text": "#text",
+                "color": [
+                  1,
+                  1,
+                  1
+                ],
+                "shadow": false,
+                "text_alignment": "center",
+                "size": [
+                  89,
+                  9
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  3,
+                  30
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#form_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_text - ('%.22s' * #form_text))",
+                    "target_property_name": "#text"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "scroll_up_active": {
+          "type": "collection_panel",
+          "collection_name": "form_buttons",
+          "size": [
+            61,
+            4
+          ],
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": [
+            -24,
+            45
+          ],
+          "layer": 5,
+          "controls": [
+            {
+              "btn": {
+                "type": "button",
+                "size": [
+                  61,
+                  4
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "collection_index": 29,
+                "focus_enabled": true,
+                "default_control": "default",
+                "hover_control": "hover",
+                "pressed_control": "pressed",
+                "sound_name": "random.click",
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "pressed"
+                  },
+                  {
+                    "from_button_id": "button.menu_ok",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "focused"
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ],
+                "controls": [
+                  {
+                    "default": {
+                      "type": "image",
+                      "texture": "textures/ui/cosmos/celestial_selector/celestialselection1",
+                      "size": [
+                        61,
+                        4
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "uv": [
+                        0,
+                        239
+                      ],
+                      "uv_size": [
+                        61,
+                        4
+                      ],
+                      "color": [
+                        0,
+                        0.6,
+                        1
+                      ],
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "hover": {
+                      "type": "image",
+                      "texture": "textures/ui/cosmos/celestial_selector/celestialselection1",
+                      "size": [
+                        61,
+                        4
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "uv": [
+                        0,
+                        239
+                      ],
+                      "uv_size": [
+                        61,
+                        4
+                      ],
+                      "color": [
+                        0.25,
+                        0.85,
+                        1
+                      ],
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "pressed": {
+                      "type": "image",
+                      "texture": "textures/ui/cosmos/celestial_selector/celestialselection1",
+                      "size": [
+                        61,
+                        4
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "uv": [
+                        0,
+                        239
+                      ],
+                      "uv_size": [
+                        61,
+                        4
+                      ],
+                      "color": [
+                        0.6,
+                        1,
+                        1
+                      ],
+                      "layer": 1
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_name": "#form_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.19s' * #form_text) - ('%.18s' * #form_text)) = '1')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "scroll_up_disabled": {
+          "type": "image",
+          "texture": "textures/ui/cosmos/celestial_selector/celestialselection1",
+          "size": [
+            61,
+            4
+          ],
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": [
+            -24,
+            45
+          ],
+          "uv": [
+            0,
+            239
+          ],
+          "uv_size": [
+            61,
+            4
+          ],
+          "color": [
+            0.65,
+            0.65,
+            0.65
+          ],
+          "layer": 5,
+          "bindings": [
+            {
+              "binding_name": "#form_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.19s' * #form_text) - ('%.18s' * #form_text)) = '0')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "station_list_stack": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "size": [
+            100,
+            118
+          ],
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": [
+            0,
+            50
+          ],
+          "layer": 6,
+          "controls": [
+            {
+              "station_slot_0": {
+                "type": "panel",
+                "size": [
+                  100,
+                  14
+                ],
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "offset": [
+                  0,
+                  0
+                ],
+                "layer": 4,
+                "bindings": [
+                  {
+                    "binding_name": "#form_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(((((((((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '1') or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '2')) or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '3')) or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '4')) or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '5')) or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '6')) or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '7')) or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '8'))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "unselected": {
+                      "type": "collection_panel",
+                      "collection_name": "form_buttons",
+                      "size": [
+                        93,
+                        12
+                      ],
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [
+                        -2,
+                        0
+                      ],
+                      "layer": 4,
+                      "controls": [
+                        {
+                          "btn": {
+                            "type": "button",
+                            "size": [
+                              93,
+                              12
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "collection_index": 31,
+                            "focus_enabled": true,
+                            "default_control": "default",
+                            "hover_control": "hover",
+                            "pressed_control": "pressed",
+                            "sound_name": "random.click",
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "pressed"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "focused"
+                              }
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "collection_details",
+                                "binding_collection_name": "form_buttons"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "default": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0,
+                                    0.6,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hover": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.25,
+                                    0.85,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "pressed": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "name_clip": {
+                                  "type": "panel",
+                                  "size": [
+                                    82,
+                                    10
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    7,
+                                    2
+                                  ],
+                                  "clips_children": true,
+                                  "layer": 3,
+                                  "controls": [
+                                    {
+                                      "name_lbl": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          1,
+                                          1,
+                                          1
+                                        ],
+                                        "shadow": false,
+                                        "text_alignment": "left",
+                                        "size": [
+                                          82,
+                                          9
+                                        ],
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "offset": [
+                                          0,
+                                          0
+                                        ],
+                                        "layer": 3,
+                                        "bindings": [
+                                          {
+                                            "binding_type": "collection_details",
+                                            "binding_collection_name": "form_buttons"
+                                          },
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((('%.22s' * #form_text) - ('%.21s' * #form_text)) = '0'))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "selected": {
+                      "type": "collection_panel",
+                      "collection_name": "form_buttons",
+                      "size": [
+                        93,
+                        12
+                      ],
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [
+                        -7,
+                        0
+                      ],
+                      "layer": 4,
+                      "controls": [
+                        {
+                          "btn": {
+                            "type": "button",
+                            "size": [
+                              93,
+                              12
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "collection_index": 31,
+                            "focus_enabled": true,
+                            "default_control": "default",
+                            "hover_control": "hover",
+                            "pressed_control": "pressed",
+                            "sound_name": "random.click",
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "pressed"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "focused"
+                              }
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "collection_details",
+                                "binding_collection_name": "form_buttons"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "default": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hover": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "pressed": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "name_clip": {
+                                  "type": "panel",
+                                  "size": [
+                                    82,
+                                    10
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    7,
+                                    2
+                                  ],
+                                  "clips_children": true,
+                                  "layer": 3,
+                                  "controls": [
+                                    {
+                                      "name_lbl": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          1,
+                                          1,
+                                          1
+                                        ],
+                                        "shadow": false,
+                                        "text_alignment": "left",
+                                        "size": [
+                                          82,
+                                          9
+                                        ],
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "offset": [
+                                          0,
+                                          0
+                                        ],
+                                        "layer": 3,
+                                        "bindings": [
+                                          {
+                                            "binding_type": "collection_details",
+                                            "binding_collection_name": "form_buttons"
+                                          },
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((('%.22s' * #form_text) - ('%.21s' * #form_text)) = '0')",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "station_slot_1": {
+                "type": "panel",
+                "size": [
+                  100,
+                  14
+                ],
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "offset": [
+                  0,
+                  0
+                ],
+                "layer": 4,
+                "bindings": [
+                  {
+                    "binding_name": "#form_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((((((((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '2') or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '3')) or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '4')) or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '5')) or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '6')) or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '7')) or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '8'))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "unselected": {
+                      "type": "collection_panel",
+                      "collection_name": "form_buttons",
+                      "size": [
+                        93,
+                        12
+                      ],
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [
+                        -2,
+                        0
+                      ],
+                      "layer": 4,
+                      "controls": [
+                        {
+                          "btn": {
+                            "type": "button",
+                            "size": [
+                              93,
+                              12
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "collection_index": 32,
+                            "focus_enabled": true,
+                            "default_control": "default",
+                            "hover_control": "hover",
+                            "pressed_control": "pressed",
+                            "sound_name": "random.click",
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "pressed"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "focused"
+                              }
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "collection_details",
+                                "binding_collection_name": "form_buttons"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "default": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0,
+                                    0.6,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hover": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.25,
+                                    0.85,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "pressed": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "name_clip": {
+                                  "type": "panel",
+                                  "size": [
+                                    82,
+                                    10
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    7,
+                                    2
+                                  ],
+                                  "clips_children": true,
+                                  "layer": 3,
+                                  "controls": [
+                                    {
+                                      "name_lbl": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          1,
+                                          1,
+                                          1
+                                        ],
+                                        "shadow": false,
+                                        "text_alignment": "left",
+                                        "size": [
+                                          82,
+                                          9
+                                        ],
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "offset": [
+                                          0,
+                                          0
+                                        ],
+                                        "layer": 3,
+                                        "bindings": [
+                                          {
+                                            "binding_type": "collection_details",
+                                            "binding_collection_name": "form_buttons"
+                                          },
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((('%.22s' * #form_text) - ('%.21s' * #form_text)) = '1'))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "selected": {
+                      "type": "collection_panel",
+                      "collection_name": "form_buttons",
+                      "size": [
+                        93,
+                        12
+                      ],
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [
+                        -7,
+                        0
+                      ],
+                      "layer": 4,
+                      "controls": [
+                        {
+                          "btn": {
+                            "type": "button",
+                            "size": [
+                              93,
+                              12
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "collection_index": 32,
+                            "focus_enabled": true,
+                            "default_control": "default",
+                            "hover_control": "hover",
+                            "pressed_control": "pressed",
+                            "sound_name": "random.click",
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "pressed"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "focused"
+                              }
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "collection_details",
+                                "binding_collection_name": "form_buttons"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "default": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hover": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "pressed": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "name_clip": {
+                                  "type": "panel",
+                                  "size": [
+                                    82,
+                                    10
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    7,
+                                    2
+                                  ],
+                                  "clips_children": true,
+                                  "layer": 3,
+                                  "controls": [
+                                    {
+                                      "name_lbl": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          1,
+                                          1,
+                                          1
+                                        ],
+                                        "shadow": false,
+                                        "text_alignment": "left",
+                                        "size": [
+                                          82,
+                                          9
+                                        ],
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "offset": [
+                                          0,
+                                          0
+                                        ],
+                                        "layer": 3,
+                                        "bindings": [
+                                          {
+                                            "binding_type": "collection_details",
+                                            "binding_collection_name": "form_buttons"
+                                          },
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((('%.22s' * #form_text) - ('%.21s' * #form_text)) = '1')",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "station_slot_2": {
+                "type": "panel",
+                "size": [
+                  100,
+                  14
+                ],
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "offset": [
+                  0,
+                  0
+                ],
+                "layer": 4,
+                "bindings": [
+                  {
+                    "binding_name": "#form_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(((((((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '3') or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '4')) or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '5')) or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '6')) or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '7')) or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '8'))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "unselected": {
+                      "type": "collection_panel",
+                      "collection_name": "form_buttons",
+                      "size": [
+                        93,
+                        12
+                      ],
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [
+                        -2,
+                        0
+                      ],
+                      "layer": 4,
+                      "controls": [
+                        {
+                          "btn": {
+                            "type": "button",
+                            "size": [
+                              93,
+                              12
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "collection_index": 33,
+                            "focus_enabled": true,
+                            "default_control": "default",
+                            "hover_control": "hover",
+                            "pressed_control": "pressed",
+                            "sound_name": "random.click",
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "pressed"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "focused"
+                              }
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "collection_details",
+                                "binding_collection_name": "form_buttons"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "default": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0,
+                                    0.6,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hover": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.25,
+                                    0.85,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "pressed": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "name_clip": {
+                                  "type": "panel",
+                                  "size": [
+                                    82,
+                                    10
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    7,
+                                    2
+                                  ],
+                                  "clips_children": true,
+                                  "layer": 3,
+                                  "controls": [
+                                    {
+                                      "name_lbl": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          1,
+                                          1,
+                                          1
+                                        ],
+                                        "shadow": false,
+                                        "text_alignment": "left",
+                                        "size": [
+                                          82,
+                                          9
+                                        ],
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "offset": [
+                                          0,
+                                          0
+                                        ],
+                                        "layer": 3,
+                                        "bindings": [
+                                          {
+                                            "binding_type": "collection_details",
+                                            "binding_collection_name": "form_buttons"
+                                          },
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((('%.22s' * #form_text) - ('%.21s' * #form_text)) = '2'))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "selected": {
+                      "type": "collection_panel",
+                      "collection_name": "form_buttons",
+                      "size": [
+                        93,
+                        12
+                      ],
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [
+                        -7,
+                        0
+                      ],
+                      "layer": 4,
+                      "controls": [
+                        {
+                          "btn": {
+                            "type": "button",
+                            "size": [
+                              93,
+                              12
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "collection_index": 33,
+                            "focus_enabled": true,
+                            "default_control": "default",
+                            "hover_control": "hover",
+                            "pressed_control": "pressed",
+                            "sound_name": "random.click",
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "pressed"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "focused"
+                              }
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "collection_details",
+                                "binding_collection_name": "form_buttons"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "default": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hover": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "pressed": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "name_clip": {
+                                  "type": "panel",
+                                  "size": [
+                                    82,
+                                    10
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    7,
+                                    2
+                                  ],
+                                  "clips_children": true,
+                                  "layer": 3,
+                                  "controls": [
+                                    {
+                                      "name_lbl": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          1,
+                                          1,
+                                          1
+                                        ],
+                                        "shadow": false,
+                                        "text_alignment": "left",
+                                        "size": [
+                                          82,
+                                          9
+                                        ],
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "offset": [
+                                          0,
+                                          0
+                                        ],
+                                        "layer": 3,
+                                        "bindings": [
+                                          {
+                                            "binding_type": "collection_details",
+                                            "binding_collection_name": "form_buttons"
+                                          },
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((('%.22s' * #form_text) - ('%.21s' * #form_text)) = '2')",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "station_slot_3": {
+                "type": "panel",
+                "size": [
+                  100,
+                  14
+                ],
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "offset": [
+                  0,
+                  0
+                ],
+                "layer": 4,
+                "bindings": [
+                  {
+                    "binding_name": "#form_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((((((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '4') or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '5')) or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '6')) or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '7')) or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '8'))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "unselected": {
+                      "type": "collection_panel",
+                      "collection_name": "form_buttons",
+                      "size": [
+                        93,
+                        12
+                      ],
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [
+                        -2,
+                        0
+                      ],
+                      "layer": 4,
+                      "controls": [
+                        {
+                          "btn": {
+                            "type": "button",
+                            "size": [
+                              93,
+                              12
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "collection_index": 34,
+                            "focus_enabled": true,
+                            "default_control": "default",
+                            "hover_control": "hover",
+                            "pressed_control": "pressed",
+                            "sound_name": "random.click",
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "pressed"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "focused"
+                              }
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "collection_details",
+                                "binding_collection_name": "form_buttons"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "default": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0,
+                                    0.6,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hover": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.25,
+                                    0.85,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "pressed": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "name_clip": {
+                                  "type": "panel",
+                                  "size": [
+                                    82,
+                                    10
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    7,
+                                    2
+                                  ],
+                                  "clips_children": true,
+                                  "layer": 3,
+                                  "controls": [
+                                    {
+                                      "name_lbl": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          1,
+                                          1,
+                                          1
+                                        ],
+                                        "shadow": false,
+                                        "text_alignment": "left",
+                                        "size": [
+                                          82,
+                                          9
+                                        ],
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "offset": [
+                                          0,
+                                          0
+                                        ],
+                                        "layer": 3,
+                                        "bindings": [
+                                          {
+                                            "binding_type": "collection_details",
+                                            "binding_collection_name": "form_buttons"
+                                          },
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((('%.22s' * #form_text) - ('%.21s' * #form_text)) = '3'))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "selected": {
+                      "type": "collection_panel",
+                      "collection_name": "form_buttons",
+                      "size": [
+                        93,
+                        12
+                      ],
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [
+                        -7,
+                        0
+                      ],
+                      "layer": 4,
+                      "controls": [
+                        {
+                          "btn": {
+                            "type": "button",
+                            "size": [
+                              93,
+                              12
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "collection_index": 34,
+                            "focus_enabled": true,
+                            "default_control": "default",
+                            "hover_control": "hover",
+                            "pressed_control": "pressed",
+                            "sound_name": "random.click",
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "pressed"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "focused"
+                              }
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "collection_details",
+                                "binding_collection_name": "form_buttons"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "default": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hover": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "pressed": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "name_clip": {
+                                  "type": "panel",
+                                  "size": [
+                                    82,
+                                    10
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    7,
+                                    2
+                                  ],
+                                  "clips_children": true,
+                                  "layer": 3,
+                                  "controls": [
+                                    {
+                                      "name_lbl": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          1,
+                                          1,
+                                          1
+                                        ],
+                                        "shadow": false,
+                                        "text_alignment": "left",
+                                        "size": [
+                                          82,
+                                          9
+                                        ],
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "offset": [
+                                          0,
+                                          0
+                                        ],
+                                        "layer": 3,
+                                        "bindings": [
+                                          {
+                                            "binding_type": "collection_details",
+                                            "binding_collection_name": "form_buttons"
+                                          },
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((('%.22s' * #form_text) - ('%.21s' * #form_text)) = '3')",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "station_slot_4": {
+                "type": "panel",
+                "size": [
+                  100,
+                  14
+                ],
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "offset": [
+                  0,
+                  0
+                ],
+                "layer": 4,
+                "bindings": [
+                  {
+                    "binding_name": "#form_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(((((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '5') or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '6')) or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '7')) or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '8'))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "unselected": {
+                      "type": "collection_panel",
+                      "collection_name": "form_buttons",
+                      "size": [
+                        93,
+                        12
+                      ],
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [
+                        -2,
+                        0
+                      ],
+                      "layer": 4,
+                      "controls": [
+                        {
+                          "btn": {
+                            "type": "button",
+                            "size": [
+                              93,
+                              12
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "collection_index": 35,
+                            "focus_enabled": true,
+                            "default_control": "default",
+                            "hover_control": "hover",
+                            "pressed_control": "pressed",
+                            "sound_name": "random.click",
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "pressed"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "focused"
+                              }
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "collection_details",
+                                "binding_collection_name": "form_buttons"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "default": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0,
+                                    0.6,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hover": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.25,
+                                    0.85,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "pressed": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "name_clip": {
+                                  "type": "panel",
+                                  "size": [
+                                    82,
+                                    10
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    7,
+                                    2
+                                  ],
+                                  "clips_children": true,
+                                  "layer": 3,
+                                  "controls": [
+                                    {
+                                      "name_lbl": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          1,
+                                          1,
+                                          1
+                                        ],
+                                        "shadow": false,
+                                        "text_alignment": "left",
+                                        "size": [
+                                          82,
+                                          9
+                                        ],
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "offset": [
+                                          0,
+                                          0
+                                        ],
+                                        "layer": 3,
+                                        "bindings": [
+                                          {
+                                            "binding_type": "collection_details",
+                                            "binding_collection_name": "form_buttons"
+                                          },
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((('%.22s' * #form_text) - ('%.21s' * #form_text)) = '4'))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "selected": {
+                      "type": "collection_panel",
+                      "collection_name": "form_buttons",
+                      "size": [
+                        93,
+                        12
+                      ],
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [
+                        -7,
+                        0
+                      ],
+                      "layer": 4,
+                      "controls": [
+                        {
+                          "btn": {
+                            "type": "button",
+                            "size": [
+                              93,
+                              12
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "collection_index": 35,
+                            "focus_enabled": true,
+                            "default_control": "default",
+                            "hover_control": "hover",
+                            "pressed_control": "pressed",
+                            "sound_name": "random.click",
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "pressed"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "focused"
+                              }
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "collection_details",
+                                "binding_collection_name": "form_buttons"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "default": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hover": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "pressed": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "name_clip": {
+                                  "type": "panel",
+                                  "size": [
+                                    82,
+                                    10
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    7,
+                                    2
+                                  ],
+                                  "clips_children": true,
+                                  "layer": 3,
+                                  "controls": [
+                                    {
+                                      "name_lbl": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          1,
+                                          1,
+                                          1
+                                        ],
+                                        "shadow": false,
+                                        "text_alignment": "left",
+                                        "size": [
+                                          82,
+                                          9
+                                        ],
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "offset": [
+                                          0,
+                                          0
+                                        ],
+                                        "layer": 3,
+                                        "bindings": [
+                                          {
+                                            "binding_type": "collection_details",
+                                            "binding_collection_name": "form_buttons"
+                                          },
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((('%.22s' * #form_text) - ('%.21s' * #form_text)) = '4')",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "station_slot_5": {
+                "type": "panel",
+                "size": [
+                  100,
+                  14
+                ],
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "offset": [
+                  0,
+                  0
+                ],
+                "layer": 4,
+                "bindings": [
+                  {
+                    "binding_name": "#form_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '6') or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '7')) or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '8'))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "unselected": {
+                      "type": "collection_panel",
+                      "collection_name": "form_buttons",
+                      "size": [
+                        93,
+                        12
+                      ],
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [
+                        -2,
+                        0
+                      ],
+                      "layer": 4,
+                      "controls": [
+                        {
+                          "btn": {
+                            "type": "button",
+                            "size": [
+                              93,
+                              12
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "collection_index": 36,
+                            "focus_enabled": true,
+                            "default_control": "default",
+                            "hover_control": "hover",
+                            "pressed_control": "pressed",
+                            "sound_name": "random.click",
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "pressed"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "focused"
+                              }
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "collection_details",
+                                "binding_collection_name": "form_buttons"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "default": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0,
+                                    0.6,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hover": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.25,
+                                    0.85,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "pressed": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "name_clip": {
+                                  "type": "panel",
+                                  "size": [
+                                    82,
+                                    10
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    7,
+                                    2
+                                  ],
+                                  "clips_children": true,
+                                  "layer": 3,
+                                  "controls": [
+                                    {
+                                      "name_lbl": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          1,
+                                          1,
+                                          1
+                                        ],
+                                        "shadow": false,
+                                        "text_alignment": "left",
+                                        "size": [
+                                          82,
+                                          9
+                                        ],
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "offset": [
+                                          0,
+                                          0
+                                        ],
+                                        "layer": 3,
+                                        "bindings": [
+                                          {
+                                            "binding_type": "collection_details",
+                                            "binding_collection_name": "form_buttons"
+                                          },
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((('%.22s' * #form_text) - ('%.21s' * #form_text)) = '5'))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "selected": {
+                      "type": "collection_panel",
+                      "collection_name": "form_buttons",
+                      "size": [
+                        93,
+                        12
+                      ],
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [
+                        -7,
+                        0
+                      ],
+                      "layer": 4,
+                      "controls": [
+                        {
+                          "btn": {
+                            "type": "button",
+                            "size": [
+                              93,
+                              12
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "collection_index": 36,
+                            "focus_enabled": true,
+                            "default_control": "default",
+                            "hover_control": "hover",
+                            "pressed_control": "pressed",
+                            "sound_name": "random.click",
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "pressed"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "focused"
+                              }
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "collection_details",
+                                "binding_collection_name": "form_buttons"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "default": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hover": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "pressed": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "name_clip": {
+                                  "type": "panel",
+                                  "size": [
+                                    82,
+                                    10
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    7,
+                                    2
+                                  ],
+                                  "clips_children": true,
+                                  "layer": 3,
+                                  "controls": [
+                                    {
+                                      "name_lbl": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          1,
+                                          1,
+                                          1
+                                        ],
+                                        "shadow": false,
+                                        "text_alignment": "left",
+                                        "size": [
+                                          82,
+                                          9
+                                        ],
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "offset": [
+                                          0,
+                                          0
+                                        ],
+                                        "layer": 3,
+                                        "bindings": [
+                                          {
+                                            "binding_type": "collection_details",
+                                            "binding_collection_name": "form_buttons"
+                                          },
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((('%.22s' * #form_text) - ('%.21s' * #form_text)) = '5')",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "station_slot_6": {
+                "type": "panel",
+                "size": [
+                  100,
+                  14
+                ],
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "offset": [
+                  0,
+                  0
+                ],
+                "layer": 4,
+                "bindings": [
+                  {
+                    "binding_name": "#form_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '7') or ((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '8'))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "unselected": {
+                      "type": "collection_panel",
+                      "collection_name": "form_buttons",
+                      "size": [
+                        93,
+                        12
+                      ],
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [
+                        -2,
+                        0
+                      ],
+                      "layer": 4,
+                      "controls": [
+                        {
+                          "btn": {
+                            "type": "button",
+                            "size": [
+                              93,
+                              12
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "collection_index": 37,
+                            "focus_enabled": true,
+                            "default_control": "default",
+                            "hover_control": "hover",
+                            "pressed_control": "pressed",
+                            "sound_name": "random.click",
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "pressed"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "focused"
+                              }
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "collection_details",
+                                "binding_collection_name": "form_buttons"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "default": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0,
+                                    0.6,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hover": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.25,
+                                    0.85,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "pressed": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "name_clip": {
+                                  "type": "panel",
+                                  "size": [
+                                    82,
+                                    10
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    7,
+                                    2
+                                  ],
+                                  "clips_children": true,
+                                  "layer": 3,
+                                  "controls": [
+                                    {
+                                      "name_lbl": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          1,
+                                          1,
+                                          1
+                                        ],
+                                        "shadow": false,
+                                        "text_alignment": "left",
+                                        "size": [
+                                          82,
+                                          9
+                                        ],
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "offset": [
+                                          0,
+                                          0
+                                        ],
+                                        "layer": 3,
+                                        "bindings": [
+                                          {
+                                            "binding_type": "collection_details",
+                                            "binding_collection_name": "form_buttons"
+                                          },
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((('%.22s' * #form_text) - ('%.21s' * #form_text)) = '6'))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "selected": {
+                      "type": "collection_panel",
+                      "collection_name": "form_buttons",
+                      "size": [
+                        93,
+                        12
+                      ],
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [
+                        -7,
+                        0
+                      ],
+                      "layer": 4,
+                      "controls": [
+                        {
+                          "btn": {
+                            "type": "button",
+                            "size": [
+                              93,
+                              12
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "collection_index": 37,
+                            "focus_enabled": true,
+                            "default_control": "default",
+                            "hover_control": "hover",
+                            "pressed_control": "pressed",
+                            "sound_name": "random.click",
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "pressed"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "focused"
+                              }
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "collection_details",
+                                "binding_collection_name": "form_buttons"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "default": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hover": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "pressed": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "name_clip": {
+                                  "type": "panel",
+                                  "size": [
+                                    82,
+                                    10
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    7,
+                                    2
+                                  ],
+                                  "clips_children": true,
+                                  "layer": 3,
+                                  "controls": [
+                                    {
+                                      "name_lbl": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          1,
+                                          1,
+                                          1
+                                        ],
+                                        "shadow": false,
+                                        "text_alignment": "left",
+                                        "size": [
+                                          82,
+                                          9
+                                        ],
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "offset": [
+                                          0,
+                                          0
+                                        ],
+                                        "layer": 3,
+                                        "bindings": [
+                                          {
+                                            "binding_type": "collection_details",
+                                            "binding_collection_name": "form_buttons"
+                                          },
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((('%.22s' * #form_text) - ('%.21s' * #form_text)) = '6')",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "station_slot_7": {
+                "type": "panel",
+                "size": [
+                  100,
+                  14
+                ],
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "offset": [
+                  0,
+                  0
+                ],
+                "layer": 4,
+                "bindings": [
+                  {
+                    "binding_name": "#form_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((('%.21s' * #form_text) - ('%.20s' * #form_text)) = '8')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "unselected": {
+                      "type": "collection_panel",
+                      "collection_name": "form_buttons",
+                      "size": [
+                        93,
+                        12
+                      ],
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [
+                        -2,
+                        0
+                      ],
+                      "layer": 4,
+                      "controls": [
+                        {
+                          "btn": {
+                            "type": "button",
+                            "size": [
+                              93,
+                              12
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "collection_index": 38,
+                            "focus_enabled": true,
+                            "default_control": "default",
+                            "hover_control": "hover",
+                            "pressed_control": "pressed",
+                            "sound_name": "random.click",
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "pressed"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "focused"
+                              }
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "collection_details",
+                                "binding_collection_name": "form_buttons"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "default": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0,
+                                    0.6,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hover": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.25,
+                                    0.85,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "pressed": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "name_clip": {
+                                  "type": "panel",
+                                  "size": [
+                                    82,
+                                    10
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    7,
+                                    2
+                                  ],
+                                  "clips_children": true,
+                                  "layer": 3,
+                                  "controls": [
+                                    {
+                                      "name_lbl": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          1,
+                                          1,
+                                          1
+                                        ],
+                                        "shadow": false,
+                                        "text_alignment": "left",
+                                        "size": [
+                                          82,
+                                          9
+                                        ],
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "offset": [
+                                          0,
+                                          0
+                                        ],
+                                        "layer": 3,
+                                        "bindings": [
+                                          {
+                                            "binding_type": "collection_details",
+                                            "binding_collection_name": "form_buttons"
+                                          },
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((('%.22s' * #form_text) - ('%.21s' * #form_text)) = '7'))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "selected": {
+                      "type": "collection_panel",
+                      "collection_name": "form_buttons",
+                      "size": [
+                        93,
+                        12
+                      ],
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [
+                        -7,
+                        0
+                      ],
+                      "layer": 4,
+                      "controls": [
+                        {
+                          "btn": {
+                            "type": "button",
+                            "size": [
+                              93,
+                              12
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "collection_index": 38,
+                            "focus_enabled": true,
+                            "default_control": "default",
+                            "hover_control": "hover",
+                            "pressed_control": "pressed",
+                            "sound_name": "random.click",
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "pressed"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "focused"
+                              }
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "collection_details",
+                                "binding_collection_name": "form_buttons"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "default": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hover": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "pressed": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    93,
+                                    12
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    24
+                                  ],
+                                  "uv_size": [
+                                    93,
+                                    12
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "name_clip": {
+                                  "type": "panel",
+                                  "size": [
+                                    82,
+                                    10
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    7,
+                                    2
+                                  ],
+                                  "clips_children": true,
+                                  "layer": 3,
+                                  "controls": [
+                                    {
+                                      "name_lbl": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          1,
+                                          1,
+                                          1
+                                        ],
+                                        "shadow": false,
+                                        "text_alignment": "left",
+                                        "size": [
+                                          82,
+                                          9
+                                        ],
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "offset": [
+                                          0,
+                                          0
+                                        ],
+                                        "layer": 3,
+                                        "bindings": [
+                                          {
+                                            "binding_type": "collection_details",
+                                            "binding_collection_name": "form_buttons"
+                                          },
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((('%.22s' * #form_text) - ('%.21s' * #form_text)) = '7')",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "scroll_down_row": {
+                "type": "panel",
+                "size": [
+                  100,
+                  6
+                ],
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "offset": [
+                  0,
+                  0
+                ],
+                "layer": 5,
+                "controls": [
+                  {
+                    "scroll_down_active": {
+                      "type": "collection_panel",
+                      "collection_name": "form_buttons",
+                      "size": [
+                        61,
+                        4
+                      ],
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [
+                        -24,
+                        -1
+                      ],
+                      "layer": 5,
+                      "controls": [
+                        {
+                          "btn": {
+                            "type": "button",
+                            "size": [
+                              61,
+                              4
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "collection_index": 30,
+                            "focus_enabled": true,
+                            "default_control": "default",
+                            "hover_control": "hover",
+                            "pressed_control": "pressed",
+                            "sound_name": "random.click",
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "pressed"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "to_button_id": "button.form_button_click",
+                                "mapping_type": "focused"
+                              }
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "collection_details",
+                                "binding_collection_name": "form_buttons"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "default": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    61,
+                                    4
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    40
+                                  ],
+                                  "uv_size": [
+                                    61,
+                                    4
+                                  ],
+                                  "color": [
+                                    0,
+                                    0.6,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hover": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    61,
+                                    4
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    40
+                                  ],
+                                  "uv_size": [
+                                    61,
+                                    4
+                                  ],
+                                  "color": [
+                                    0.25,
+                                    0.85,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "pressed": {
+                                  "type": "image",
+                                  "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                                  "size": [
+                                    61,
+                                    4
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "uv": [
+                                    0,
+                                    40
+                                  ],
+                                  "uv_size": [
+                                    61,
+                                    4
+                                  ],
+                                  "color": [
+                                    0.6,
+                                    1,
+                                    1
+                                  ],
+                                  "layer": 1
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((('%.20s' * #form_text) - ('%.19s' * #form_text)) = '1')",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "scroll_down_disabled": {
+                      "type": "image",
+                      "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                      "size": [
+                        61,
+                        4
+                      ],
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [
+                        -24,
+                        -1
+                      ],
+                      "uv": [
+                        0,
+                        40
+                      ],
+                      "uv_size": [
+                        61,
+                        4
+                      ],
+                      "color": [
+                        0.65,
+                        0.65,
+                        0.65
+                      ],
+                      "layer": 5,
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((('%.20s' * #form_text) - ('%.19s' * #form_text)) = '0')",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
             }
           ]
         }

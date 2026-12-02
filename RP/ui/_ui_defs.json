@@ -6,6 +6,7 @@
     "ui/celestial/planet_views.json",
     "ui/celestial/station_recipe_panel.json",
     "ui/celestial/station_list_panel.json",
+    "ui/celestial/rename_modal.json",
     "ui/celestial_selector.json",
     "ui/space_gear.json",
     "ui/machines.json",

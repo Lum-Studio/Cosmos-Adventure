@@ -1,224 +1,468 @@
 {
   "namespace": "celestial",
-  "launch_panel": {
-    "type": "image",
-    "texture": "textures/ui/cosmos/celestial_selector/launch_button_holder",
-    "color": [
-      0,
-      0.5,
-      1
-    ],
+  "right_planet_panel": {
+    "type": "panel",
     "size": [
-      95,
-      137
+      96,
+      206
     ],
     "anchor_from": "top_right",
     "anchor_to": "top_right",
     "offset": [
-      -5,
-      5
+      0,
+      0
+    ],
+    "layer": 12,
+    "bindings": [
+      {
+        "binding_name": "#form_text"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "((not ((('%.5s' * #form_text) - ('%.4s' * #form_text)) = '0')) and (not ((('%.5s' * #form_text) - ('%.4s' * #form_text)) = 'b')))",
+        "target_property_name": "#visible"
+      }
     ],
     "controls": [
       {
-        "launch_to_overworld@celestial.green_launch_button": {
-          "$toggle_name": "overworld",
-          "$index": 0,
-          "$tier": 1
+        "info_frame": {
+          "type": "image",
+          "texture": "textures/ui/cosmos/celestial_selector/celestialselection1",
+          "size": [
+            96,
+            139
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "uv": [
+            63,
+            0
+          ],
+          "uv_size": [
+            96,
+            139
+          ],
+          "color": [
+            0,
+            0.6,
+            1
+          ],
+          "layer": 1
         }
       },
       {
-        "launch_to_moon@celestial.green_launch_button": {
-          "$toggle_name": "moon",
-          "$index": 1,
-          "$tier": 1
-        }
-      },
-      {
-        "launch_to_overworld@celestial.green_launch_button": {
-          "$toggle_name": "mars",
-          "$index": 2,
-          "$tier": 2
-        }
-      },
-      {
-        "launch_to_venus@celestial.green_launch_button": {
-          "$toggle_name": "venus",
-          "$index": 3,
-          "$tier": 3
-        }
-      },
-      {
-        "launch_to_asteroids@celestial.green_launch_button": {
-          "$toggle_name": "asteroids",
-          "$index": 4,
-          "$tier": 3
-        }
-      },
-      {
-        "red_launch_button@celestial.red_launch_button": {
-          "bindings": [
+        "planet_launch_wrap": {
+          "type": "panel",
+          "size": [
+            74,
+            11
+          ],
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": [
+            0,
+            0
+          ],
+          "layer": 14,
+          "controls": [
             {
-              "binding_type": "view",
-              "source_control_name": "catalog_toggle_mercury",
-              "source_property_name": "#toggle_state",
-              "target_property_name": "#catalog_mercury"
+              "launch_green": {
+                "type": "collection_panel",
+                "collection_name": "form_buttons",
+                "size": [
+                  74,
+                  11
+                ],
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "offset": [
+                  0,
+                  0
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "btn": {
+                      "type": "button",
+                      "size": [
+                        74,
+                        11
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "collection_index": 25,
+                      "focus_enabled": true,
+                      "default_control": "default",
+                      "hover_control": "hover",
+                      "pressed_control": "pressed",
+                      "sound_name": "random.click",
+                      "button_mappings": [
+                        {
+                          "from_button_id": "button.menu_select",
+                          "to_button_id": "button.form_button_click",
+                          "mapping_type": "pressed"
+                        },
+                        {
+                          "from_button_id": "button.menu_ok",
+                          "to_button_id": "button.form_button_click",
+                          "mapping_type": "focused"
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                            "size": [
+                              74,
+                              11
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "uv": [
+                              0,
+                              0
+                            ],
+                            "uv_size": [
+                              148,
+                              22
+                            ],
+                            "color": [
+                              0,
+                              1,
+                              0
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "image",
+                            "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                            "size": [
+                              74,
+                              11
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "uv": [
+                              0,
+                              0
+                            ],
+                            "uv_size": [
+                              148,
+                              22
+                            ],
+                            "color": [
+                              0.35,
+                              1,
+                              0.35
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                            "size": [
+                              74,
+                              11
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "uv": [
+                              0,
+                              0
+                            ],
+                            "uv_size": [
+                              148,
+                              22
+                            ],
+                            "color": [
+                              0.35,
+                              1,
+                              0.35
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "lbl": {
+                            "type": "label",
+                            "text": "LAUNCH",
+                            "color": [
+                              1,
+                              1,
+                              1
+                            ],
+                            "shadow": false,
+                            "text_alignment": "center",
+                            "size": [
+                              74,
+                              9
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              -3,
+                              2
+                            ],
+                            "layer": 3
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#form_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(((('%.8s' * #form_text) - ('%.7s' * #form_text)) = '0') and ((('%.9s' * #form_text) - ('%.8s' * #form_text)) = '1'))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
             },
             {
-              "binding_type": "view",
-              "source_control_name": "catalog_toggle_venus",
-              "source_property_name": "#toggle_state",
-              "target_property_name": "#catalog_venus"
-            },
-            {
-              "binding_type": "view",
-              "source_control_name": "catalog_toggle_overworld",
-              "source_property_name": "#toggle_state",
-              "target_property_name": "#catalog_overworld"
-            },
-            {
-              "binding_type": "view",
-              "source_control_name": "catalog_toggle_mars",
-              "source_property_name": "#toggle_state",
-              "target_property_name": "#catalog_mars"
-            },
-            {
-              "binding_type": "view",
-              "source_control_name": "catalog_toggle_asteroids",
-              "source_property_name": "#toggle_state",
-              "target_property_name": "#catalog_asteroids"
-            },
-            {
-              "binding_type": "view",
-              "source_control_name": "catalog_toggle_jupiter",
-              "source_property_name": "#toggle_state",
-              "target_property_name": "#catalog_jupiter"
-            },
-            {
-              "binding_type": "view",
-              "source_control_name": "catalog_toggle_saturn",
-              "source_property_name": "#toggle_state",
-              "target_property_name": "#catalog_saturn"
-            },
-            {
-              "binding_type": "view",
-              "source_control_name": "catalog_toggle_uranus",
-              "source_property_name": "#toggle_state",
-              "target_property_name": "#catalog_uranus"
-            },
-            {
-              "binding_type": "view",
-              "source_control_name": "catalog_toggle_neptune",
-              "source_property_name": "#toggle_state",
-              "target_property_name": "#catalog_neptune"
-            },
-            {
-              "binding_type": "view",
-              "source_control_name": "orbital_toggle_mercury",
-              "source_property_name": "#toggle_state",
-              "target_property_name": "#orbital_mercury"
-            },
-            {
-              "binding_type": "view",
-              "source_control_name": "orbital_toggle_venus",
-              "source_property_name": "#toggle_state",
-              "target_property_name": "#orbital_venus"
-            },
-            {
-              "binding_type": "view",
-              "source_control_name": "orbital_toggle_overworld",
-              "source_property_name": "#toggle_state",
-              "target_property_name": "#orbital_overworld"
-            },
-            {
-              "binding_type": "view",
-              "source_control_name": "orbital_toggle_mars",
-              "source_property_name": "#toggle_state",
-              "target_property_name": "#orbital_mars"
-            },
-            {
-              "binding_type": "view",
-              "source_control_name": "orbital_toggle_asteroids",
-              "source_property_name": "#toggle_state",
-              "target_property_name": "#orbital_asteroids"
-            },
-            {
-              "binding_type": "view",
-              "source_control_name": "orbital_toggle_jupiter",
-              "source_property_name": "#toggle_state",
-              "target_property_name": "#orbital_jupiter"
-            },
-            {
-              "binding_type": "view",
-              "source_control_name": "orbital_toggle_saturn",
-              "source_property_name": "#toggle_state",
-              "target_property_name": "#orbital_saturn"
-            },
-            {
-              "binding_type": "view",
-              "source_control_name": "orbital_toggle_uranus",
-              "source_property_name": "#toggle_state",
-              "target_property_name": "#orbital_uranus"
-            },
-            {
-              "binding_type": "view",
-              "source_control_name": "orbital_toggle_neptune",
-              "source_property_name": "#toggle_state",
-              "target_property_name": "#orbital_neptune"
-            },
-            {
-              "binding_type": "view",
-              "source_property_name": "(#form_text - 'Tier ')",
-              "target_property_name": "#tier"
-            },
-            {
-              "binding_type": "view",
-              "source_property_name": "(#catalog_mercury or #catalog_jupiter or #catalog_saturn or #catalog_uranus or #catalog_neptune or (#catalog_mars and #tier < 2) or ((#catalog_venus or #catalog_asteroids) and #tier < 3))",
-              "target_property_name": "#visible"
+              "launch_red": {
+                "type": "image",
+                "texture": "textures/ui/cosmos/celestial_selector/celestialselection_flipped",
+                "size": [
+                  74,
+                  11
+                ],
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "offset": [
+                  0,
+                  0
+                ],
+                "uv": [
+                  0,
+                  0
+                ],
+                "uv_size": [
+                  148,
+                  22
+                ],
+                "color": [
+                  1,
+                  0,
+                  0
+                ],
+                "layer": 2,
+                "bindings": [
+                  {
+                    "binding_name": "#form_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(((('%.8s' * #form_text) - ('%.7s' * #form_text)) = '0') and ((('%.9s' * #form_text) - ('%.8s' * #form_text)) = '0'))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "lbl": {
+                      "type": "label",
+                      "text": "LAUNCH",
+                      "color": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "shadow": false,
+                      "text_alignment": "center",
+                      "size": [
+                        74,
+                        9
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        -3,
+                        2
+                      ],
+                      "layer": 3
+                    }
+                  }
+                ]
+              }
             }
           ]
         }
       },
       {
-        "create_station": {
-          "type": "image",
-          "texture": "textures/ui/cosmos/celestial_selector/station_panel",
-          "color": [
-            0,
-            0.5,
-            1
-          ],
+        "create_station_box": {
+          "type": "panel",
           "size": [
-            93,
-            64
+            96,
+            206
           ],
-          "anchor_from": "bottom_left",
+          "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
             0,
-            -8
+            0
           ],
-          "layer": 2,
+          "layer": 4,
+          "bindings": [
+            {
+              "binding_name": "#form_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.10s' * #form_text) - ('%.9s' * #form_text)) = '1')",
+              "target_property_name": "#visible"
+            }
+          ],
           "controls": [
             {
-              "station_label": {
+              "connector": {
+                "type": "image",
+                "texture": "textures/ui/cosmos/celestial_selector/celestialselection1",
+                "size": [
+                  61,
+                  4
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  17,
+                  129
+                ],
+                "uv": [
+                  0,
+                  170
+                ],
+                "uv_size": [
+                  61,
+                  4
+                ],
+                "color": [
+                  0,
+                  0.6,
+                  1
+                ],
+                "layer": 2
+              }
+            },
+            {
+              "top_cap": {
+                "type": "image",
+                "texture": "textures/ui/cosmos/celestial_selector/celestialselection1",
+                "size": [
+                  93,
+                  4
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  1,
+                  134
+                ],
+                "uv": [
+                  159,
+                  102
+                ],
+                "uv_size": [
+                  93,
+                  4
+                ],
+                "color": [
+                  0,
+                  0.6,
+                  1
+                ],
+                "layer": 2
+              }
+            },
+            {
+              "body_bg": {
+                "type": "image",
+                "texture": "textures/ui/cosmos/celestial_selector/celestialselection1",
+                "size": [
+                  93,
+                  52
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  1,
+                  138
+                ],
+                "uv": [
+                  159,
+                  106
+                ],
+                "uv_size": [
+                  93,
+                  43
+                ],
+                "color": [
+                  0,
+                  0.6,
+                  1
+                ],
+                "layer": 2
+              }
+            },
+            {
+              "msg_white": {
                 "type": "label",
                 "text": "A Space Station can be created here!",
+                "color": [
+                  1,
+                  1,
+                  1
+                ],
+                "shadow": false,
                 "text_alignment": "center",
                 "size": [
-                  "100%",
-                  "default"
+                  89,
+                  24
                 ],
-                "anchor_from": "top_middle",
-                "anchor_to": "top_middle",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
                 "offset": [
-                  0,
-                  6
+                  3,
+                  137
                 ],
                 "layer": 3
               }
             },
             {
-              "green_fade": {
+              "msg_green_pulse": {
                 "type": "label",
                 "text": "A Space Station can be created here!",
                 "color": [
@@ -226,90 +470,177 @@
                   1,
                   0
                 ],
+                "shadow": false,
                 "text_alignment": "center",
                 "size": [
-                  "100%",
-                  "default"
+                  89,
+                  24
                 ],
-                "anchor_from": "top_middle",
-                "anchor_to": "top_middle",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
                 "offset": [
-                  0,
-                  6
+                  3,
+                  137
                 ],
                 "layer": 4,
                 "anims": [
-                  "@cosmos.text_fade_in"
+                  "@celestial.text_pulse_in"
                 ]
               }
             },
             {
-              "materials": {
-                "type": "stack_panel",
-                "orientation": "horizontal",
+              "mat_al": {
+                "type": "panel",
                 "size": [
-                  "100%",
-                  32
+                  18,
+                  27
                 ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
                 "offset": [
-                  0,
-                  4
+                  5,
+                  159
                 ],
-                "anchor_from": "bottom_middle",
-                "anchor_to": "bottom_middle",
-                "layer": 4,
+                "layer": 6,
                 "controls": [
                   {
-                    "left_pad": {
-                      "type": "panel",
+                    "icon": {
+                      "type": "image",
+                      "texture": "textures/items/aluminum_ingot",
                       "size": [
-                        "10%",
-                        32
+                        16,
+                        16
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        1,
+                        0
+                      ],
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "tooltip_btn": {
+                      "type": "button",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        1,
+                        0
+                      ],
+                      "layer": 3,
+                      "hover_control": "hover",
+                      "default_control": "default",
+                      "pressed_control": "hover",
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "panel",
+                            "size": [
+                              16,
+                              16
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ]
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "custom",
+                            "renderer": "hover_text_renderer",
+                            "size": [
+                              16,
+                              16
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "layer": 50,
+                            "property_bag": {
+                              "#hover_text": "Aluminum Ingot"
+                            }
+                          }
+                        }
                       ]
                     }
                   },
                   {
-                    "aluminum@cosmos.material": {
-                      "$id": "aluminum_ingot",
-                      "$name": "Aluminum Ingot",
-                      "$condition": "$has_aluminum",
-                      "$no_condition": "$no_aluminum",
-                      "$amount": "16"
-                    }
-                  },
-                  {
-                    "wafer@cosmos.material": {
-                      "$id": "advanced_wafer",
-                      "$name": "Advanced Wafer",
-                      "$condition": "$has_wafer",
-                      "$no_condition": "$no_wafer",
-                      "$amount": "1"
-                    }
-                  },
-                  {
-                    "tin@cosmos.material": {
-                      "$id": "tin_ingot",
-                      "$name": "Tin Ingot",
-                      "$condition": "$has_tin",
-                      "$no_condition": "$no_tin",
-                      "$amount": "32"
-                    }
-                  },
-                  {
-                    "iron@cosmos.material": {
-                      "$id": "iron_ingot",
-                      "$name": "Iron Ingot",
-                      "$condition": "$has_iron",
-                      "$no_condition": "$no_iron",
-                      "$amount": "24"
-                    }
-                  },
-                  {
-                    "right_pad": {
-                      "type": "panel",
+                    "qty_green": {
+                      "type": "label",
+                      "text": "16",
+                      "color": [
+                        0,
+                        1,
+                        0
+                      ],
+                      "shadow": false,
+                      "text_alignment": "center",
                       "size": [
-                        "10%",
-                        32
+                        18,
+                        9
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        17
+                      ],
+                      "layer": 4,
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((('%.11s' * #form_text) - ('%.10s' * #form_text)) = '1')",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "qty_red": {
+                      "type": "label",
+                      "text": "16",
+                      "color": [
+                        1,
+                        0,
+                        0
+                      ],
+                      "shadow": false,
+                      "text_alignment": "center",
+                      "size": [
+                        18,
+                        9
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        17
+                      ],
+                      "layer": 4,
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((('%.11s' * #form_text) - ('%.10s' * #form_text)) = '0')",
+                          "target_property_name": "#visible"
+                        }
                       ]
                     }
                   }
@@ -317,234 +648,733 @@
               }
             },
             {
-              "station_button@cosmos.form_buttons": {
-                "$buttons": "cosmos.create_station_button",
-                "offset": [
-                  0,
-                  1
+              "mat_wf": {
+                "type": "panel",
+                "size": [
+                  18,
+                  27
                 ],
-                "anchor_from": "bottom_middle",
-                "anchor_to": "top_middle"
-              }
-            }
-          ],
-          "bindings": "$can_have_station"
-        }
-      }
-    ],
-    "bindings": [
-      {
-        "binding_type": "view",
-        "source_control_name": "catalog_toggle_mercury",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#catalog_mercury"
-      },
-      {
-        "binding_type": "view",
-        "source_control_name": "catalog_toggle_venus",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#catalog_venus"
-      },
-      {
-        "binding_type": "view",
-        "source_control_name": "catalog_toggle_overworld",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#catalog_overworld"
-      },
-      {
-        "binding_type": "view",
-        "source_control_name": "catalog_toggle_moon",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#catalog_moon"
-      },
-      {
-        "binding_type": "view",
-        "source_control_name": "catalog_toggle_mars",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#catalog_mars"
-      },
-      {
-        "binding_type": "view",
-        "source_control_name": "catalog_toggle_asteroids",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#catalog_asteroids"
-      },
-      {
-        "binding_type": "view",
-        "source_control_name": "catalog_toggle_jupiter",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#catalog_jupiter"
-      },
-      {
-        "binding_type": "view",
-        "source_control_name": "catalog_toggle_saturn",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#catalog_saturn"
-      },
-      {
-        "binding_type": "view",
-        "source_control_name": "catalog_toggle_uranus",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#catalog_uranus"
-      },
-      {
-        "binding_type": "view",
-        "source_control_name": "catalog_toggle_neptune",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#catalog_neptune"
-      },
-      {
-        "binding_type": "view",
-        "source_control_name": "orbital_toggle_mercury",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#orbital_mercury"
-      },
-      {
-        "binding_type": "view",
-        "source_control_name": "orbital_toggle_venus",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#orbital_venus"
-      },
-      {
-        "binding_type": "view",
-        "source_control_name": "orbital_toggle_overworld",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#orbital_overworld"
-      },
-      {
-        "binding_type": "view",
-        "source_control_name": "orbital_toggle_moon",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#orbital_moon"
-      },
-      {
-        "binding_type": "view",
-        "source_control_name": "orbital_toggle_mars",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#orbital_mars"
-      },
-      {
-        "binding_type": "view",
-        "source_control_name": "orbital_toggle_asteroids",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#orbital_asteroids"
-      },
-      {
-        "binding_type": "view",
-        "source_control_name": "orbital_toggle_jupiter",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#orbital_jupiter"
-      },
-      {
-        "binding_type": "view",
-        "source_control_name": "orbital_toggle_saturn",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#orbital_saturn"
-      },
-      {
-        "binding_type": "view",
-        "source_control_name": "orbital_toggle_uranus",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#orbital_uranus"
-      },
-      {
-        "binding_type": "view",
-        "source_control_name": "orbital_toggle_neptune",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#orbital_neptune"
-      },
-      {
-        "binding_type": "view",
-        "source_property_name": "(#catalog_mercury or #catalog_venus or #catalog_overworld or #catalog_moon or #catalog_mars or #catalog_asteroids or #catalog_jupiter or #catalog_saturn or #catalog_uranus or #catalog_neptune)",
-        "target_property_name": "#visible"
-      }
-    ]
-  },
-  "green_launch_button": {
-    "type": "collection_panel",
-    "collection_name": "form_buttons",
-    "anchor_from": "top_right",
-    "anchor_to": "top_right",
-    "bindings": [
-      {
-        "binding_type": "view",
-        "source_control_name": "('catalog_toggle_' + $toggle_name)",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#catalog"
-      },
-      {
-        "binding_type": "view",
-        "source_control_name": "('orbital_toggle_' + $toggle_name)",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#orbital"
-      },
-      {
-        "binding_type": "view",
-        "source_property_name": "(#form_text - 'Tier ')",
-        "target_property_name": "#tier"
-      },
-      {
-        "binding_type": "view",
-        "source_property_name": "((#catalog) and not (#tier < $tier))",
-        "target_property_name": "#visible"
-      }
-    ],
-    "controls": [
-      {
-        "launch_button@cosmos.button": {
-          "size": [
-            74,
-            11
-          ],
-          "collection_index": "$index",
-          "anchor_from": "top_right",
-          "anchor_to": "top_right",
-          "$action": "button.form_button_click",
-          "bindings": "$form_buttons",
-          "controls": [
-            {
-              "default@celestial.red_launch_button": {
-                "color": [
-                  0,
-                  1,
-                  0
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  28,
+                  159
+                ],
+                "layer": 6,
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "image",
+                      "texture": "textures/items/advanced_wafer",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        1,
+                        0
+                      ],
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "tooltip_btn": {
+                      "type": "button",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        1,
+                        0
+                      ],
+                      "layer": 3,
+                      "hover_control": "hover",
+                      "default_control": "default",
+                      "pressed_control": "hover",
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "panel",
+                            "size": [
+                              16,
+                              16
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ]
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "custom",
+                            "renderer": "hover_text_renderer",
+                            "size": [
+                              16,
+                              16
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "layer": 50,
+                            "property_bag": {
+                              "#hover_text": "Advanced Wafer"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "qty_green": {
+                      "type": "label",
+                      "text": "1",
+                      "color": [
+                        0,
+                        1,
+                        0
+                      ],
+                      "shadow": false,
+                      "text_alignment": "center",
+                      "size": [
+                        18,
+                        9
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        17
+                      ],
+                      "layer": 4,
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((('%.12s' * #form_text) - ('%.11s' * #form_text)) = '1')",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "qty_red": {
+                      "type": "label",
+                      "text": "1",
+                      "color": [
+                        1,
+                        0,
+                        0
+                      ],
+                      "shadow": false,
+                      "text_alignment": "center",
+                      "size": [
+                        18,
+                        9
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        17
+                      ],
+                      "layer": 4,
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((('%.12s' * #form_text) - ('%.11s' * #form_text)) = '0')",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
                 ]
               }
             },
             {
-              "hover@celestial.red_launch_button": {
-                "color": [
-                  0.7,
+              "mat_tn": {
+                "type": "panel",
+                "size": [
+                  18,
+                  27
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  51,
+                  159
+                ],
+                "layer": 6,
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "image",
+                      "texture": "textures/items/tin_ingot",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        1,
+                        0
+                      ],
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "tooltip_btn": {
+                      "type": "button",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        1,
+                        0
+                      ],
+                      "layer": 3,
+                      "hover_control": "hover",
+                      "default_control": "default",
+                      "pressed_control": "hover",
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "panel",
+                            "size": [
+                              16,
+                              16
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ]
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "custom",
+                            "renderer": "hover_text_renderer",
+                            "size": [
+                              16,
+                              16
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "layer": 50,
+                            "property_bag": {
+                              "#hover_text": "Tin Ingot"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "qty_green": {
+                      "type": "label",
+                      "text": "32",
+                      "color": [
+                        0,
+                        1,
+                        0
+                      ],
+                      "shadow": false,
+                      "text_alignment": "center",
+                      "size": [
+                        18,
+                        9
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        17
+                      ],
+                      "layer": 4,
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((('%.13s' * #form_text) - ('%.12s' * #form_text)) = '1')",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "qty_red": {
+                      "type": "label",
+                      "text": "32",
+                      "color": [
+                        1,
+                        0,
+                        0
+                      ],
+                      "shadow": false,
+                      "text_alignment": "center",
+                      "size": [
+                        18,
+                        9
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        17
+                      ],
+                      "layer": 4,
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((('%.13s' * #form_text) - ('%.12s' * #form_text)) = '0')",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "mat_ir": {
+                "type": "panel",
+                "size": [
+                  18,
+                  27
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  74,
+                  159
+                ],
+                "layer": 6,
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "image",
+                      "texture": "textures/items/iron_ingot",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        1,
+                        0
+                      ],
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "tooltip_btn": {
+                      "type": "button",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        1,
+                        0
+                      ],
+                      "layer": 3,
+                      "hover_control": "hover",
+                      "default_control": "default",
+                      "pressed_control": "hover",
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "panel",
+                            "size": [
+                              16,
+                              16
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ]
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "custom",
+                            "renderer": "hover_text_renderer",
+                            "size": [
+                              16,
+                              16
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "layer": 50,
+                            "property_bag": {
+                              "#hover_text": "Iron Ingot"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "qty_green": {
+                      "type": "label",
+                      "text": "24",
+                      "color": [
+                        0,
+                        1,
+                        0
+                      ],
+                      "shadow": false,
+                      "text_alignment": "center",
+                      "size": [
+                        18,
+                        9
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        17
+                      ],
+                      "layer": 4,
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((('%.14s' * #form_text) - ('%.13s' * #form_text)) = '1')",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "qty_red": {
+                      "type": "label",
+                      "text": "24",
+                      "color": [
+                        1,
+                        0,
+                        0
+                      ],
+                      "shadow": false,
+                      "text_alignment": "center",
+                      "size": [
+                        18,
+                        9
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        17
+                      ],
+                      "layer": 4,
+                      "bindings": [
+                        {
+                          "binding_name": "#form_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((('%.14s' * #form_text) - ('%.13s' * #form_text)) = '0')",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "create_btn_green": {
+                "type": "collection_panel",
+                "collection_name": "form_buttons",
+                "size": [
+                  93,
+                  12
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
                   1,
-                  0.3
+                  191
+                ],
+                "layer": 6,
+                "controls": [
+                  {
+                    "btn": {
+                      "type": "button",
+                      "size": [
+                        93,
+                        12
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "collection_index": 27,
+                      "focus_enabled": true,
+                      "default_control": "default",
+                      "hover_control": "hover",
+                      "pressed_control": "pressed",
+                      "sound_name": "random.click",
+                      "button_mappings": [
+                        {
+                          "from_button_id": "button.menu_select",
+                          "to_button_id": "button.form_button_click",
+                          "mapping_type": "pressed"
+                        },
+                        {
+                          "from_button_id": "button.menu_ok",
+                          "to_button_id": "button.form_button_click",
+                          "mapping_type": "focused"
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/ui/cosmos/celestial_selector/celestialselection1",
+                            "size": [
+                              93,
+                              12
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "uv": [
+                              0,
+                              174
+                            ],
+                            "uv_size": [
+                              93,
+                              12
+                            ],
+                            "color": [
+                              0,
+                              1,
+                              0.1
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "image",
+                            "texture": "textures/ui/cosmos/celestial_selector/celestialselection1",
+                            "size": [
+                              93,
+                              12
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "uv": [
+                              0,
+                              174
+                            ],
+                            "uv_size": [
+                              93,
+                              12
+                            ],
+                            "color": [
+                              0.35,
+                              1,
+                              0.35
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/ui/cosmos/celestial_selector/celestialselection1",
+                            "size": [
+                              93,
+                              12
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "uv": [
+                              0,
+                              174
+                            ],
+                            "uv_size": [
+                              93,
+                              12
+                            ],
+                            "color": [
+                              0.35,
+                              1,
+                              0.35
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "lbl": {
+                            "type": "label",
+                            "text": "CREATE",
+                            "color": [
+                              1,
+                              1,
+                              1
+                            ],
+                            "shadow": false,
+                            "text_alignment": "center",
+                            "size": [
+                              93,
+                              9
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              2
+                            ],
+                            "layer": 3
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#form_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(((('%.8s' * #form_text) - ('%.7s' * #form_text)) = '0') and ((('%.15s' * #form_text) - ('%.14s' * #form_text)) = '1'))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "create_btn_red": {
+                "type": "image",
+                "texture": "textures/ui/cosmos/celestial_selector/celestialselection1",
+                "size": [
+                  93,
+                  12
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  1,
+                  191
+                ],
+                "uv": [
+                  0,
+                  174
+                ],
+                "uv_size": [
+                  93,
+                  12
+                ],
+                "color": [
+                  1,
+                  0,
+                  0
+                ],
+                "layer": 6,
+                "bindings": [
+                  {
+                    "binding_name": "#form_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(((('%.8s' * #form_text) - ('%.7s' * #form_text)) = '0') and ((('%.15s' * #form_text) - ('%.14s' * #form_text)) = '0'))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "lbl": {
+                      "type": "label",
+                      "text": "CREATE",
+                      "color": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "shadow": false,
+                      "text_alignment": "center",
+                      "size": [
+                        93,
+                        9
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        2
+                      ],
+                      "layer": 3
+                    }
+                  }
                 ]
               }
             }
           ]
-        }
-      }
-    ]
-  },
-  "red_launch_button": {
-    "type": "image",
-    "texture": "textures/ui/cosmos/celestial_selector/launch",
-    "color": [
-      1,
-      0,
-      0
-    ],
-    "size": [
-      74,
-      11
-    ],
-    "anchor_from": "top_right",
-    "anchor_to": "top_right",
-    "controls": [
-      {
-        "launch_label": {
-          "type": "label",
-          "text": "LAUNCH",
-          "layer": 3
         }
       }
     ]

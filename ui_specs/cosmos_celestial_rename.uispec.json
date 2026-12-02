@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "id": "cosmos_celestial_rename",
+  "namespace": "celestial_rename",
+  "source": {
+    "java": "micdoodle8/mods/galacticraft/core/client/gui/screen/GuiCelestialSelection.java (L764-791, L1964-2005)"
+  },
+  "route": {
+    "form": "modal",
+    "title": "cosmos:celestial_rename."
+  },
+  "canvas": {
+    "w": 179,
+    "h": 71
+  },
+  "textures": {
+    "RENAME_BG": {
+      "path": "textures/ui/cosmos/celestial_selector/celestial_rename",
+      "sheet": "celestial_rename.png",
+      "uv": [0, 0],
+      "size": [179, 67],
+      "sheet_size": [256, 256]
+    },
+    "RENAME_HEADER": {
+      "path": "textures/ui/cosmos/celestial_selector/celestial_rename",
+      "sheet": "celestial_rename.png",
+      "uv": [0, 72],
+      "size": [171, 10],
+      "sheet_size": [256, 256]
+    },
+    "RENAME_INPUT": {
+      "path": "textures/ui/cosmos/celestial_selector/celestial_rename",
+      "sheet": "celestial_rename.png",
+      "uv": [0, 88],
+      "size": [161, 13],
+      "sheet_size": [256, 256]
+    },
+    "RENAME_APPLY": {
+      "path": "textures/ui/cosmos/celestial_selector/celestial_rename",
+      "sheet": "celestial_rename.png",
+      "uv": [0, 108],
+      "size": [72, 12],
+      "sheet_size": [256, 256]
+    },
+    "RENAME_APPLY_HOVER": {
+      "path": "textures/ui/cosmos/celestial_selector/celestial_rename",
+      "sheet": "celestial_rename.png",
+      "uv": [80, 108],
+      "size": [72, 12],
+      "sheet_size": [256, 256]
+    },
+    "RENAME_APPLY_PRESSED": {
+      "path": "textures/ui/cosmos/celestial_selector/celestial_rename",
+      "sheet": "celestial_rename.png",
+      "uv": [160, 108],
+      "size": [72, 12],
+      "sheet_size": [256, 256]
+    },
+    "RENAME_CANCEL": {
+      "path": "textures/ui/cosmos/celestial_selector/celestial_rename",
+      "sheet": "celestial_rename.png",
+      "uv": [0, 128],
+      "size": [72, 12],
+      "sheet_size": [256, 256]
+    },
+    "RENAME_CANCEL_HOVER": {
+      "path": "textures/ui/cosmos/celestial_selector/celestial_rename",
+      "sheet": "celestial_rename.png",
+      "uv": [80, 128],
+      "size": [72, 12],
+      "sheet_size": [256, 256]
+    },
+    "RENAME_CANCEL_PRESSED": {
+      "path": "textures/ui/cosmos/celestial_selector/celestial_rename",
+      "sheet": "celestial_rename.png",
+      "uv": [160, 128],
+      "size": [72, 12],
+      "sheet_size": [256, 256]
+    }
+  },
+  "elements": [
+    {
+      "id": "bg",
+      "kind": "image",
+      "texture": "RENAME_BG",
+      "at": [0, 0],
+      "size": [179, 67],
+      "layer": 1,
+      "java_line": 1969
+    },
+    {
+      "id": "header_bar",
+      "kind": "image",
+      "texture": "RENAME_HEADER",
+      "at": [4, 2],
+      "size": [171, 10],
+      "layer": 2,
+      "java_line": 1970
+    },
+    {
+      "id": "header_label",
+      "kind": "label",
+      "text": "Assign Name",
+      "at": [4, 3],
+      "size": [171, 9],
+      "align": "center",
+      "color": "#FFFFFF",
+      "shadow": false,
+      "layer": 3,
+      "java_line": 1975
+    },
+    {
+      "id": "station_name_input",
+      "kind": "input",
+      "form_index": 0,
+      "texture": "RENAME_INPUT",
+      "at": [8, 18],
+      "size": [161, 13],
+      "max_length": 32,
+      "text_color": "#FFFFFF",
+      "placeholder_color": "#8C8C8C",
+      "align": "center",
+      "layer": 3,
+      "java_line": 1971
+    },
+    {
+      "id": "apply_btn",
+      "kind": "button",
+      "submit": true,
+      "texture": "RENAME_APPLY",
+      "texture_hover": "RENAME_APPLY_HOVER",
+      "texture_pressed": "RENAME_APPLY_PRESSED",
+      "at": [17, 59],
+      "size": [72, 12],
+      "text": "Apply",
+      "text_color": "#FFFFFF",
+      "text_shadow": false,
+      "text_align": "center",
+      "text_at": [0, 2],
+      "text_size": [72, 9],
+      "layer": 3,
+      "java_line": 1972
+    },
+    {
+      "id": "cancel_btn",
+      "kind": "button",
+      "form_index": 1,
+      "texture": "RENAME_CANCEL",
+      "texture_hover": "RENAME_CANCEL_HOVER",
+      "texture_pressed": "RENAME_CANCEL_PRESSED",
+      "at": [90, 59],
+      "size": [72, 12],
+      "text": "Cancel",
+      "text_color": "#FFFFFF",
+      "text_shadow": false,
+      "text_align": "center",
+      "text_at": [0, 2],
+      "text_size": [72, 9],
+      "layer": 3,
+      "java_line": 1973
+    }
+  ]
+}

@@ -1,0 +1,549 @@
+{
+    "namespace": "celestial_rename",
+    "cosmos_celestial_rename_station_name_input_bg": {
+        "type": "image",
+        "texture": "textures/ui/cosmos/celestial_selector/celestial_rename",
+        "uv": [
+            0,
+            88
+        ],
+        "uv_size": [
+            161,
+            13
+        ],
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "offset": [
+            0,
+            0
+        ],
+        "size": [
+            161,
+            13
+        ]
+    },
+    "cosmos_celestial_rename_station_name_input_box@common.text_edit_box": {
+        "max_length": 32,
+        "$text_box_name": "custom_input",
+        "$text_edit_box_grid_collection_name": "custom_form",
+        "$text_edit_box_collection_details_binding_type": "collection_details",
+        "$text_edit_box_collection_details_binding_name": "custom_form",
+        "$text_edit_box_content_binding_type": "collection",
+        "$text_edit_box_content_binding_name": "#custom_input_text",
+        "$text_edit_box_placeholder_content_binding_type": "collection",
+        "$text_edit_box_placeholder_content_binding_name": "#custom_placeholder_text",
+        "$place_holder_text": "#custom_placeholder_text",
+        "$text_box_enabled_binding_name": "#custom_input_enabled",
+        "$text_box_text_color": [
+            1,
+            1,
+            1
+        ],
+        "$place_holder_text_color": [
+            0.549,
+            0.549,
+            0.549
+        ],
+        "$text_alignment": "center",
+        "$text_background_default": "celestial_rename.cosmos_celestial_rename_station_name_input_bg",
+        "$text_background_hover": "celestial_rename.cosmos_celestial_rename_station_name_input_bg"
+    },
+    "cosmos_celestial_rename_cancel_btn_off": {
+        "type": "panel",
+        "size": [
+            72,
+            12
+        ],
+        "controls": [
+            {
+                "art": {
+                    "type": "image",
+                    "texture": "textures/ui/cosmos/celestial_selector/celestial_rename",
+                    "uv": [
+                        0,
+                        128
+                    ],
+                    "uv_size": [
+                        72,
+                        12
+                    ],
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        0,
+                        0
+                    ],
+                    "size": [
+                        72,
+                        12
+                    ]
+                }
+            },
+            {
+                "text": {
+                    "type": "label",
+                    "text": "Cancel",
+                    "color": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "shadow": false,
+                    "text_alignment": "center",
+                    "layer": 2,
+                    "size": [
+                        72,
+                        9
+                    ],
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        0,
+                        2
+                    ]
+                }
+            }
+        ]
+    },
+    "cosmos_celestial_rename_cancel_btn_hover": {
+        "type": "panel",
+        "size": [
+            72,
+            12
+        ],
+        "controls": [
+            {
+                "art": {
+                    "type": "image",
+                    "texture": "textures/ui/cosmos/celestial_selector/celestial_rename",
+                    "uv": [
+                        80,
+                        128
+                    ],
+                    "uv_size": [
+                        72,
+                        12
+                    ],
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        0,
+                        0
+                    ],
+                    "size": [
+                        72,
+                        12
+                    ]
+                }
+            },
+            {
+                "text": {
+                    "type": "label",
+                    "text": "Cancel",
+                    "color": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "shadow": false,
+                    "text_alignment": "center",
+                    "layer": 2,
+                    "size": [
+                        72,
+                        9
+                    ],
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        0,
+                        2
+                    ]
+                }
+            }
+        ]
+    },
+    "cosmos_celestial_rename_cancel_btn_on": {
+        "type": "panel",
+        "size": [
+            72,
+            12
+        ],
+        "controls": [
+            {
+                "art": {
+                    "type": "image",
+                    "texture": "textures/ui/cosmos/celestial_selector/celestial_rename",
+                    "uv": [
+                        160,
+                        128
+                    ],
+                    "uv_size": [
+                        72,
+                        12
+                    ],
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        0,
+                        0
+                    ],
+                    "size": [
+                        72,
+                        12
+                    ]
+                }
+            },
+            {
+                "text": {
+                    "type": "label",
+                    "text": "Cancel",
+                    "color": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "shadow": false,
+                    "text_alignment": "center",
+                    "layer": 2,
+                    "size": [
+                        72,
+                        9
+                    ],
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        0,
+                        2
+                    ]
+                }
+            }
+        ]
+    },
+    "cosmos_celestial_rename_cancel_btn_toggle@common.toggle": {
+        "$toggle_name": "custom_toggle",
+        "$toggle_state_binding_name": "#custom_toggle_state",
+        "$toggle_binding_type": "collection",
+        "$toggle_grid_collection_name": "custom_form",
+        "$toggle_enabled_binding_name": "#custom_toggle_enabled",
+        "$toggle_enabled_binding_type": "collection",
+        "$toggle_collection_details_type": "collection_details",
+        "$toggle_collection_detail_name": "custom_form",
+        "$unchecked_control": "celestial_rename.cosmos_celestial_rename_cancel_btn_off",
+        "$unchecked_hover_control": "celestial_rename.cosmos_celestial_rename_cancel_btn_hover",
+        "$checked_control": "celestial_rename.cosmos_celestial_rename_cancel_btn_on",
+        "$checked_hover_control": "celestial_rename.cosmos_celestial_rename_cancel_btn_on",
+        "$unchecked_locked_control": "celestial_rename.cosmos_celestial_rename_cancel_btn_off",
+        "$unchecked_locked_hover_control": "celestial_rename.cosmos_celestial_rename_cancel_btn_off",
+        "$checked_locked_control": "celestial_rename.cosmos_celestial_rename_cancel_btn_on",
+        "$checked_locked_hover_control": "celestial_rename.cosmos_celestial_rename_cancel_btn_on",
+        "button_mappings": [
+            {
+                "from_button_id": "button.menu_select",
+                "to_button_id": "button.menu_select",
+                "mapping_type": "pressed",
+                "consume_event": false
+            },
+            {
+                "from_button_id": "button.menu_select",
+                "to_button_id": "button.submit_custom_form",
+                "mapping_type": "pressed"
+            },
+            {
+                "from_button_id": "button.menu_ok",
+                "to_button_id": "button.menu_ok",
+                "mapping_type": "focused",
+                "consume_event": false
+            },
+            {
+                "from_button_id": "button.menu_ok",
+                "to_button_id": "button.submit_custom_form",
+                "mapping_type": "focused"
+            }
+        ]
+    },
+    "cosmos_celestial_rename": {
+        "type": "collection_panel",
+        "size": [
+            179,
+            71
+        ],
+        "anchor_from": "center",
+        "anchor_to": "center",
+        "offset": [
+            0,
+            0
+        ],
+        "collection_name": "custom_form",
+        "controls": [
+            {
+                "bg": {
+                    "type": "image",
+                    "texture": "textures/ui/cosmos/celestial_selector/celestial_rename",
+                    "uv": [
+                        0,
+                        0
+                    ],
+                    "uv_size": [
+                        179,
+                        67
+                    ],
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        0,
+                        0
+                    ],
+                    "size": [
+                        179,
+                        67
+                    ],
+                    "layer": 1
+                }
+            },
+            {
+                "header_bar": {
+                    "type": "image",
+                    "texture": "textures/ui/cosmos/celestial_selector/celestial_rename",
+                    "uv": [
+                        0,
+                        72
+                    ],
+                    "uv_size": [
+                        171,
+                        10
+                    ],
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        4,
+                        2
+                    ],
+                    "size": [
+                        171,
+                        10
+                    ],
+                    "layer": 2
+                }
+            },
+            {
+                "header_label": {
+                    "type": "label",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        4,
+                        3
+                    ],
+                    "size": [
+                        171,
+                        9
+                    ],
+                    "text": "Assign Name",
+                    "color": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "shadow": false,
+                    "text_alignment": "center",
+                    "layer": 3
+                }
+            },
+            {
+                "station_name_input": {
+                    "type": "panel",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        8,
+                        18
+                    ],
+                    "size": [
+                        161,
+                        13
+                    ],
+                    "collection_index": 0,
+                    "controls": [
+                        {
+                            "box@celestial_rename.cosmos_celestial_rename_station_name_input_box": {
+                                "size": [
+                                    161,
+                                    13
+                                ],
+                                "anchor_from": "top_left",
+                                "anchor_to": "top_left",
+                                "offset": [
+                                    0,
+                                    0
+                                ]
+                            }
+                        }
+                    ],
+                    "layer": 3
+                }
+            },
+            {
+                "apply_btn": {
+                    "type": "button",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        17,
+                        59
+                    ],
+                    "size": [
+                        72,
+                        12
+                    ],
+                    "default_control": "default",
+                    "hover_control": "hover",
+                    "pressed_control": "pressed",
+                    "button_mappings": [
+                        {
+                            "from_button_id": "button.menu_select",
+                            "to_button_id": "button.submit_custom_form",
+                            "mapping_type": "pressed"
+                        },
+                        {
+                            "from_button_id": "button.menu_ok",
+                            "to_button_id": "button.submit_custom_form",
+                            "mapping_type": "focused"
+                        }
+                    ],
+                    "controls": [
+                        {
+                            "default": {
+                                "type": "image",
+                                "texture": "textures/ui/cosmos/celestial_selector/celestial_rename",
+                                "uv": [
+                                    0,
+                                    108
+                                ],
+                                "uv_size": [
+                                    72,
+                                    12
+                                ],
+                                "anchor_from": "top_left",
+                                "anchor_to": "top_left",
+                                "offset": [
+                                    0,
+                                    0
+                                ],
+                                "size": [
+                                    72,
+                                    12
+                                ]
+                            }
+                        },
+                        {
+                            "hover": {
+                                "type": "image",
+                                "texture": "textures/ui/cosmos/celestial_selector/celestial_rename",
+                                "uv": [
+                                    80,
+                                    108
+                                ],
+                                "uv_size": [
+                                    72,
+                                    12
+                                ],
+                                "anchor_from": "top_left",
+                                "anchor_to": "top_left",
+                                "offset": [
+                                    0,
+                                    0
+                                ],
+                                "size": [
+                                    72,
+                                    12
+                                ]
+                            }
+                        },
+                        {
+                            "pressed": {
+                                "type": "image",
+                                "texture": "textures/ui/cosmos/celestial_selector/celestial_rename",
+                                "uv": [
+                                    160,
+                                    108
+                                ],
+                                "uv_size": [
+                                    72,
+                                    12
+                                ],
+                                "anchor_from": "top_left",
+                                "anchor_to": "top_left",
+                                "offset": [
+                                    0,
+                                    0
+                                ],
+                                "size": [
+                                    72,
+                                    12
+                                ]
+                            }
+                        },
+                        {
+                            "text": {
+                                "type": "label",
+                                "text": "Apply",
+                                "color": [
+                                    1,
+                                    1,
+                                    1
+                                ],
+                                "shadow": false,
+                                "text_alignment": "center",
+                                "layer": 2,
+                                "size": [
+                                    72,
+                                    9
+                                ],
+                                "anchor_from": "top_left",
+                                "anchor_to": "top_left",
+                                "offset": [
+                                    0,
+                                    2
+                                ]
+                            }
+                        }
+                    ],
+                    "layer": 3
+                }
+            },
+            {
+                "cancel_btn": {
+                    "type": "panel",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        90,
+                        59
+                    ],
+                    "size": [
+                        72,
+                        12
+                    ],
+                    "collection_index": 1,
+                    "controls": [
+                        {
+                            "toggle@celestial_rename.cosmos_celestial_rename_cancel_btn_toggle": {
+                                "size": [
+                                    72,
+                                    12
+                                ],
+                                "anchor_from": "top_left",
+                                "anchor_to": "top_left",
+                                "offset": [
+                                    0,
+                                    0
+                                ]
+                            }
+                        }
+                    ],
+                    "layer": 3
+                }
+            }
+        ]
+    }
+}
