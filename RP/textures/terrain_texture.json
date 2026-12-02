@@ -183,9 +183,6 @@
     "cargo_loader": {
       "textures": "textures/blocks/machines/cargo_loader"
     },
-    "cargo_pad": {
-      "textures": "textures/blocks/machines/cargo_pad"
-    },
     "cargo_unloader": {
       "textures": "textures/blocks/machines/cargo_unloader"
     },
@@ -258,15 +255,6 @@
     "machine_blank": {
       "textures": "textures/blocks/machines/machine_blank"
     },
-    "machine_input": {
-      "textures": "textures/blocks/machines/machine_input"
-    },
-    "machine_item_input": {
-      "textures": "textures/blocks/machines/machine_item_input"
-    },
-    "machine_item_output": {
-      "textures": "textures/blocks/machines/machine_item_output"
-    },
     "machine_side": {
       "textures": "textures/blocks/machines/machine_side"
     },
@@ -305,9 +293,6 @@
     },
     "oxygen_output": {
       "textures": "textures/blocks/machines/oxygen_output"
-    },
-    "painter": {
-      "textures": "textures/blocks/machines/painter"
     },
     "oxygen_sealer": {
       "textures": "textures/blocks/machines/oxygen_sealer"

@@ -3,7 +3,7 @@
   "minecraft:client_entity": {
     "description": {
       "geometry": {
-        "default": "geometry.solar_panel"
+        "default": "geometry.solar_panel_entity"
       },
       "identifier": "cosmos:advanced_solar_panel",
       "materials": {

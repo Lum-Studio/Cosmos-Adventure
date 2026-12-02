@@ -3,7 +3,7 @@
 	"minecraft:geometry": [
 		{
 			"description": {
-				"identifier": "geometry.solar_panel",
+				"identifier": "geometry.solar_panel_entity",
 				"texture_width": 256,
 				"texture_height": 128,
 				"visible_bounds_width": 5,
