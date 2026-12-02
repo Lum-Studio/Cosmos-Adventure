@@ -5,7 +5,22 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, "..");
+// yasser, run this via regolith run
+// everyone else (eg. zakhar) run it using node build.js (or npm run build)
+function resolvePackRoot() {
+    const cwd = process.cwd();
+    if (fs.existsSync(path.join(cwd, "BP"))) return cwd;
+    return path.resolve(__dirname, "../..");
+}
+function parseSettings() {
+    const raw = process.argv[2];
+    if (raw && raw.trim().startsWith("{")) {
+        try { return JSON.parse(raw); } catch {}
+    }
+    return {};
+}
+const SETTINGS = parseSettings();
+const ROOT = resolvePackRoot();
 const OUT_DIR = path.join(ROOT, "BP", "structures", "cosmos_wg");
 
 const TAG = { end: 0, byte: 1, int: 3, string: 8, list: 9, compound: 10 };
@@ -226,7 +241,7 @@ export function buildAllStructures() {
 
 // this writes the slabs or checks them in --check mode
 function main() {
-    const check = process.argv.includes("--check");
+    const check = process.argv.includes("--check") || Boolean(SETTINGS.check);
     const { files, baseStats } = buildAllStructures();
 
     if (check) {
@@ -253,7 +268,7 @@ function main() {
             }
         }
         if (failures > 0) {
-            console.error(`CHECK FAILED: ${failures} mismatch(es). Run: node nodeGenerators/gen_worldgen_slabs.mjs`);
+            console.error(`CHECK FAILED: ${failures} mismatch(es). Run: npm run build`);
             process.exit(1);
         }
         console.log(`CHECK PASS: all ${files.size} .mcstructure files in BP/structures/cosmos_wg/ match byte-for-byte.`);

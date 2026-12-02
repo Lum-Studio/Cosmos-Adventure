@@ -1,6 +1,6 @@
 {
 	"$schema": "https://raw.githubusercontent.com/Bedrock-OSS/regolith-schemas/main/config/v1.1.json",
-	"author": "",
+	"author": "Lum Studio",
 	"name": "cosmos",
 	"packs": {
 		"behaviorPack": "./BP",
@@ -8,14 +8,36 @@
 	},
 	"regolith": {
 		"dataPath": "./.regolith/data",
-		"filterDefinitions": {},
+		"filterDefinitions": {
+			"celestial_ui": {
+				"runWith": "nodejs",
+				"script": "./filters/celestial_ui/index.mjs"
+			},
+			"worldgen_slabs": {
+				"runWith": "nodejs",
+				"script": "./filters/worldgen_slabs/index.mjs"
+			}
+		},
 		"profiles": {
 			"default": {
 				"export": {
 					"readOnly": false,
 					"target": "development"
 				},
-				"filters": []
+				"filters": [
+					{ "filter": "celestial_ui" },
+					{ "filter": "worldgen_slabs" }
+				]
+			},
+			"build": {
+				"export": {
+					"readOnly": false,
+					"target": "local"
+				},
+				"filters": [
+					{ "filter": "celestial_ui" },
+					{ "filter": "worldgen_slabs" }
+				]
 			}
 		}
 	}

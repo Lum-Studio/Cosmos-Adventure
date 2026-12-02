@@ -1,4 +1,10 @@
 {
+  "scripts": {
+    "build": "node build.js",
+    "check": "node build.js --check",
+    "pack": "node build.js --pack",
+    "deploy": "node build.js --deploy"
+  },
   "dependencies": {
     "@minecraft/server": "^2.1.0",
     "@minecraft/server-ui": "^2.0.0"

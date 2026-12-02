@@ -5,8 +5,25 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, "..");
-const CHECK = process.argv.includes("--check");
+// yasser, run this via regolith run
+// everyone else (eg. zakhar) run it using node build.js (or npm run build)
+function resolvePackRoot() {
+  const cwd = process.cwd();
+  if (fs.existsSync(path.join(cwd, "BP")) && fs.existsSync(path.join(cwd, "RP"))) {
+    return cwd;
+  }
+  return path.resolve(__dirname, "../..");
+}
+function parseSettings() {
+  const raw = process.argv[2];
+  if (raw && raw.trim().startsWith("{")) {
+    try { return JSON.parse(raw); } catch {}
+  }
+  return {};
+}
+const SETTINGS = parseSettings();
+const ROOT = resolvePackRoot();
+const CHECK = process.argv.includes("--check") || Boolean(SETTINGS.check);
 
 // texture paths for the celestial map ui
 const TEX = {
