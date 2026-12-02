@@ -1,0 +1,17 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:ore_feature": {
+    "description": {
+      "identifier": "cosmos:ores/desh"
+    },
+    "count": 6,
+    "replace_rules": [
+      {
+        "places_block": "cosmos:desh_ore",
+        "may_replace": [
+          "cosmos:mars_stone"
+        ]
+      }
+    ]
+  }
+}

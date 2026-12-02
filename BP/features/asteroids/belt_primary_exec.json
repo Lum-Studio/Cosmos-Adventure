@@ -1,0 +1,13 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "cosmos:asteroids/belt_primary_exec"
+    },
+    "features": [
+      "cosmos:asteroids/belt_primary_box",
+      "cosmos:asteroids/ore_iron_scatter",
+      "cosmos:asteroids/ore_aluminum_scatter"
+    ]
+  }
+}

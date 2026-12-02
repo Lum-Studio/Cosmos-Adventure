@@ -1,0 +1,12 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "cosmos:asteroids/chunk_belts"
+    },
+    "features": [
+      "cosmos:asteroids/gate_primary_chunk",
+      "cosmos:asteroids/gate_secondary_chunk"
+    ]
+  }
+}

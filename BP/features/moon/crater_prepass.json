@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "cosmos:moon/crater_prepass"
+    },
+    "places_feature": "cosmos:blocks/moon_turf",
+    "distribution": {
+      "coordinate_eval_order": "xzy",
+      "iterations": "t.cr_x = math.floor(v.originx / 160.0) * 160.0 + 80.0; t.cr_z = math.floor(v.originz / 160.0) * 160.0 + 80.0; t.cr_o = q.noise(t.cr_x, t.cr_z) * 0.25; t.cr_px = t.cr_x + t.cr_o; t.cr_pz = t.cr_z + t.cr_o; t.cr_a = math.mod(t.cr_px * 0.1031, 1.0); t.cr_b = math.mod(t.cr_pz * 0.1030, 1.0); t.cr_c = math.mod(t.cr_px * 0.0973, 1.0); t.cr_p0 = (t.cr_a < 0.0) ? (t.cr_a + 1.0) : t.cr_a; t.cr_p1 = (t.cr_b < 0.0) ? (t.cr_b + 1.0) : t.cr_b; t.cr_p2 = (t.cr_c < 0.0) ? (t.cr_c + 1.0) : t.cr_c; t.cr_d = t.cr_p0 * (t.cr_p1 + 33.33) + t.cr_p1 * (t.cr_p2 + 33.33) + t.cr_p2 * (t.cr_p0 + 33.33); t.cr_q0 = t.cr_p0 + t.cr_d; t.cr_q1 = t.cr_p1 + t.cr_d; t.cr_q2 = t.cr_p2 + t.cr_d; t.cr_ra = math.mod((t.cr_q0 + t.cr_q1) * t.cr_q2, 1.0); t.cr_rb = math.mod((t.cr_q0 + t.cr_q2) * t.cr_q1, 1.0); t.cr_rx = (t.cr_ra < 0.0) ? (t.cr_ra + 1.0) : t.cr_ra; t.cr_rz = (t.cr_rb < 0.0) ? (t.cr_rb + 1.0) : t.cr_rb; t.cr_rad = math.max(8.0, 27.0 * t.cr_rx); t.cr_r2 = t.cr_rad * t.cr_rad; t.cr_inv_r2 = 1.0 / t.cr_r2; t.cr_mo = 80.0 - t.cr_rad; t.cr_cx = t.cr_x + (t.cr_rx * 2.0 - 1.0) * t.cr_mo; t.cr_cz = t.cr_z + (t.cr_rz * 2.0 - 1.0) * t.cr_mo; t.cr_present = (t.cr_cx + t.cr_rad >= v.originx && t.cr_cx - t.cr_rad <= v.originx + 15.0 && t.cr_cz + t.cr_rad >= v.originz && t.cr_cz - t.cr_rad <= v.originz + 15.0) ? 1.0 : 0.0; return 0;",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    }
+  }
+}

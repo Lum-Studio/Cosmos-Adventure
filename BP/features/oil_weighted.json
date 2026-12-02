@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "cosmos:oil_weighted"
+    },
+    "features": [
+      [
+        "cosmos:oil_largest_feature",
+        1
+      ],
+      [
+        "cosmos:oil_large_feature",
+        1
+      ],
+      [
+        "cosmos:oil_medium_feature",
+        1
+      ],
+      [
+        "cosmos:oil_small_feature",
+        1
+      ],
+      [
+        "cosmos:oil_smallest_feature",
+        1
+      ]
+    ]
+  }
+}

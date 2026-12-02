@@ -1,0 +1,17 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "cosmos:venus/chunk"
+    },
+    "features": [
+      "cosmos:venus/terrain",
+      "cosmos:venus/place_slab_base",
+      "cosmos:venus/ore_copper_scatter",
+      "cosmos:venus/ore_aluminum_scatter",
+      "cosmos:venus/ore_tin_scatter",
+      "cosmos:venus/ore_silicon_scatter",
+      "cosmos:venus/ore_quartz_scatter"
+    ]
+  }
+}

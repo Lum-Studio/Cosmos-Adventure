@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "cosmos:moon/column"
+    },
+    "places_feature": "cosmos:moon/column_fill",
+    "distribution": {
+      "coordinate_eval_order": "xzy",
+      "iterations": "t.x = v.worldx; t.z = v.worldz; t.d2 = t.cr_present ? ((t.cr_cx - t.x) * (t.cr_cx - t.x) + (t.cr_cz - t.z) * (t.cr_cz - t.z)) : t.cr_r2; t.u = (t.d2 < t.cr_r2) ? (t.d2 * t.cr_inv_r2) : 1.0; t.yc = (t.d2 < t.cr_r2) ? math.max(0.0, 5.0 - t.u * t.u * 6.0) : 0.0; t.n = (q.noise(t.x * 0.003125, t.z * 0.003125) + q.noise(t.x * 0.00625, t.z * 0.00625) * 0.25 + q.noise(t.x * 0.0125, t.z * 0.0125) * 0.0625 + q.noise(t.x * 0.025, t.z * 0.025) * 0.015625) * 8.0; t.h = (90.0 + t.n) - t.yc; t.top = math.clamp(math.floor(t.h), 64, 118); return 1;",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    }
+  }
+}

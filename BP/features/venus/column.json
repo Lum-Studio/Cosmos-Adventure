@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "cosmos:venus/column"
+    },
+    "places_feature": "cosmos:venus/column_fill",
+    "distribution": {
+      "coordinate_eval_order": "xzy",
+      "iterations": "t.vx = v.worldx; t.vz = v.worldz; t.vh1 = q.noise((t.vx + 113.37) * 0.007143, (t.vz + 419.61) * 0.007143); t.vh2 = q.noise((t.vx + 733.19) * 0.015625, (t.vz + 281.43) * 0.015625); t.vd = q.noise((t.vx + 521.73) * 0.041667, (t.vz + 887.29) * 0.041667); t.vr = 1.0 - math.abs(q.noise((t.vx + 1609.51) * 0.004545, (t.vz + 2347.83) * 0.004545)); t.vrm0 = math.clamp((q.noise((t.vx + 3109.17) * 0.002778, (t.vz + 1993.41) * 0.002778) - 0.05) * 2.2, 0.0, 1.0); t.vrm = t.vrm0 * t.vrm0 * (3.0 - 2.0 * t.vrm0); t.venus_ridge = t.vr * t.vrm; t.vv0 = math.clamp((q.noise((t.vx + 4217.63) * 0.003846, (t.vz + 5113.27) * 0.003846) - 0.15) * 2.0, 0.0, 1.0); t.venus_valley = t.vv0 * t.vv0 * (3.0 - 2.0 * t.vv0); t.venus_h = 74.0 + (t.vh1 * 9.0) + (t.vh2 * 4.5) + (t.vd * 1.8) + (t.venus_ridge * 18.0) - (t.venus_valley * 11.0); t.venus_top = math.clamp(math.floor(t.venus_h), 58, 98); t.venus_biome = (t.venus_valley > 0.35 || t.venus_top <= 66) ? 2 : ((t.venus_ridge > 0.42 || t.venus_top >= 84) ? 1 : 0); t.crust_h = (t.venus_biome == 0) ? 4 : 6; t.bulk_top = t.venus_top - t.crust_h; return 1;",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    }
+  }
+}

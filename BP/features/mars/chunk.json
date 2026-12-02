@@ -1,25 +1,16 @@
 {
-	"format_version": "1.20.20",
-	"minecraft:scatter_feature": {
-		"description": {
-			"identifier": "cosmos:mars/chunk"
-		},
-		"places_feature": "cosmos:mars/main_sequence",
-		"iterations": 256,
-		"x": {
-			"distribution": "fixed_grid",
-			"extent": [
-				0,
-				15
-			]
-		},
-		"z": {
-			"distribution": "fixed_grid",
-			"extent": [
-				0,
-				15
-			]
-		},
-		"y": 0
-	}
+  "format_version": "1.21.40",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "cosmos:mars/chunk"
+    },
+    "features": [
+      "cosmos:mars/terrain",
+      "cosmos:mars/slab_base",
+      "cosmos:mars/ore_iron_scatter",
+      "cosmos:mars/ore_copper_scatter",
+      "cosmos:mars/ore_tin_scatter",
+      "cosmos:mars/ore_desh_scatter"
+    ]
+  }
 }

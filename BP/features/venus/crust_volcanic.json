@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "cosmos:venus/crust_volcanic"
+    },
+    "places_feature": "cosmos:venus/crust_volcanic_stack",
+    "distribution": {
+      "coordinate_eval_order": "xzy",
+      "iterations": "(t.venus_biome == 1) ? 1 : 0",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    }
+  }
+}

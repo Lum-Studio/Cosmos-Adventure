@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "cosmos:asteroids/secondary_column"
+    },
+    "places_feature": "cosmos:asteroids/run_column",
+    "distribution": {
+      "iterations": "t.wx = v.worldx; t.wz = v.worldz; t.dxn = (t.wx - t.b_ax) / t.b_rx; t.dzn = (t.wz - t.b_az) / t.b_rz; t.d2 = t.dxn * t.dxn + t.dzn * t.dzn; t.c_ok = 0; t.rem = 0.0; (t.d2 < 1.441) ? { t.crag = math.clamp(1.0 + q.noise(t.wx * 0.21 + 113.7, t.wz * 0.21 + 219.1) * 0.24, 0.76, 1.20); t.rem = (t.crag * t.crag) - t.d2; }; (t.rem > 0.0) ? { t.dy = t.b_ry * math.sqrt(t.rem); t.ntop = 0.90 + q.noise(t.wx * 0.19 + 317.1, t.wz * 0.19 + 149.4) * 0.16; t.nbot = 0.96 + q.noise(t.wx * 0.22 + 241.2, t.wz * 0.22 + 311.7) * 0.18; t.c_bot = math.max(40, math.floor(t.b_ay - t.dy * t.nbot)); t.c_top = math.min(120, math.floor(t.b_ay + t.dy * t.ntop)); t.c_ok = (t.c_top >= t.c_bot) ? 1 : 0; }; (t.c_ok == 1) ? { t.r1_s = t.c_bot; t.r1_n = t.c_top - t.c_bot + 1; t.r2_s = 0; t.r2_n = 0; t.r3_s = 0; t.r3_n = 0; t.r4_s = 0; t.r4_n = 0; t.r5_s = 0; t.r5_n = 0; t.m_lo = 1; t.m_hi = 0; (t.d2 <= 0.74) ? { t.hm = t.b_ry * math.sqrt(0.74 - t.d2); t.m_lo = math.max(t.c_bot + 1, math.ceil(t.b_ay - t.hm)); t.m_hi = math.min(t.c_top - 1, math.floor(t.b_ay + t.hm)); }; (t.m_lo <= t.m_hi) ? { t.r1_n = t.m_lo - t.c_bot; t.r2_s = t.m_lo; t.r2_n = t.m_hi - t.m_lo + 1; t.r5_s = t.m_hi + 1; t.r5_n = t.c_top - t.m_hi; t.c_lo = 1; t.c_hi = 0; (t.d2 < 0.30) ? { t.hc = t.b_ry * math.sqrt(0.30 - t.d2); t.c_lo = math.max(t.m_lo, math.floor(t.b_ay - t.hc) + 1); t.c_hi = math.min(t.m_hi, math.ceil(t.b_ay + t.hc) - 1); }; (t.c_lo <= t.c_hi) ? { t.r2_n = t.c_lo - t.m_lo; t.r3_s = t.c_lo; t.r3_n = t.c_hi - t.c_lo + 1; t.r4_s = t.c_hi + 1; t.r4_n = t.m_hi - t.c_hi; }; }; }; return t.c_ok;",
+      "coordinate_eval_order": "xzy",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    }
+  }
+}

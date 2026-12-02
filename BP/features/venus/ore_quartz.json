@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:ore_feature": {
+    "description": {
+      "identifier": "cosmos:venus/ore_quartz"
+    },
+    "count": 6,
+    "replace_rules": [
+      {
+        "places_block": "cosmos:venus_quartz_ore",
+        "may_replace": [
+          "cosmos:venus_hard_rock",
+          "cosmos:venus_volcanic_rock"
+        ]
+      }
+    ]
+  }
+}

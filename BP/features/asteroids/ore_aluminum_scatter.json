@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "cosmos:asteroids/ore_aluminum_scatter"
+    },
+    "places_feature": "cosmos:asteroids/ore_aluminum",
+    "distribution": {
+      "iterations": "t.ore_w = t.ore_x1 - t.ore_x0 + 1; t.ore_d = t.ore_z1 - t.ore_z0 + 1; return (t.ore_w > 0 && t.ore_d > 0 && t.ore_y1 >= t.ore_y0) ? math.clamp(math.floor(t.ore_w * t.ore_d / 16), 1, 8) : 0;",
+      "coordinate_eval_order": "xzy",
+      "x": {
+        "distribution": "uniform",
+        "extent": ["t.ore_x0", "t.ore_x1 + 1"]
+      },
+      "y": {
+        "distribution": "uniform",
+        "extent": ["t.ore_y0", "t.ore_y1 + 1"]
+      },
+      "z": {
+        "distribution": "uniform",
+        "extent": ["t.ore_z0", "t.ore_z1 + 1"]
+      }
+    }
+  }
+}

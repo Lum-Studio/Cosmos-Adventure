@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "cosmos:venus/ore_silicon_scatter"
+    },
+    "places_feature": "cosmos:venus/ore_silicon",
+    "distribution": {
+      "iterations": 5,
+      "coordinate_eval_order": "xzy",
+      "x": {
+        "distribution": "uniform",
+        "extent": [2, 13]
+      },
+      "y": {
+        "distribution": "uniform",
+        "extent": [5, 40]
+      },
+      "z": {
+        "distribution": "uniform",
+        "extent": [2, 13]
+      }
+    }
+  }
+}

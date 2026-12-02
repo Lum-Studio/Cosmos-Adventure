@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "cosmos:asteroids/run_core"
+    },
+    "places_feature": "cosmos:asteroids/block_hard_rock",
+    "distribution": {
+      "iterations": "t.ast_y = t.r3_s - 1; return t.r3_n;",
+      "coordinate_eval_order": "xzy",
+      "x": 0,
+      "y": "t.ast_y = t.ast_y + 1; return t.ast_y;",
+      "z": 0
+    }
+  }
+}

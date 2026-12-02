@@ -1,0 +1,14 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "cosmos:venus/crust_pick"
+    },
+    "early_out": "first_success",
+    "features": [
+      "cosmos:venus/crust_plains",
+      "cosmos:venus/crust_volcanic",
+      "cosmos:venus/crust_scorched"
+    ]
+  }
+}

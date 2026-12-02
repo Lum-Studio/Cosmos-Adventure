@@ -1,25 +1,17 @@
 {
-	"format_version": "1.20.20",
-	"minecraft:scatter_feature": {
-		"description": {
-			"identifier": "cosmos:moon/chunk"
-		},
-		"places_feature": "cosmos:moon/main_sequence",
-		"iterations": 256,
-		"x": {
-			"distribution": "fixed_grid",
-			"extent": [
-				0,
-				15
-			]
-		},
-		"z": {
-			"distribution": "fixed_grid",
-			"extent": [
-				0,
-				15
-			]
-		},
-		"y": 0
-	}
+  "format_version": "1.21.40",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "cosmos:moon/chunk"
+    },
+    "features": [
+      "cosmos:moon/crater_prepass",
+      "cosmos:moon/terrain",
+      "cosmos:moon/slab_base",
+      "cosmos:moon/ore_cheese_scatter",
+      "cosmos:moon/ore_copper_scatter",
+      "cosmos:moon/ore_tin_scatter",
+      "cosmos:moon/ore_sapphire_scatter"
+    ]
+  }
 }

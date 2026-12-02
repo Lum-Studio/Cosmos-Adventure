@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "cosmos:asteroids/gate_primary_chunk"
+    },
+    "places_feature": "cosmos:asteroids/belt_primary_exec",
+    "distribution": {
+      "iterations": "t.b_cx = math.floor((t.ast_ox + 16.0) / 32.0); t.b_cz = math.floor((t.ast_oz + 16.0) / 32.0); t.b_spawn = (t.b_cx == 0 && t.b_cz == 0) ? 1 : 0; t.b_ok = 0; t.b_present = (t.b_spawn == 1) ? 1 : ((math.clamp(q.noise(t.b_cx * 1.7321 + 13.37, t.b_cz * 2.2361 + 29.61) * 0.8 + 0.5, 0.0, 1.0) > 0.52) ? 1 : 0); (t.b_present == 1) ? { (t.b_spawn == 1) ? { t.b_ax = 0.0; t.b_az = 0.0; t.b_ay = 68.0; t.b_rx = 12.0; t.b_ry = 6.0; t.b_rz = 12.0; } : { t.b_h_ox = math.clamp(q.noise(t.b_cx * 2.6457 + 71.13, t.b_cz * 1.4142 + 43.79) * 0.8 + 0.5, 0.0, 1.0); t.b_h_oz = math.clamp(q.noise(t.b_cx * 1.6180 + 109.41, t.b_cz * 2.7182 + 83.27) * 0.8 + 0.5, 0.0, 1.0); t.b_h_oy = math.clamp(q.noise(t.b_cx * 3.1415 + 191.53, t.b_cz * 1.7320 + 157.19) * 0.8 + 0.5, 0.0, 1.0); t.b_h_rx = math.clamp(q.noise(t.b_cx * 2.4494 + 251.83, t.b_cz * 1.9129 + 211.47) * 0.8 + 0.5, 0.0, 1.0); t.b_h_ry = math.clamp(q.noise(t.b_cx * 1.8708 + 313.29, t.b_cz * 2.8284 + 277.63) * 0.8 + 0.5, 0.0, 1.0); t.b_h_rz = math.clamp(q.noise(t.b_cx * 2.2360 + 389.17, t.b_cz * 1.5811 + 349.81) * 0.8 + 0.5, 0.0, 1.0); t.b_ax = t.b_cx * 32.0 + (t.b_h_ox * 2.0 - 1.0) * 5.5; t.b_az = t.b_cz * 32.0 + (t.b_h_oz * 2.0 - 1.0) * 5.5; t.b_ay = 48.0 + math.floor(t.b_h_oy * 62.0); t.b_rx = 4.5 + t.b_h_rx * 5.0; t.b_ry = 3.5 + t.b_h_ry * 4.5; t.b_rz = 4.5 + t.b_h_rz * 5.0; }; t.box_x0 = math.max(0, math.ceil(t.b_ax - t.b_rx * 1.19 - t.ast_ox)); t.box_x1 = math.min(15, math.floor(t.b_ax + t.b_rx * 1.19 - t.ast_ox)); t.box_z0 = math.max(0, math.ceil(t.b_az - t.b_rz * 1.19 - t.ast_oz)); t.box_z1 = math.min(15, math.floor(t.b_az + t.b_rz * 1.19 - t.ast_oz)); t.box_w = t.box_x1 - t.box_x0 + 1; t.box_d = t.box_z1 - t.box_z0 + 1; t.ore_x0 = math.max(t.box_x0, math.ceil(t.b_ax - t.b_rx * 0.86 - t.ast_ox)); t.ore_x1 = math.min(t.box_x1, math.floor(t.b_ax + t.b_rx * 0.86 - t.ast_ox)); t.ore_z0 = math.max(t.box_z0, math.ceil(t.b_az - t.b_rz * 0.86 - t.ast_oz)); t.ore_z1 = math.min(t.box_z1, math.floor(t.b_az + t.b_rz * 0.86 - t.ast_oz)); t.ore_y0 = math.max(41, math.ceil(t.b_ay - t.b_ry * 0.86)); t.ore_y1 = math.min(119, math.floor(t.b_ay + t.b_ry * 0.86)); t.b_ok = (t.box_w > 0 && t.box_d > 0) ? 1 : 0; }; return t.b_ok;",
+      "coordinate_eval_order": "xzy",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    }
+  }
+}

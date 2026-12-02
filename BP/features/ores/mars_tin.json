@@ -1,0 +1,17 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:ore_feature": {
+    "description": {
+      "identifier": "cosmos:ores/mars_tin"
+    },
+    "count": 8,
+    "replace_rules": [
+      {
+        "places_block": "cosmos:mars_tin_ore",
+        "may_replace": [
+          "cosmos:mars_stone"
+        ]
+      }
+    ]
+  }
+}

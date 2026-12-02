@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "cosmos:asteroids/chunk"
+    },
+    "places_feature": "cosmos:asteroids/chunk_belts",
+    "distribution": {
+      "iterations": 1,
+      "coordinate_eval_order": "xzy",
+      "x": 0,
+      "y": "t.ast_ox = v.worldx; t.ast_oz = v.worldz; return 0;",
+      "z": 0
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "cosmos:mars/column_fill"
+    },
+    "features": [
+      "cosmos:mars/fine_regolith",
+      "cosmos:mars/regolith_down",
+      "cosmos:mars/stone_down"
+    ]
+  }
+}

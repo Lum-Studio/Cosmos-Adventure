@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "cosmos:mars/stone_down"
+    },
+    "places_feature": "cosmos:blocks/mars_stone",
+    "distribution": {
+      "coordinate_eval_order": "xzy",
+      "iterations": "t.ry = t.top - 3; return math.max(0, t.top - 7);",
+      "x": 0,
+      "y": "t.ry = t.ry - 1; return t.ry;",
+      "z": 0
+    }
+  }
+}

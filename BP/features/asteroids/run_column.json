@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "cosmos:asteroids/run_column"
+    },
+    "features": [
+      "cosmos:asteroids/run_bot_crust",
+      "cosmos:asteroids/run_low_mantle",
+      "cosmos:asteroids/run_core",
+      "cosmos:asteroids/run_high_mantle",
+      "cosmos:asteroids/run_top_crust"
+    ]
+  }
+}

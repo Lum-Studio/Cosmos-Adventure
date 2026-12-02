@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "cosmos:asteroids/belt_primary_box"
+    },
+    "places_feature": "cosmos:asteroids/primary_column",
+    "distribution": {
+      "iterations": "t.bi = (-1); return t.box_w * t.box_d;",
+      "coordinate_eval_order": "xzy",
+      "x": "t.bi = t.bi + 1; return t.box_x0 + math.mod(t.bi, t.box_w);",
+      "y": 0,
+      "z": "return t.box_z0 + math.floor(t.bi / t.box_w);"
+    }
+  }
+}

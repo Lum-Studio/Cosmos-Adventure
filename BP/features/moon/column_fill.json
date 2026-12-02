@@ -1,0 +1,13 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "cosmos:moon/column_fill"
+    },
+    "features": [
+      "cosmos:moon/turf",
+      "cosmos:moon/dirt_down",
+      "cosmos:moon/rock_down"
+    ]
+  }
+}

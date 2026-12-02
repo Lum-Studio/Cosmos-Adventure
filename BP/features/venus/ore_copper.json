@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:ore_feature": {
+    "description": {
+      "identifier": "cosmos:venus/ore_copper"
+    },
+    "count": 8,
+    "replace_rules": [
+      {
+        "places_block": "cosmos:venus_copper_ore",
+        "may_replace": [
+          "cosmos:venus_hard_rock",
+          "cosmos:venus_soft_rock"
+        ]
+      }
+    ]
+  }
+}

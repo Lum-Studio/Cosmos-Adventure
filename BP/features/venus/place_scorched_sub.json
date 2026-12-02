@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "cosmos:venus/place_scorched_sub"
+    },
+    "places_feature": "cosmos:venus/block_volcanic_rock",
+    "distribution": {
+      "coordinate_eval_order": "xzy",
+      "iterations": "t.cy = t.venus_top - 2; return 3;",
+      "x": 0,
+      "y": "t.cy = t.cy - 1; return t.cy;",
+      "z": 0
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:structure_template_feature": {
+    "description": {
+      "identifier": "cosmos:venus/struct_slab_base"
+    },
+    "structure_name": "cosmos_wg:slab_venus_base",
+    "adjustment_radius": 0,
+    "facing_direction": "north",
+    "constraints": {}
+  }
+}

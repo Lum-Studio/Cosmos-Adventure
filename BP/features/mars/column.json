@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "cosmos:mars/column"
+    },
+    "places_feature": "cosmos:mars/column_fill",
+    "distribution": {
+      "coordinate_eval_order": "xzy",
+      "iterations": "t.x = v.worldx; t.z = v.worldz; t.bn = q.noise(t.x * 0.005, t.z * 0.005); t.biome = math.clamp((t.bn + 1.0) * 0.5, 0.0, 1.0); t.blend = t.biome * t.biome * (3.0 - 2.0 * t.biome); t.fbm = q.noise(t.x * 0.003125, t.z * 0.003125) + q.noise(t.x * 0.00625, t.z * 0.00625) * 0.25 + q.noise(t.x * 0.0125, t.z * 0.0125) * 0.0625 + q.noise(t.x * 0.025, t.z * 0.025) * 0.015625; t.huge = t.fbm * 12.0; t.mtn = q.noise(t.x * 0.002, t.z * 0.002) * 95.0; t.val = (t.bn - 0.5) * 50.0; t.w = math.clamp(q.noise(t.x * 0.004, t.z * 0.004), 0.0, 1.0); t.combo = t.mtn * t.w + t.val * (1.0 - t.w); t.det = q.noise(t.x * 0.1, t.z * 0.1) * 2.0; t.cr = math.min(0.0, (q.noise(t.x * 0.02, t.z * 0.02) - 0.8) * 10.0); t.mh = math.max(93.0 + t.huge + t.combo + t.det + t.cr, 93.0); t.n1 = t.fbm * 8.0; t.nf = q.noise(t.x * 0.007, t.z * 0.007); t.nx = 0.0 - t.x; t.nz = 0.0 - t.z; t.n2 = (t.nf > 0.0) ? ((q.noise(t.nx * 0.00375, t.nz * 0.00375) + q.noise(t.nx * 0.0075, t.nz * 0.0075) * 0.25 + q.noise(t.nx * 0.015, t.nz * 0.015) * 0.0625 + q.noise(t.nx * 0.03, t.nz * 0.03) * 0.015625) * 24.0) : 0.0; t.ydev = (t.nf > 0.0) ? (t.n1 + (t.n2 - t.n1) * math.clamp(t.nf, 0.0, 1.0)) : t.n1; t.vh = 90.0 + t.ydev; t.h = t.blend * t.vh + (1.0 - t.blend) * t.mh; t.top = math.clamp(math.floor(t.h), 64, 185); return 1;",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    }
+  }
+}

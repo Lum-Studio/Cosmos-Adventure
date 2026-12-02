@@ -1,0 +1,12 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "cosmos:venus/column_fill"
+    },
+    "features": [
+      "cosmos:venus/crust_pick",
+      "cosmos:venus/rock_down"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "cosmos:venus/crust_volcanic_stack"
+    },
+    "features": [
+      "cosmos:venus/place_volcanic_top",
+      "cosmos:venus/place_volcanic_sub"
+    ]
+  }
+}

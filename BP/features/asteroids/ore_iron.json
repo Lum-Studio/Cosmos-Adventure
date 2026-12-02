@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:ore_feature": {
+    "description": {
+      "identifier": "cosmos:asteroids/ore_iron"
+    },
+    "count": 6,
+    "replace_rules": [
+      {
+        "places_block": "cosmos:asteroids_iron_ore",
+        "may_replace": [
+          "cosmos:asteroids_rock",
+          "cosmos:asteroids_hard_rock"
+        ]
+      }
+    ]
+  }
+}

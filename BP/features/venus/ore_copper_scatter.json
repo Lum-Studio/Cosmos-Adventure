@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "cosmos:venus/ore_copper_scatter"
+    },
+    "places_feature": "cosmos:venus/ore_copper",
+    "distribution": {
+      "iterations": 8,
+      "coordinate_eval_order": "xzy",
+      "x": {
+        "distribution": "uniform",
+        "extent": [2, 13]
+      },
+      "y": {
+        "distribution": "uniform",
+        "extent": [10, 70]
+      },
+      "z": {
+        "distribution": "uniform",
+        "extent": [2, 13]
+      }
+    }
+  }
+}

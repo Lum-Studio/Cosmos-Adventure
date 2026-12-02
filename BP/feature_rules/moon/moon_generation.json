@@ -1,26 +1,26 @@
 {
-	"format_version": "1.20.20",
-	"minecraft:feature_rules": {
-		"description": {
-			"identifier": "cosmos:moon_generation",
-			"places_feature": "cosmos:moon/chunk"
-		},
-		"conditions": {
-			"placement_pass": "first_pass",
-			"minecraft:biome_filter": [
-				{
-					"test": "has_biome_tag",
-					"operator": "==",
-					"value": "cosmos_moon_terrain"
-				}
-			]
-		},
-		"distribution": {
-			"iterations": 1,
-			"coordinate_eval_order": "xzy",
-			"x": 0,
-			"y": 0,
-			"z": 0
-		}
-	}
+  "format_version": "1.21.40",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "cosmos:moon_generation",
+      "places_feature": "cosmos:moon/chunk"
+    },
+    "conditions": {
+      "placement_pass": "first_pass",
+      "minecraft:biome_filter": [
+        {
+          "test": "has_biome_tag",
+          "operator": "==",
+          "value": "cosmos_moon_terrain"
+        }
+      ]
+    },
+    "distribution": {
+      "iterations": 1,
+      "coordinate_eval_order": "xzy",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    }
+  }
 }
