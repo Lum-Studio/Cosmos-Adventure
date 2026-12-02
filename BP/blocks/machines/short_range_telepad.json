@@ -13,7 +13,7 @@
     },
     "components": {
 	    "tag:machine": {},
-      "minecraft:display_name": "Short Range Telepad",
+      "minecraft:display_name": "%tile.cosmos:short_range_telepad.name",
       "cosmos:machine": {},
       "minecraft:destructible_by_explosion": false,
       "minecraft:movable": { "movement_type": "immovable" },

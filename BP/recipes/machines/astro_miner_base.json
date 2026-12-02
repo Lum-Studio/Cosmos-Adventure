@@ -2,7 +2,7 @@
   "format_version": "1.20.10",
   "minecraft:recipe_shaped": {
     "description": {
-      "identifier": "cosmos:astro_miner_dock"
+      "identifier": "cosmos:astro_miner_base"
     },
     "tags": [
       "crafting_table"
@@ -19,10 +19,12 @@
       "X": "cosmos:compressed_desh"
     },
     "unlock": [
-      { "item": "cosmos:energy_storage_module" }
+      {
+        "item": "cosmos:energy_storage_module"
+      }
     ],
     "result": {
-      "item": "cosmos:astro_miner_dock"
+      "item": "cosmos:astro_miner_base"
     }
   }
 }

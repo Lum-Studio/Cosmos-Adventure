@@ -1,28 +1,9 @@
-/**
- * Machine UI Data Generator — Java-to-Bedrock Compiler
- * =====================================================
- *
- * Write machine GUIs exactly how you would in Java's GuiContainerGC.
- * All Bedrock JSON UI complexity ($use_durability, clips_children,
- * #size_binding_x, routing, UI slot allocation) is black-boxed.
- *
- *   const m = gui("electric_furnace", "Electric Furnace", 157);
- *   m.slot(54, 23);                          // 0: input
- *   m.slot(7, 46, { ghost: "power" });       // 1: battery
- *   m.slot(108, 23);                         // 2: output
- *   m.drawEnergyBar(39, 49);                 // auto → UI slot 3
- *   m.drawProgressBar(77, 23, "electric_furnace");  // auto → UI slot 4
- *   m.drawStatusText(98, 49);                // auto → UI slot 5
- *
- * Run:  npx tsx ui_datagen.ts [--verify] [--dry-run] [--machine <name>]
- */
+// this generates machine json ui files and updates _ui_defs.json
 
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from "fs";
 import { join, dirname } from "path";
 
-// ================================================================
-// Texture paths
-// ================================================================
+// machine ui texture paths and ghost slot icons
 
 const TEX = "textures/ui/cosmos/machines";
 const OVERLAY = "textures/ui/cosmos/slot_overlay";
@@ -42,7 +23,7 @@ const GHOSTS: Record<string, string> = {
 	parachute: `${OVERLAY}/parachute`,
 	frequency: `${OVERLAY}/frequency`,
 	silicon: `${OVERLAY}/silicon`,
-	// Vanilla item ghost overlays (25% alpha)
+	// vanilla item ghost icons
 	coal: "textures/items/coal",
 	diamond: "textures/items/diamond",
 	redstone: "textures/items/redstone_dust",
@@ -51,9 +32,7 @@ const GHOSTS: Record<string, string> = {
 
 const GHOST_ITEMS = new Set(["coal", "diamond", "redstone", "raw_silicon"]);
 
-// ================================================================
-// Progress bar definition builders (low-level, auto-managed)
-// ================================================================
+// this builds horizontal, flame, and colored progress bar controls
 
 function barHorizontal(
 	size: [number, number],
@@ -84,9 +63,7 @@ function barHorizontal(
 		}
 	}
 
-	// When fillSize is specified with offset, the clip panel uses [1, clipH]
-	// because #size_binding_x overrides the width at runtime.
-	// When no fillSize, it uses the full bar size for the initial clip.
+	// clip width starts at 1 when fillSize is set since #size_binding_x scales it
 	const clipW = opts.fillSize ? 1 : fw;
 	const clipH = opts.clipHeight ?? fh;
 
@@ -186,7 +163,7 @@ function barColored(size: [number, number], color: number[]): any {
 	};
 }
 
-// Pre-built bar types
+// preset machine progress bar builders
 const BARS: Record<string, { defKey: string; build: () => any }> = {
 	electric_furnace: {
 		defKey: "electric_furnace_bar",
@@ -210,9 +187,7 @@ const BARS: Record<string, { defKey: string; build: () => any }> = {
 	capacity_blue: { defKey: "capacity", build: () => barColored([75, 5], [0.29, 0.63, 0.89]) },
 };
 
-// ================================================================
-// GuiMachine — write GUIs exactly like Java
-// ================================================================
+// this builds a machine screen layout and compiles it to json ui
 
 type Anchor = "top_left" | "top_middle" | "top_right";
 type BuildFn = () => any;
@@ -221,6 +196,7 @@ interface SlotOpts {
 	name?: string;
 	ghost?: string;
 	anchor?: Anchor;
+	index?: number;
 }
 
 export class GuiMachine {
@@ -228,6 +204,7 @@ export class GuiMachine {
 	title: string;
 	ySize: number;
 	xSize: number;
+	routeName?: string;
 
 	protected _slots: { idx: number; name: string; ghost?: string; grid?: boolean }[] = [];
 	protected _uiSlotCount = 0;
@@ -244,11 +221,11 @@ export class GuiMachine {
 		this.xSize = xSize;
 	}
 
-	// ── Java API: Container slots ──────────────────────────────
+	// container slot helpers
 
-	/** Java: addSlotToContainer(new Slot(tileEntity, index, x, y)) */
+	// this adds a single item slot
 	slot(x: number, y: number, opts: SlotOpts = {}): number {
-		const idx = this._slots.length;
+		const idx = opts.index ?? this._slots.length;
 		const name = opts.name ?? `slot_${idx}`;
 		const anchor = opts.anchor ?? "top_left";
 		this._slots.push({ idx, name, ghost: opts.ghost });
@@ -269,7 +246,7 @@ export class GuiMachine {
 		return idx;
 	}
 
-	/** Java: 9× addSlotToContainer in a double for-loop */
+	// this adds a grid of item slots
 	slotGrid(x: number, y: number, cols = 3, rows = 3, opts: { name?: string; anchor?: Anchor } = {}): number {
 		const start = this._slots.length;
 		for (let r = 0; r < rows; r++)
@@ -289,22 +266,26 @@ export class GuiMachine {
 		return start;
 	}
 
-	// ── Java API: Draw calls (auto-allocate UI slots) ──────────
+	// bar, tank, and icon helpers
 
-	private _uiSlot(): number {
+	private _uiSlot(explicitIndex?: number): number {
+		if (explicitIndex !== undefined) {
+			this._uiSlotCount++;
+			return explicitIndex;
+		}
 		return this._slots.length + this._uiSlotCount++;
 	}
 
-	/** Java: int scale = getScaledElecticalLevel(55); drawTexturedModalRect(...) */
-	drawEnergyBar(x: number, y: number, anchor: Anchor = "top_left"): number {
-		const idx = this._uiSlot();
+	// this adds a horizontal energy bar
+	drawEnergyBar(x: number, y: number, anchor: Anchor = "top_left", index?: number): number {
+		const idx = this._uiSlot(index);
 		this._content.push(() => ({
 			"energy_bar@machines.energy_bar": { $index: idx, anchor_from: anchor, anchor_to: anchor, offset: [x, y] },
 		}));
 		return idx;
 	}
 
-	/** Java: drawColorModalRect vertical energy bar (8px wide, 66px tall, fills bottom-to-top) */
+	// this adds a vertical energy bar
 	drawVerticalEnergyBar(x: number, y: number, anchor: Anchor = "top_left"): number {
 		const idx = this._uiSlot();
 		this._content.push(() => ({
@@ -313,7 +294,7 @@ export class GuiMachine {
 		return idx;
 	}
 
-	/** Java: int scale = getCappedScaledOxygenLevel(55); drawTexturedModalRect(...) */
+	// this adds an oxygen level bar
 	drawOxygenBar(x: number, y: number, anchor: Anchor = "top_left"): number {
 		const idx = this._uiSlot();
 		this._content.push(() => ({
@@ -322,9 +303,9 @@ export class GuiMachine {
 		return idx;
 	}
 
-	/** Java: drawTexturedModalRect for progress with scaled value */
-	drawProgressBar(x: number, y: number, barType: string, opts: { name?: string; anchor?: Anchor } = {}): number {
-		const idx = this._uiSlot();
+	// this adds a progress bar using one of the preset bar types
+	drawProgressBar(x: number, y: number, barType: string, opts: { name?: string; anchor?: Anchor; index?: number } = {}): number {
+		const idx = this._uiSlot(opts.index);
 		const name = opts.name ?? "progress";
 		const anchor = opts.anchor ?? "top_left";
 
@@ -339,9 +320,9 @@ export class GuiMachine {
 		return idx;
 	}
 
-	/** Reuse another machine's bar (e.g. electric_compressor → compressor.progress_bar) */
-	drawProgressBarRef(x: number, y: number, ref: string, opts: { name?: string; anchor?: Anchor } = {}): number {
-		const idx = this._uiSlot();
+	// this reuses a progress bar defined by another machine
+	drawProgressBarRef(x: number, y: number, ref: string, opts: { name?: string; anchor?: Anchor; index?: number } = {}): number {
+		const idx = this._uiSlot(opts.index);
 		const name = opts.name ?? "progress";
 		const anchor = opts.anchor ?? "top_left";
 		this._content.push(() => ({
@@ -350,7 +331,7 @@ export class GuiMachine {
 		return idx;
 	}
 
-	/** Java: drawTexturedModalRect for vertical flame (burn time) */
+	// this adds a vertical furnace flame indicator
 	drawBurnTime(x: number, y: number, opts: { name?: string; anchor?: Anchor } = {}): number {
 		const idx = this._uiSlot();
 		const name = opts.name ?? "burn_time";
@@ -362,20 +343,20 @@ export class GuiMachine {
 		return idx;
 	}
 
-	/** Java: drawTexturedModalRect for tank area. Height defaults to 38 (standard). */
+	// this adds a fluid tank gauge and crops custom tank textures if needed
 	drawFluidTank(x: number, y: number, liquid: string, opts: { name?: string; anchor?: Anchor; width?: number; height?: number } = {}): number {
 		const idx = this._uiSlot();
 		const name = opts.name ?? `${liquid}_tank`;
 		const anchor = opts.anchor ?? "top_left";
 		const javaWidth = opts.width ?? 16;
-		const javaHeight = opts.height ?? 38;       // Java GuiElementInfoRegion height
+		const javaHeight = opts.height ?? 38;       // inner fluid height
 		const bedrockWidth = javaWidth + 2;
-		const bedrockHeight = javaHeight + 2;        // +2 for border pixels
+		const bedrockHeight = javaHeight + 2;        // add 2px border
 
 		const props: any = { $liquid: liquid, $index: idx, anchor_from: anchor, anchor_to: anchor, offset: [x, y] };
 
 		if (bedrockHeight !== 40 || bedrockWidth !== 18) {
-			// Non-standard size: generate textures at build time, pass overrides
+			// custom tank size needs cropped textures
 			const { ensureTankTextures } = require("./png_util");
 			const tex = ensureTankTextures(bedrockHeight, bedrockWidth);
 			props.$tank_width = bedrockWidth;
@@ -390,7 +371,7 @@ export class GuiMachine {
 		return idx;
 	}
 
-	/** Dynamic fluid tank (reads liquid type from texture atlas). Uses 2 UI slots. */
+	// this adds a dynamic fluid tank that swaps liquid textures at runtime
 	drawDynamicFluidTank(x: number, y: number, opts: { name?: string; anchor?: Anchor } = {}): number {
 		const idx = this._uiSlot();
 		const texIdx = this._uiSlot();
@@ -402,7 +383,7 @@ export class GuiMachine {
 		return idx;
 	}
 
-	/** Colored capacity meter */
+	// this adds a colored capacity bar
 	drawCapacityBar(x: number, y: number, opts: { color?: number[]; size?: [number, number]; name?: string; anchor?: Anchor } = {}): number {
 		const idx = this._uiSlot();
 		const name = opts.name ?? "capacity";
@@ -414,7 +395,7 @@ export class GuiMachine {
 		return idx;
 	}
 
-	/** Solar panel sun indicator */
+	// this adds the solar panel sun icon
 	drawSolarIcon(x: number, y: number, opts: { name?: string; anchor?: Anchor } = {}): number {
 		const idx = this._uiSlot();
 		const name = opts.name ?? "solar_icon";
@@ -425,14 +406,16 @@ export class GuiMachine {
 		return idx;
 	}
 
-	// ── Java API: Text ─────────────────────────────────────────
+	// text and inventory helpers
 
-	/** Java: fontRenderer.drawString(dynamicStatus, x, y, color) — runtime-updated text */
-	drawStatusText(x: number, y: number, opts: { name?: string; anchor?: Anchor; scale?: number } = {}): number {
-		const idx = this._uiSlot();
+	// this adds a dynamic status label driven by a ui slot
+	drawStatusText(x: number, y: number, opts: { name?: string; anchor?: Anchor; scale?: number; layer?: number; index?: number } = {}): number {
+		const idx = this._uiSlot(opts.index);
 		const name = opts.name ?? "status";
 		const anchor = opts.anchor ?? "top_left";
-		const props: any = { $index: idx, anchor_from: anchor, anchor_to: anchor, offset: [x, y] };
+		const props: any = { $index: idx, anchor_from: anchor, anchor_to: anchor };
+		if (opts.layer != null) props.layer = opts.layer;
+		props.offset = [x, y];
 		if (opts.scale != null) props.$text_font_scale = opts.scale;
 		this._content.push(() => ({
 			[`${name}@machines.item_text`]: props,
@@ -440,7 +423,7 @@ export class GuiMachine {
 		return idx;
 	}
 
-	/** Java: fontRenderer.drawString("literal", x, y, color) — static text */
+	// this adds a static text label
 	drawString(text: string, x: number, y: number, opts: { name?: string; anchor?: Anchor; color?: any; layer?: number; scale?: number } = {}) {
 		const name = opts.name ?? text.toLowerCase().replace(/[\s:\/]/g, "_").slice(0, 20);
 		const anchor = opts.anchor ?? "top_left";
@@ -454,7 +437,7 @@ export class GuiMachine {
 		this._content.push(() => ({ [name]: props }));
 	}
 
-	/** Java: fontRenderer.drawString(getName(), x, y, color) */
+	// this adds the machine title label
 	drawTitle(x?: number, y?: number, opts: { text?: string; anchor?: Anchor } = {}) {
 		const text = opts.text ?? this.title;
 		const anchor = opts.anchor ?? "top_left";
@@ -468,23 +451,24 @@ export class GuiMachine {
 			anchor_from: anchor, anchor_to: anchor,
 			offset: [x ?? 0, y ?? 0],
 		};
-		// Insert title right after any close button (which should come first)
+		// put title right after the close button if present
 		const insertIdx = this._content.length > 0 && !this._showClose ? 1 : 0;
 		this._content.splice(insertIdx, 0, () => ({ title: props }));
 	}
 
-	drawPlayerInventory(x: number, y: number, opts: { name?: string; anchor?: Anchor; size?: [number, number] } = {}) {
+	drawPlayerInventory(x: number, y: number, opts: { name?: string; anchor?: Anchor; size?: [number, number]; controls?: any[] } = {}) {
 		this._showBottomHalf = false;
 		const name = opts.name ?? "player_inventory";
 		const anchor = opts.anchor ?? "top_left";
 		const props: any = { anchor_from: anchor, anchor_to: anchor, offset: [x, y] };
 		if (opts.size) props.size = opts.size;
+		if (opts.controls) props.controls = opts.controls;
 		this._content.push(() => ({
 			[`${name}@common.inventory_panel_bottom_half_with_label`]: props
 		}));
 	}
 
-	/** Manually position the hotbar grid (hides the default template hotbar). Only works with dynamic_interface_large. */
+	// this places a custom hotbar grid on large machine screens
 	drawHotbar(x: number, y: number, opts: { name?: string; anchor?: Anchor; size?: [number, number] } = {}) {
 		this._showHotbar = false;
 		const name = opts.name ?? "player_hotbar";
@@ -496,9 +480,9 @@ export class GuiMachine {
 		}));
 	}
 
-	// ── Java API: Buttons & Controls ───────────────────────────
+	// button and toggle helpers
 
-	/** Java: buttonList.add(new GuiButton(id, x, y, w, h, text)) */
+	// this adds a clickable machine button
 	addButton(x: number, y: number, opts: { name?: string; anchor?: Anchor; width?: number; height?: number; fontScale?: number } = {}): number {
 		const idx = this._uiSlot();
 		const name = opts.name ?? "start_button";
@@ -513,7 +497,7 @@ export class GuiMachine {
 		return idx;
 	}
 
-	/** Java: GuiElementTextBox */
+	// this adds a text box display slot
 	addTextBox(x: number, y: number, opts: { name?: string; anchor?: Anchor; width?: number; height?: number; fontScale?: number } = {}): number {
 		const idx = this._uiSlot();
 		const name = opts.name ?? "textbox";
@@ -528,7 +512,7 @@ export class GuiMachine {
 		return idx;
 	}
 
-	/** Java: new GuiElementCheckbox(id, this, x, y, text) */
+	// this adds a checkbox toggle
 	addCheckbox(x: number, y: number, opts: { name?: string; anchor?: Anchor } = {}): number {
 		const idx = this._uiSlot();
 		const name = opts.name ?? "toggle";
@@ -539,7 +523,7 @@ export class GuiMachine {
 		return idx;
 	}
 
-	/** A display-only UI slot for showing color selection or other visual items */
+	// this adds a display slot for color selection
 	drawColorSelector(x: number, y: number, opts: { name?: string; anchor?: Anchor } = {}): number {
 		const idx = this._uiSlot();
 		const name = opts.name ?? "color_selector";
@@ -550,7 +534,7 @@ export class GuiMachine {
 		return idx;
 	}
 
-	// ── Decorative ─────────────────────────────────────────────
+	// decorative element helpers
 
 	drawLine(x: number, y: number, w: number, h: number, opts: { color?: number[]; name?: string; anchor?: Anchor } = {}) {
 		const name = opts.name ?? "line";
@@ -564,12 +548,15 @@ export class GuiMachine {
 		}));
 	}
 
-	drawImage(texture: string, x: number, y: number, w: number, h: number, opts: { name?: string; anchor?: Anchor } = {}) {
+	drawImage(texture: string, x: number, y: number, w: number, h: number, opts: { name?: string; anchor?: Anchor; layer?: number } = {}) {
 		const name = opts.name ?? "background";
 		const anchor = opts.anchor ?? "top_left";
-		this._content.push(() => ({
-			[name]: { type: "image", texture, size: [w, h], anchor_from: anchor, anchor_to: anchor, offset: [x, y] },
-		}));
+		const props: any = { type: "image", texture, size: [w, h] };
+		if (opts.layer != null) props.layer = opts.layer;
+		props.anchor_from = anchor;
+		props.anchor_to = anchor;
+		props.offset = [x, y];
+		this._content.push(() => ({ [name]: props }));
 	}
 
 	drawCraftingArrow(x: number, y: number, opts: { name?: string; anchor?: Anchor; flip?: boolean } = {}) {
@@ -583,13 +570,13 @@ export class GuiMachine {
 
 	closeButton(x: number, y: number, opts: { name?: string } = {}) {
 		const name = opts.name ?? "close";
-		// Close button is always the first element (before title)
+		// keep close button first before the title
 		this._content.unshift(() => ({ [`${name}@common.close_button`]: { offset: [x, y] } }));
 	}
 
 	hideCloseButton() { this._showClose = false; return this; }
 
-	// ── Build (compiles Java → Bedrock JSON) ───────────────────
+	// this compiles the machine layout into json ui
 
 	build(): any {
 		const result: any = { namespace: this.name };
@@ -605,7 +592,7 @@ export class GuiMachine {
 		return result;
 	}
 
-	encodedName(): string { return "§" + this.name.split("").join("§"); }
+	encodedName(name = this.routeName ?? this.name): string { return "§" + name.split("").join("§"); }
 
 	routingEntry(): any {
 		return {
@@ -614,6 +601,10 @@ export class GuiMachine {
 			$screen_bg_content: "common.screen_background",
 			$screen_background_alpha: 0.4,
 		};
+	}
+
+	routingEntries(): any[] {
+		return [this.routingEntry()];
 	}
 
 	totalSlots(): number { return this._slots.length + this._uiSlotCount; }
@@ -638,15 +629,19 @@ export class GuiMachine {
 	}
 }
 
-// ================================================================
-// GuiParameterized — tier variants sharing one layout
-// ================================================================
+// this builds parameterized machine screens that share one layout
 
 class GuiParameterized extends GuiMachine {
-	private _variants: [string, Record<string, any>][] = [];
+	private _variants: [string, Record<string, any>, string?][] = [];
+	private _defaults: Record<string, any> = {};
 
-	addVariant(variantName: string, params: Record<string, any>) {
-		this._variants.push([variantName, params]);
+	addVariant(variantName: string, params: Record<string, any>, routeName?: string) {
+		this._variants.push([variantName, params, routeName]);
+		return this;
+	}
+
+	addDefaults(defaults: Record<string, any>) {
+		Object.assign(this._defaults, defaults);
 		return this;
 	}
 
@@ -658,19 +653,31 @@ class GuiParameterized extends GuiMachine {
 			result[`${vname}@${this.name}.interface`] = alias;
 		}
 		const iface: any = {};
+		for (const [k, v] of Object.entries(this._defaults)) iface[`$${k}|default`] = v;
 		if (this.ySize !== 166) iface.$size = ["100%", this.ySize];
 		if (!this._showClose) iface.$show_close_button = false;
 		if (!this._showBottomHalf) iface.$show_bottom_half = false;
+		if (!this._showHotbar) iface.$show_hotbar = false;
 		iface.$content = this._content.map((fn) => fn());
 		result["interface@machines.dynamic_interface"] = iface;
 		for (const [k, v] of Object.entries(this._barDefs)) result[k] = v;
 		return result;
 	}
+
+	routingEntries(): any[] {
+		const routes = this._variants
+			.filter(([, , routeName]) => Boolean(routeName))
+			.map(([vname, , routeName]) => ({
+				requires: `(not (($ct - '${this.encodedName(routeName!)}') = $ct))`,
+				$screen_content: `${this.name}.${vname}`,
+				$screen_bg_content: "common.screen_background",
+				$screen_background_alpha: 0.4,
+			}));
+		return routes.length ? routes : [this.routingEntry()];
+	}
 }
 
-// ================================================================
-// Shorthand factory
-// ================================================================
+// factory helpers for creating machine screens
 
 export function gui(name: string, title: string, ySize = 166, xSize = 176): GuiMachine {
 	return new GuiMachine(name, title, ySize, xSize);
@@ -680,9 +687,7 @@ function guiParameterized(name: string, title: string, ySize = 166): GuiParamete
 	return new GuiParameterized(name, title, ySize);
 }
 
-// ================================================================
-// Registry
-// ================================================================
+// this registers machines, writes their json ui files, and patches _ui_defs.json
 
 export class MachineRegistry {
 	machines: GuiMachine[] = [];
@@ -695,7 +700,7 @@ export class MachineRegistry {
 
 	generate(opts: { write?: boolean; patch?: boolean } = {}) {
 		const { write = true, patch = true } = opts;
-		const results: { name: string; path: string; json: any; routing: any; uiDef: string; hints: string }[] = [];
+		const results: { name: string; path: string; json: any; routing: any; routings: any[]; uiDef: string; hints: string }[] = [];
 
 		for (const m of this.machines) {
 			const data = m.build();
@@ -705,9 +710,11 @@ export class MachineRegistry {
 				writeFileSync(path, JSON.stringify(data, null, "\t") + "\n");
 				console.log(`  ✓ ${m.name}.json`);
 			}
+			const routings = m.routingEntries();
 			results.push({
 				name: m.name, path, json: data,
-				routing: m.routingEntry(),
+				routing: routings[0],
+				routings,
 				uiDef: `ui/machines/${m.name}.json`,
 				hints: m.scriptHint(),
 			});
@@ -715,7 +722,9 @@ export class MachineRegistry {
 
 		if (results.length) {
 			console.log("\n// chest_screen.json routing:");
-			for (const r of results) console.log(JSON.stringify(r.routing, null, 4) + ",");
+			for (const r of results) {
+				for (const rt of r.routings) console.log(JSON.stringify(rt, null, 4) + ",");
+			}
 			console.log("\n// _ui_defs.json entries:");
 			for (const r of results) console.log(`  "${r.uiDef}",`);
 			console.log("\n// Script-side slot maps:");
@@ -727,21 +736,37 @@ export class MachineRegistry {
 	}
 
 	private _patchDefs(results: { uiDef: string }[]) {
-		const defsPath = join(dirname(this.outputDir), "_ui_defs.json");
+		const uiDir = dirname(this.outputDir);
+		const rpRoot = dirname(uiDir);
+		const defsPath = join(uiDir, "_ui_defs.json");
 		if (!existsSync(defsPath)) return;
 		const defs = JSON.parse(readFileSync(defsPath, "utf-8"));
-		const entries: string[] = defs.ui_defs ?? [];
-		let changed = false;
+		const rawEntries: string[] = defs.ui_defs ?? [];
+		const seen = new Set<string>();
+		const cleaned: string[] = [];
+		for (const entry of rawEntries) {
+			if (seen.has(entry)) continue;
+			if (!existsSync(join(rpRoot, entry))) continue;
+			seen.add(entry);
+			cleaned.push(entry);
+		}
 		for (const r of results) {
-			if (!entries.includes(r.uiDef)) { entries.push(r.uiDef); changed = true; }
+			if (!seen.has(r.uiDef) && existsSync(join(rpRoot, r.uiDef))) {
+				seen.add(r.uiDef);
+				cleaned.push(r.uiDef);
+			}
 		}
 		for (const c of CELESTIAL_FILES) {
-			if (!entries.includes(c)) { entries.push(c); changed = true; }
+			if (!seen.has(c) && existsSync(join(rpRoot, c))) {
+				seen.add(c);
+				cleaned.push(c);
+			}
 		}
+		const changed = cleaned.length !== rawEntries.length || cleaned.some((e, i) => e !== rawEntries[i]);
 		if (changed) {
-			defs.ui_defs = entries;
+			defs.ui_defs = cleaned;
 			writeFileSync(defsPath, JSON.stringify(defs, null, 2) + "\n");
-			console.log("  ✓ _ui_defs.json patched");
+			console.log("  ✓ _ui_defs.json patched (deduplicated & missing entries pruned)");
 		}
 	}
 }
@@ -754,6 +779,7 @@ export const CELESTIAL_FILES = [
 	"ui/celestial/station_list_panel.json",
 ];
 
+// this checks that celestial ui json files exist and are listed in _ui_defs.json
 export function verifyCelestialFiles(rootDir = "."): { ok: boolean; errors: string[] } {
 	const errors: string[] = [];
 	const celestialSubFiles = [
@@ -794,9 +820,7 @@ export function verifyCelestialFiles(rootDir = "."): { ok: boolean; errors: stri
 	return { ok: errors.length === 0, errors };
 }
 
-// ================================================================
-// ALL MACHINES — written like Java GUI classes
-// ================================================================
+// this registers all machine ui layouts
 async function defineAll(): Promise<MachineRegistry> {
 	const reg = new MachineRegistry();
 	let m: GuiMachine;
@@ -807,46 +831,46 @@ async function defineAll(): Promise<MachineRegistry> {
 	(await import("./machines/advanced_launch_controller")).register(reg);
 	(await import("./machines/solar_array_controller")).register(reg);
 
-	// ── Coal Generator (GuiCoalGenerator, ySize=166) ───────────
+	// coal generator
 	m = reg.add(gui("coal_generator", "Coal Generator"));
 	m.drawTitle(0, 5, { anchor: "top_middle" });
 	m.slot(-50, 33, { name: "coal_input", ghost: "coal", anchor: "top_middle" });
 	m.drawCraftingArrow(-20, 33, { anchor: "top_middle" });
 	m.drawStatusText(85, 33, { name: "heat_and_power" });
 
-	// ── Electric Furnace (GuiElectricFurnace, ySize=157) ───────
+	// electric furnace
 	m = reg.add(gui("electric_furnace", "Electric Furnace", 157));
 	m.drawTitle(0, 4, { anchor: "top_middle" });
-	m.slot(54, 23, { name: "input" });
-	m.slot(7, 46, { name: "battery_slot", ghost: "power" });
-	m.slot(108, 23, { name: "output" });
-	m.drawEnergyBar(39, 49);
-	m.drawProgressBar(77, 23, "electric_furnace");
-	m.drawStatusText(98, 49);
+	m.slot(54, 23, { name: "input", index: 0 });
+	m.slot(7, 46, { name: "battery_slot", ghost: "power", index: 1 });
+	m.drawEnergyBar(39, 49, "top_left", 2);
+	m.drawProgressBar(77, 23, "electric_furnace", { index: 3 });
+	m.drawStatusText(98, 49, { index: 4 });
+	m.slot(108, 23, { name: "output", index: 5 });
 
-	// ── Electric Arc Furnace (Tier 2/Double output) ────────────
+	// electric arc furnace
 	m = reg.add(gui("electric_arc_furnace", "Electric Arc Furnace", 157));
 	m.drawTitle(0, 4, { anchor: "top_middle" });
-	m.slot(54, 23, { name: "input" });
-	m.slot(7, 46, { name: "battery_slot", ghost: "power" });
-	m.slot(108, 23, { name: "output1" });
-	m.slot(130, 23, { name: "output2" }); // second output slot offset to the right
-	m.drawEnergyBar(39, 49);
-	m.drawProgressBar(77, 23, "electric_furnace");
-	m.drawStatusText(98, 49);
+	m.slot(54, 23, { name: "input", index: 0 });
+	m.slot(7, 46, { name: "battery_slot", ghost: "power", index: 1 });
+	m.drawEnergyBar(39, 49, "top_left", 2);
+	m.drawProgressBarRef(77, 23, "electric_furnace.electric_furnace_bar", { index: 3 });
+	m.drawStatusText(98, 49, { index: 4 });
+	m.slot(108, 23, { name: "output1", index: 5 });
+	m.slot(130, 23, { name: "output2", index: 6 }); // second output slot
 
-	// ── Compressor (GuiIngotCompressor, ySize=192) ─────────────
+	// compressor
 	m = reg.add(gui("compressor", "Compressor", 192));
 	m.drawTitle(10, 5);
 	m.slotGrid(18, 17);
 	m.slot(54, 74, { name: "fuel_slot", ghost: "coal" });
 	m.drawString("Fuel:", 27, 79, { name: "fuel_text", layer: 2 });
 	m.slot(137, 37, { name: "output_slot" });
-	m.drawBurnTime(81, 28);                              // UI slot 11
-	m.drawProgressBar(77, 28, "compressor");              // UI slot 12
-	m.drawStatusText(97, 70);                             // UI slot 13
+	m.drawBurnTime(81, 28);                              // ui slot 11
+	m.drawProgressBar(77, 28, "compressor");              // ui slot 12
+	m.drawStatusText(97, 70);                             // ui slot 13
 
-	// ── Electric Compressor (GuiElectricIngotCompressor, ySize=199) ─
+	// electric compressor
 	m = reg.add(gui("electric_compressor", "Electric Compressor", 199));
 	m.drawTitle(10, 5);
 	m.slotGrid(18, 17);
@@ -857,7 +881,7 @@ async function defineAll(): Promise<MachineRegistry> {
 	m.drawProgressBarRef(77, 28, "compressor.progress_bar");
 	m.drawStatusText(78, 75);
 
-	// ── Advanced Compressor (Tier 2/Faster) ────────────────────
+	// advanced compressor
 	m = reg.add(gui("advanced_compressor", "Advanced Compressor", 199));
 	m.drawTitle(10, 5);
 	m.slotGrid(18, 17);
@@ -868,7 +892,7 @@ async function defineAll(): Promise<MachineRegistry> {
 	m.drawProgressBarRef(77, 28, "compressor.progress_bar");
 	m.drawStatusText(78, 75);
 
-	// ── Circuit Fabricator (GuiCircuitFabricator, ySize=192) ───
+	// circuit fabricator
 	m = reg.add(gui("circuit_fabricator", "Circuit Fabricator", 192));
 	m.drawTitle(10, 5);
 	m.drawImage(`${TEX}/circuit_fabricator_background`, 14, 16, 155, 87);
@@ -883,10 +907,10 @@ async function defineAll(): Promise<MachineRegistry> {
 	m.drawProgressBar(87, 19, "circuit_fabricator");
 	m.drawStatusText(92, 80);
 
-	// ── Energy Storage (Module + Cluster variants) ─────────────
+	// energy storage (module and cluster)
 	const es = reg.add(guiParameterized("energy_storage", "Energy Storage"));
-	es.addVariant("module_interface", { title: "Energy Storage Module", maxPower: "Max Output: 300 gJ/t" });
-	es.addVariant("cluster_interface", { title: "Energy Storage Cluster", maxPower: "Max Output: 1,800 gJ/t" });
+	es.addVariant("module_interface", { title: "Energy Storage Module", maxPower: "Max Output: 300 gJ/t" }, "energy_storage_module");
+	es.addVariant("cluster_interface", { title: "Energy Storage Cluster", maxPower: "Max Output: 1,800 gJ/t" }, "energy_storage_cluster");
 	es.drawTitle(0, 5, { text: "$title", anchor: "top_middle" });
 	es.slot(32, 23, { name: "output_battery", ghost: "power" });
 	es.slot(32, 47, { name: "input_battery", ghost: "power" });
@@ -896,7 +920,7 @@ async function defineAll(): Promise<MachineRegistry> {
 	es.drawCapacityBar(88, 51);
 	es.drawString("$maxPower", -10, 64, { name: "maxPower", anchor: "top_right" });
 
-	// ── Refinery (GuiRefinery, ySize=168) ──────────────────────
+	// refinery
 	m = reg.add(gui("refinery", "Refinery", 168));
 	m.hideCloseButton();
 	m.closeButton(-22, 2);
@@ -910,7 +934,7 @@ async function defineAll(): Promise<MachineRegistry> {
 	m.drawStatusText(60, 50);
 	m.addButton(49, 28);
 
-	// ── Fuel Loader (GuiFuelLoader, ySize=168) ─────────────────
+	// fuel loader
 	m = reg.add(gui("fuel_loader", "Fuel Loader", 168));
 	m.drawTitle(0, 5, { anchor: "top_middle" });
 	m.slot(6, 6, { name: "input" });
@@ -920,7 +944,7 @@ async function defineAll(): Promise<MachineRegistry> {
 	m.drawStatusText(28, 17);
 	m.addButton(90, 36);
 
-	// ── Gas Liquefier ──────────────────────────────────────────
+	// gas liquefier
 	m = reg.add(gui("gas_liquefier", "Gas Liquefier", 168));
 	m.drawTitle(40, 5);
 	m.slot(6, 6, { name: "gas_input" });
@@ -932,7 +956,7 @@ async function defineAll(): Promise<MachineRegistry> {
 	m.drawStatusText(60, 50);
 	m.addButton(39, 28);
 
-	// ── Oxygen Collector (GuiOxygenCollector, ySize=180) ───────
+	// oxygen collector
 	m = reg.add(gui("oxygen_collector", "Oxygen Collector", 180));
 	m.drawTitle(10, 4);
 	m.drawLine(78, 18, 1, 24);
@@ -944,7 +968,7 @@ async function defineAll(): Promise<MachineRegistry> {
 	m.drawStatusText(0, 45, { anchor: "top_middle" });
 	m.drawStatusText(0, 55, { name: "collecting", anchor: "top_middle" });
 
-	// ── Oxygen Compressor (GuiOxygenCompressor, ySize=180) ─────
+	// oxygen compressor
 	m = reg.add(gui("oxygen_compressor", "Oxygen Compressor", 180));
 	m.drawTitle(10, 4);
 	m.drawLine(78, 18, 1, 24);
@@ -958,7 +982,7 @@ async function defineAll(): Promise<MachineRegistry> {
 	m.drawStatusText(0, 45, { anchor: "top_middle" });
 	m.drawString("Oxygen Use: 40/s", 0, 55, { name: "oxygen_using", anchor: "top_middle" });
 
-	// ── Oxygen Decompressor (GuiOxygenDecompressor, ySize=180) ─
+	// oxygen decompressor
 	m = reg.add(gui("oxygen_decompressor", "Oxygen Decompressor", 180));
 	m.drawTitle(10, 4);
 	m.drawLine(78, 18, 1, 24);
@@ -971,7 +995,7 @@ async function defineAll(): Promise<MachineRegistry> {
 	m.drawStatusText(0, 45, { anchor: "top_middle" });
 	m.drawString("Max Output: 2000/s", 0, 55, { name: "oxygen_using", anchor: "top_middle" });
 
-	// ── Oxygen Distributor (GuiOxygenDistributor, ySize=181) ───
+	// oxygen distributor
 	m = reg.add(gui("oxygen_distributor", "Oxygen Distributor", 181));
 	m.drawTitle(10, 4);
 	m.drawLine(78, 18, 1, 24);
@@ -986,7 +1010,7 @@ async function defineAll(): Promise<MachineRegistry> {
 	m.addCheckbox(85, 82, { name: "bubble_button" });
 	m.drawString("Bubble Visible", 101, 85, { name: "bubble_text" });
 
-	// ── Oxygen Storage (GuiOxygenStorageModule, ySize=166) ─────
+	// oxygen storage
 	m = reg.add(gui("oxygen_storage", "Oxygen Storage Module"));
 	m.drawTitle(0, 6, { anchor: "top_middle" });
 	m.slot(16, 24, { name: "canister_slot", ghost: "o2" });
@@ -994,44 +1018,48 @@ async function defineAll(): Promise<MachineRegistry> {
 	m.drawCapacityBar(0, 56, { color: [0.29, 0.63, 0.89], anchor: "top_middle" });
 	m.drawString("Max Output: 10000/s", 0, 64, { name: "max_output", anchor: "top_middle" });
 
-	// ── Solar Panel (GuiSolar, ySize=201) ──────────────────────
-	m = reg.add(gui("solar_panel", "Basic Solar Panel", 201));
-	m.drawTitle(0, 5, { anchor: "top_middle" });
-	m.slot(-7, 82, { name: "battery_slot", ghost: "power", anchor: "top_right" });
-	m.drawEnergyBar(96, 24);
-	m.drawSolarIcon(47, 20);
-	m.drawStatusText(0, 49, { name: "generating", anchor: "top_middle" });
-	m.drawStatusText(0, 59, { anchor: "top_middle" });
-	m.drawStatusText(0, 69, { name: "boost", anchor: "top_middle" });
-	m.addButton(0, 82, { anchor: "top_middle" });
+	// solar panel (basic and advanced)
+	const sp = reg.add(guiParameterized("solar_panel", "Basic Solar Panel", 201));
+	sp.addVariant("basic_interface", { panel_title: "Basic Solar Panel" }, "basic_solar_panel");
+	sp.addVariant("advanced_interface", { panel_title: "Advanced Solar Panel" }, "advanced_solar_panel");
+	sp.addDefaults({ panel_title: "Basic Solar Panel" });
+	sp.drawTitle(0, 5, { text: "$panel_title", anchor: "top_middle" });
+	sp.slot(-7, 82, { name: "battery_slot", ghost: "power", anchor: "top_right" });
+	sp.drawEnergyBar(96, 24);
+	sp.drawSolarIcon(47, 20);
+	sp.drawStatusText(0, 49, { name: "generating", anchor: "top_middle" });
+	sp.drawStatusText(0, 59, { anchor: "top_middle" });
+	sp.drawStatusText(0, 69, { name: "boost", anchor: "top_middle" });
+	sp.addButton(0, 82, { anchor: "top_middle" });
 
-	// ── Water Electrolyzer (GuiWaterElectrolyzer, ySize=168) ───
+	// water electrolyzer
 	(await import("./machines/water_electrolyzer")).register(reg);
 
-	// ── Methane Synthesizer ───────────
+	// methane synthesizer
 	(await import("./machines/methane_synthesizer")).register(reg);
 
-	// ── Cargo Loader ───────────
+	// cargo loader
 	(await import("./machines/cargo_loader")).register(reg);
 
-	// ── Cargo Unloader ───────────
+	// cargo unloader
 	(await import("./machines/cargo_unloader")).register(reg);
 
-	// ── Deconstructor ───────────
+	// deconstructor
 	(await import("./machines/deconstructor")).register(reg);
 
-	// ── Oxygen Sealer ───────────
+	// oxygen sealer
 	(await import("./machines/oxygen_sealer")).register(reg);
 
-	// ── Astro Miner Dock ───────────
+	// astro miner dock
 	(await import("./machines/astro_miner_dock")).register(reg);
 
-	// ── Terraformer ───────────
+	// terraformer
 	(await import("./machines/terraformer")).register(reg);
 
-	// ── Geothermal Generator ───────────
+	// geothermal generator
 	(await import("./machines/geothermal_generator")).register(reg);
 
+	// airlock controller
 	m = reg.add(gui("airlock_controller", "Airlock Controller", 139, 181));
 	m["_showBottomHalf"] = false;
 	m["_showHotbar"] = false;
@@ -1046,9 +1074,7 @@ async function defineAll(): Promise<MachineRegistry> {
 	return reg;
 }
 
-// ================================================================
-// CLI (only runs when executed directly: npx tsx ui_datagen.ts)
-// ================================================================
+// this runs the cli when executed directly
 
 const isMain = process.argv[1]?.replace(/\\/g, "/").endsWith("ui_datagen.ts");
 
@@ -1114,6 +1140,29 @@ if (isMain) {
 			ok = false;
 			for (const err of celRes.errors) console.error(`  ✗ ${err}`);
 		}
+		console.log("\nVerifying _ui_defs.json integrity:");
+		const defsPath = join(dirname(reg.outputDir), "_ui_defs.json");
+		if (existsSync(defsPath)) {
+			const rpRoot = dirname(dirname(reg.outputDir));
+			const defs = JSON.parse(readFileSync(defsPath, "utf-8"));
+			const entries: string[] = defs.ui_defs ?? [];
+			const seen = new Set<string>();
+			let defsOk = true;
+			for (const entry of entries) {
+				if (seen.has(entry)) {
+					console.error(`  ✗ duplicate _ui_defs.json entry: ${entry}`);
+					ok = false;
+					defsOk = false;
+				}
+				seen.add(entry);
+				if (!existsSync(join(rpRoot, entry))) {
+					console.error(`  ✗ missing file in _ui_defs.json: ${entry}`);
+					ok = false;
+					defsOk = false;
+				}
+			}
+			if (defsOk) console.log(`  ✓ _ui_defs.json (${entries.length} unique entries, all files present)`);
+		}
 		process.exit(ok ? 0 : 1);
 	} else if (flags.dryRun) {
 		const results = reg.generate({ write: false, patch: false });
@@ -1127,9 +1176,7 @@ if (isMain) {
 	})();
 }
 
-// ================================================================
-// Exports for use as a library
-// ================================================================
+// library exports
 
 export { GuiParameterized, guiParameterized, defineAll, BARS, barHorizontal, barVerticalFlame, barColored };
 

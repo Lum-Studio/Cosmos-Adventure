@@ -29,7 +29,8 @@ world.afterEvents.playerInventoryItemChange.subscribe(({itemStack:item, slot, pl
         if (typeof machine_id != 'string' || typeof button_slot != 'number') return // check if the button is linked to a machine
         const machine = world.getEntity(machine_id) // get the machine entity
         if (!machine || !machine.isValid) return // check if the entity is still valid
-        machine_buttons.get(machine.typeId)[button_slot](machine, item) // run the button function
+        const handler = machine_buttons.get(machine.typeId)?.[button_slot]
+        if (typeof handler === 'function') handler(machine, item) // run the button function
     }
     else if(item?.typeId && tanks[item.typeId] && !item?.getLore().length){
         player.getComponent("minecraft:inventory").container.setItem(slot, update_tank(item, 0));

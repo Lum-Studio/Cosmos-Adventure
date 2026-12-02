@@ -1,6 +1,13 @@
 {
 	"namespace": "solar_panel",
+	"basic_interface@solar_panel.interface": {
+		"$panel_title": "Basic Solar Panel"
+	},
+	"advanced_interface@solar_panel.interface": {
+		"$panel_title": "Advanced Solar Panel"
+	},
 	"interface@machines.dynamic_interface": {
+		"$panel_title|default": "Basic Solar Panel",
 		"$size": [
 			"100%",
 			201
@@ -9,7 +16,7 @@
 			{
 				"title": {
 					"type": "label",
-					"text": "Basic Solar Panel",
+					"text": "$panel_title",
 					"color": "$title_text_color",
 					"anchor_from": "top_middle",
 					"anchor_to": "top_middle",

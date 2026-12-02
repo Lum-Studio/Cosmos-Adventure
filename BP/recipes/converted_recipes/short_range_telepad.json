@@ -8,24 +8,19 @@
       "crafting_table"
     ],
     "pattern": [
-      "III",
-      "IHI",
-      "ICI"
+      "TWT",
+      "ERE",
+      "TTT"
     ],
     "key": {
-      "I": {
-        "item": "minecraft:iron_ingot"
-      },
-      "H": {
-        "item": "minecraft:ender_pearl"
-      },
-      "C": {
-        "item": "minecraft:iron_block"
-      }
+      "W": "cosmos:beam_core",
+      "T": "cosmos:compressed_titanium",
+      "R": "minecraft:redstone",
+      "E": "minecraft:ender_pearl"
     },
     "unlock": [
       {
-        "item": "minecraft:ender_pearl"
+        "item": "cosmos:beam_core"
       }
     ],
     "result": {

@@ -620,7 +620,7 @@ export const recipes = {
     "cosmos:compressed_tin": 4,
     "cosmos:compressed_copper": 3
   },
-  "cosmos:telepad": {
+  "cosmos:short_range_telepad": {
     "cosmos:compressed_iron": 4,
     "cosmos:compressed_titanium": 5
   },

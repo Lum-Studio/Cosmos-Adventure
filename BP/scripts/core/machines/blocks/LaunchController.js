@@ -4,6 +4,8 @@ import { load_dynamic_object, save_dynamic_object, closeContainerUI } from "../.
 import { charge_from_battery, charge_from_machine } from "../../matter/electricity.js";
 import AllMachines from "../AllMachineBlocks.js";
 
+const ADVANCED_LAUNCH_UI = "§a§d§v§a§n§c§e§d§_§l§a§u§n§c§h§_§c§o§n§t§r§o§l§l§e§r";
+
 // Find the player interacting with a machine entity
 function findInteractingPlayer(entity) {
 	const loc = entity.location;
@@ -67,9 +69,7 @@ function showDropdownForm(player, entity, title, options, currentValueIndex, pro
 	tryShow();
 }
 
-export class MachineBlock {}
-
-export class LaunchController extends MachineBlock {
+export class LaunchController {
     static energy = {input: "below", capacity: 100000, maxInput: 2500};
     
     static onTick(entity, block) {
@@ -96,7 +96,7 @@ export class LaunchController extends MachineBlock {
         const newCondition = entity.getDynamicProperty("lc_cond");
         if (newCondition != null) { launchCondition = newCondition; entity.setDynamicProperty("lc_cond", undefined); }
 
-        const isAdvanced = entity.nameTag === AllMachines.advanced_launch_controller.ui;
+        const isAdvanced = entity.nameTag === ADVANCED_LAUNCH_UI;
 
         let ui_initialized = entity.getDynamicProperty("ui_initialized");
         if (!ui_initialized) {
@@ -154,7 +154,7 @@ export class LaunchController extends MachineBlock {
                 }
                 if (container.was_ui_clicked(6, entity)) { // Advanced button
                     container.add_ui_display(6, "Advanced...", 0);
-                    entity.nameTag = AllMachines.advanced_launch_controller.ui;
+                    entity.nameTag = ADVANCED_LAUNCH_UI;
                     const player = findInteractingPlayer(entity);
                     if (player) {
                         closeContainerUI(player);

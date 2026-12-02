@@ -43,30 +43,8 @@
 				}
 			},
 			{
-				"output1@machines.item_slot": {
-					"$index": 2,
-					"anchor_from": "top_left",
-					"anchor_to": "top_left",
-					"offset": [
-						108,
-						23
-					]
-				}
-			},
-			{
-				"output2@machines.item_slot": {
-					"$index": 3,
-					"anchor_from": "top_left",
-					"anchor_to": "top_left",
-					"offset": [
-						130,
-						23
-					]
-				}
-			},
-			{
 				"energy_bar@machines.energy_bar": {
-					"$index": 4,
+					"$index": 2,
 					"anchor_from": "top_left",
 					"anchor_to": "top_left",
 					"offset": [
@@ -76,8 +54,8 @@
 				}
 			},
 			{
-				"progress@electric_arc_furnace.electric_furnace_bar": {
-					"$index": 5,
+				"progress@electric_furnace.electric_furnace_bar": {
+					"$index": 3,
 					"anchor_from": "top_left",
 					"anchor_to": "top_left",
 					"offset": [
@@ -88,7 +66,7 @@
 			},
 			{
 				"status@machines.item_text": {
-					"$index": 6,
+					"$index": 4,
 					"anchor_from": "top_left",
 					"anchor_to": "top_left",
 					"offset": [
@@ -96,70 +74,26 @@
 						49
 					]
 				}
-			}
-		]
-	},
-	"electric_furnace_bar": {
-		"type": "image",
-		"texture": "textures/ui/cosmos/machines/electric_furnace_bar",
-		"size": [
-			22,
-			15
-		],
-		"controls": [
+			},
 			{
-				"progress@machines.specific_slot": {
+				"output1@machines.item_slot": {
+					"$index": 5,
 					"anchor_from": "top_left",
 					"anchor_to": "top_left",
-					"controls": [
-						{
-							"progress_bar": {
-								"type": "panel",
-								"collection_index": "$index",
-								"anchor_from": "top_left",
-								"anchor_to": "top_left",
-								"size": [
-									1,
-									0
-								],
-								"controls": [
-									{
-										"progress_fill": {
-											"type": "panel",
-											"clips_children": true,
-											"size": [
-												22,
-												15
-											],
-											"anchor_to": "top_left",
-											"anchor_from": "top_left",
-											"offset": [
-												0,
-												0
-											],
-											"bindings": "$use_durability",
-											"$source": "#data",
-											"$target": "#size_binding_x",
-											"$visible_if": "(not (#data = 1000))",
-											"controls": [
-												{
-													"image": {
-														"anchor_to": "top_left",
-														"anchor_from": "top_left",
-														"type": "image",
-														"size": [
-															22,
-															15
-														],
-														"texture": "textures/ui/cosmos/machines/electric_furnace_bar_fill"
-													}
-												}
-											]
-										}
-									}
-								]
-							}
-						}
+					"offset": [
+						108,
+						23
+					]
+				}
+			},
+			{
+				"output2@machines.item_slot": {
+					"$index": 6,
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"offset": [
+						130,
+						23
 					]
 				}
 			}

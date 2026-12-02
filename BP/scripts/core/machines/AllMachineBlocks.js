@@ -2,7 +2,6 @@ import CoalGenerator from './blocks/CoalGenerator'
 import EnergyStorage from './blocks/EnergyStorage'
 import OxygenCollector from './blocks/OxygenCollector'
 import Compressor from './blocks/Compressor'
-import AstroMinerDock from './blocks/AstroMinerDock'
 import CircuitFabricator from './blocks/CircuitFabricator'
 import Refinery from './blocks/Refinery'
 import ElectricCompressor from './blocks/ElectricCompressor'
@@ -24,7 +23,6 @@ import OxygenSealer from './blocks/OxygenSealer'
 import ChromaticApplicator from './blocks/ChromaticApplicator'
 import ShortRangeTelepad from './blocks/ShortRangeTelepad'
 import LaunchController from './blocks/LaunchController'
-import AdvancedLaunchController from './blocks/AdvancedLaunchController'
 import Terraformer from './blocks/Terraformer'
 import GeothermalGenerator from './blocks/GeothermalGenerator'
 import SolarArrayController from './blocks/SolarArrayController'
@@ -32,10 +30,8 @@ import AirlockController from './blocks/AirlockController'
 
 const AllMachines = {
 	airlock_controller: AirlockController,
-	advanced_launch_controller: AdvancedLaunchController,
 	launch_controller: LaunchController,
 	short_range_telepad: ShortRangeTelepad,
-	astro_miner_dock: AstroMinerDock,
 	coal_generator: CoalGenerator,
 	compressor: Compressor,
 	energy_storage_module: EnergyStorage.energy_storage_module,
